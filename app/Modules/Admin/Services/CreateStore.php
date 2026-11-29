@@ -79,6 +79,7 @@ final class CreateStore
                 $owner = (new User)->forceFill([
                     'name' => $data['pic_name'],
                     'email' => $data['pic_email'],
+                    'phone' => $data['pic_phone'] ?? null,
                     'password' => Str::password(32),
                     'role' => 'tenant',
                     'status' => 'active',

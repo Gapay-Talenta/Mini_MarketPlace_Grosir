@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Store;
+use App\Models\StoreApplication;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/dashboard', function () {
@@ -13,10 +14,15 @@ Route::get('/dashboard', function () {
         ->orderBy('name')
         ->get();
 
+    $pendingApplications = StoreApplication::query()
+        ->where('status', 'pending')
+        ->count();
+
     return view('admin.dashboard', [
         'stores' => $stores,
         'totalStores' => $stores->count(),
         'activeStores' => $stores->where('status', 'aktif')->count(),
         'inactiveStores' => $stores->where('status', '!=', 'aktif')->count(),
+        'pendingApplications' => $pendingApplications,
     ]);
 })->name('dashboard');

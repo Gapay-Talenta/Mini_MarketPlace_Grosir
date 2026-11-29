@@ -2,6 +2,7 @@
 
 use App\Modules\Admin\Http\Controllers\AdminBankAccountController;
 use App\Modules\Admin\Http\Controllers\AdminCommissionController;
+use App\Modules\Admin\Http\Controllers\AdminStoreApplicationController;
 use App\Modules\Admin\Http\Controllers\AdminStoreController;
 use App\Modules\Admin\Http\Controllers\AdminStoreRoleController;
 use App\Modules\Admin\Http\Controllers\AdminStoreStatusController;
@@ -12,6 +13,11 @@ use Illuminate\Support\Facades\Route;
  * Route portal admin milik modul Admin (prefix: /admin, name: admin., middleware: role:admin).
  */
 PortalRoutes::admin(function (): void {
+    // Antrean pengajuan mitra toko (self-service onboarding + persetujuan admin)
+    Route::get('/pengajuan-toko', [AdminStoreApplicationController::class, 'index'])->name('store-applications.index');
+    Route::post('/pengajuan-toko/{application}/approve', [AdminStoreApplicationController::class, 'approve'])->name('store-applications.approve');
+    Route::post('/pengajuan-toko/{application}/reject', [AdminStoreApplicationController::class, 'reject'])->name('store-applications.reject');
+
     Route::get('/stores', [AdminStoreController::class, 'index'])->name('stores.index');
     Route::get('/stores/create', [AdminStoreController::class, 'create'])->name('stores.create');
     Route::post('/stores', [AdminStoreController::class, 'store'])->name('stores.store');
