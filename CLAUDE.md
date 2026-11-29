@@ -93,16 +93,17 @@ Gunakan API yang sesuai dengan versi berikut (cek `composer.json` / `package.jso
 
 ## 5. Status Proyek Saat Ini
 
-* **Pertemuan 01–05: SELESAI**
+* **Pertemuan 01–06: SELESAI**
   * Setup Laravel 13, Livewire 4, MariaDB, Redis, Reverb.
   * Fondasi Modular Monolith (6 modul) + Layout 3 portal (`customer`, `tenant`, `admin`).
   * 26 tabel migrasi, model Eloquent, `AccountSeeder` (5 akun COA), & `DemoGrosirSeeder`.
   * Isolasi multi-tenant berlapis (`TenantContext`, `BelongsToTenant`, Policy, scoped bindings).
-  * Administrasi Admin Hub (CRUD toko, role `store_admins`, komisi *effective-dated*, rekening bank terenkripsi, tarif ongkir/kg, audit log).
+  * Administrasi Admin Hub (CRUD toko, pengajuan mitra `/daftar-mitra` & persetujuan `/admin/pengajuan-toko`, role `store_admins`, komisi *effective-dated*, rekening bank terenkripsi, tarif ongkir/kg, audit log).
   * Autentikasi (`Fortify`) sesuai mockup (split-screen Login & Register dengan `phone` WA wajib tanpa OTP, lockout UC-19, modal konfirmasi logout ke `/login`, serta navigasi dashboard Admin Hub).
-* **Pertemuan 06–14: BELUM DIIMPLEMENTASIKAN (Rencana Berikutnya)**
-  * **Berikutnya — Pertemuan 06:** Katalog publik (`/katalog`, `/produk/{slug}`), katalog produk toko, 4 tier harga grosir + tier resolver.
-  * **Pertemuan 07–14:** Cart Redis per user, checkout atomik, QRIS sandbox, webhook idempoten & ledger double-entry, fulfillment/refund, notifikasi WA/Web Push/Reverb, laporan & withdrawal.
+  * Katalog Publik & Portal Produk Toko (`WholesalePriceResolver` 1 harga normal + maks 4 tier grosir, `ProductStockService` atomik + `stock_movements` + audit, `ProductPhotoStore` GD → WebP maks 800px, Livewire `catalog::product-manager`, `catalog::public-catalog`, `catalog::product-detail`, route `/katalog`, `/toko/{store}`, `/produk/{product}`, dan `/tenant/{tenant}/produk`).
+* **Pertemuan 07–14: BELUM DIIMPLEMENTASIKAN (Rencana Berikutnya)**
+  * **Berikutnya — Pertemuan 07:** Cart multi-toko di Redis (milik user login), revalidasi harga & stok saat buka cart, UI cart Livewire, login gate.
+  * **Pertemuan 08–14:** Checkout atomik, QRIS sandbox, webhook idempoten & ledger double-entry, fulfillment/refund, notifikasi WA/Web Push/Reverb, laporan & withdrawal.
 
 ---
 
@@ -115,6 +116,7 @@ Gunakan API yang sesuai dengan versi berikut (cek `composer.json` / `package.jso
    * Komunikasi lintas modul harus melalui service yang disepakati, contract, atau event — jangan memanggil internal modul lain secara sembarangan.
 
 2. **Routing Terpusat (`App\Support\Routing\PortalRoutes`):**
+   * `PortalRoutes::web()` → route publik tanpa prefix (`/katalog`, `/produk/{product}`), middleware `web`.
    * `PortalRoutes::customer()` → prefix `/toko/{store}`, name `customer.`
    * `PortalRoutes::tenant()` → prefix `/tenant/{tenant:slug}`, name `tenant.`, middleware `['web', 'auth', 'verified', 'tenant']` + `scopeBindings()`.
    * `PortalRoutes::admin()` → prefix `/admin`, name `admin.`, middleware `['web', 'auth', 'verified', 'role:admin']`.

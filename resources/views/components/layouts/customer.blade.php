@@ -5,23 +5,26 @@
     @include('partials.head')
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-    <div class="mx-auto flex min-h-screen w-full max-w-md flex-col border-x border-slate-200/80 bg-slate-50 shadow-xl shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900">
-        <header class="sticky top-0 z-10 flex min-h-14 items-center gap-2.5 border-b border-amber-500/40 bg-slate-950/95 px-4 text-white backdrop-blur-md">
-            <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2" wire:navigate>
-                <x-brand-mark size="sm" />
-                <span class="text-xs font-extrabold tracking-tight text-white">HUB GROSIR</span>
-            </a>
-            <span class="text-xs text-slate-600" aria-hidden="true">/</span>
-            <span class="truncate text-xs font-semibold text-slate-300">{{ $title }}</span>
-            <div class="ms-auto flex items-center gap-2">
-                @isset($headerRight)
-                    {{ $headerRight }}
-                @endisset
-                <x-account-menu variant="dark" />
+    <div class="flex min-h-screen flex-col">
+        <header class="sticky top-0 z-10 border-b border-amber-500/40 bg-slate-950/95 text-white backdrop-blur-md">
+            <div class="mx-auto flex min-h-14 w-full max-w-7xl items-center gap-2.5 px-4 sm:px-6">
+                <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2" wire:navigate>
+                    <x-brand-mark size="sm" />
+                    <span class="text-xs font-extrabold tracking-tight text-white">HUB GROSIR</span>
+                </a>
+                <span class="text-xs text-slate-600" aria-hidden="true">/</span>
+                <span class="truncate text-xs font-semibold text-slate-300">{{ $title }}</span>
+                <div class="ms-auto flex items-center gap-3">
+                    <a href="{{ route('catalog.index') }}" class="hidden text-xs font-bold text-amber-400 hover:underline sm:inline" wire:navigate>Katalog</a>
+                    @isset($headerRight)
+                        {{ $headerRight }}
+                    @endisset
+                    <x-account-menu variant="dark" />
+                </div>
             </div>
         </header>
 
-        <main class="flex-1 p-4">
+        <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
             {{ $slot }}
         </main>
 

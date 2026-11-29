@@ -1,5 +1,5 @@
-<x-layouts.tenant title="Dashboard Toko Grosir">
-    <div class="space-y-6">
+<x-layouts.tenant title="Dashboard Toko Grosir" :tenant="$tenant">
+        <div class="space-y-6">
         <!-- Store Header -->
         <div class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
             <div>
@@ -15,7 +15,9 @@
             </div>
 
             <div class="flex items-center gap-2">
-                <x-button variant="primary">+ Tambah Produk</x-button>
+                <a href="{{ route('tenant.products.manager', ['tenant' => $tenant]) }}" wire:navigate>
+                    <x-button variant="primary">+ Kelola Produk</x-button>
+                </a>
             </div>
         </div>
 
@@ -28,7 +30,9 @@
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /></svg>
                     </span>
                 </div>
-                <div class="mt-2 font-mono text-2xl font-extrabold tabular-nums text-slate-950 dark:text-slate-100">0</div>
+                 <div class="mt-2 font-mono text-2xl font-extrabold tabular-nums text-slate-950 dark:text-slate-100">
+                    {{ \App\Models\Product::query()->where('status', 'aktif')->count() }}
+                </div>
                 <div class="mt-1 text-[11px] text-slate-400">Aktif di Modul Katalog Produk</div>
             </div>
 

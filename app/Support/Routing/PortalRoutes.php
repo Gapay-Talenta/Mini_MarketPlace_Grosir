@@ -13,7 +13,15 @@ use Illuminate\Support\Facades\Route;
 final class PortalRoutes
 {
     /**
-     * Portal pelanggan (publik, anonim).
+     * Route publik tanpa prefix (katalog global, detail produk).
+     */
+    public static function web(Closure|string $routes): void
+    {
+        Route::middleware('web')->group($routes);
+    }
+
+    /**
+     * Portal pelanggan / etalase per toko (publik).
      */
     public static function customer(Closure|string $routes): void
     {

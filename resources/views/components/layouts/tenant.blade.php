@@ -1,4 +1,7 @@
-@props(['title' => 'Portal Toko Grosir'])
+@props(['title' => 'Portal Toko Grosir', 'tenant' => null])
+@php
+    $activeTenant = $tenant ?? request()->route('tenant');
+@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="antialiased">
 <head>
@@ -31,22 +34,35 @@
                 </span>
             </div>
 
-            <nav class="flex flex-1 flex-col gap-1 text-xs font-semibold">
-                <a href="#" class="flex items-center gap-2.5 rounded-md bg-amber-500/15 px-3 py-2.5 font-bold text-amber-400">
+                        <nav class="flex flex-1 flex-col gap-1 text-xs font-semibold">
+                <a
+                    href="{{ $activeTenant ? route('tenant.dashboard', ['tenant' => $activeTenant]) : '#' }}"
+                    @class([
+                        'flex items-center gap-2.5 rounded-md px-3 py-2.5 transition-colors',
+                        'bg-amber-500/15 font-bold text-amber-400' => request()->routeIs('tenant.dashboard'),
+                        'text-slate-300 hover:bg-slate-900 hover:text-white' => ! request()->routeIs('tenant.dashboard'),
+                    ])
+                    wire:navigate
+                >
                     <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <rect x="3" y="3" width="7" height="9" /><rect x="14" y="3" width="7" height="5" /><rect x="14" y="12" width="7" height="9" /><rect x="3" y="16" width="7" height="5" />
                     </svg>
                     <span>Dashboard Toko</span>
                 </a>
-                <span class="flex items-center justify-between gap-2 rounded-md px-3 py-2.5 text-slate-400">
-                    <span class="flex items-center gap-2.5">
-                        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-                        </svg>
-                        <span>Produk &amp; Tier</span>
-                    </span>
-                    <span class="rounded-full bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-400">Mg 6</span>
-                </span>
+                <a
+                    href="{{ $activeTenant ? route('tenant.products.manager', ['tenant' => $activeTenant]) : '#' }}"
+                    @class([
+                        'flex items-center gap-2.5 rounded-md px-3 py-2.5 transition-colors',
+                        'bg-amber-500/15 font-bold text-amber-400' => request()->routeIs('tenant.products.manager'),
+                        'text-slate-300 hover:bg-slate-900 hover:text-white' => ! request()->routeIs('tenant.products.manager'),
+                    ])
+                    wire:navigate
+                >
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                    </svg>
+                    <span>Produk &amp; Tier</span>
+                </a>
                 <span class="flex items-center justify-between gap-2 rounded-md px-3 py-2.5 text-slate-400">
                     <span class="flex items-center gap-2.5">
                         <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
