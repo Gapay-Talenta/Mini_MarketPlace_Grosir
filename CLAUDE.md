@@ -45,6 +45,12 @@ Selalu bekerja dengan prinsip **urut per pertemuan/modul, perubahan minimal, dan
 ### Pengecualian Khusus: Refactor REST API untuk Mata Kuliah Lain (Branch Tersendiri)
 
 * **Ruang Lingkup yang Diizinkan:** Diperbolehkan melakukan refactor untuk mengubah atau menambahkan layer **autentikasi** dan **CRUD** menjadi **REST API** untuk keperluan mata kuliah lain (misalnya mata kuliah Interoperabilitas).
+* **Status di Branch `API` (SUDAH DIIMPLEMENTASIKAN):**
+  * Autentikasi token via **Laravel Sanctum** (`POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `GET /api/v1/auth/me`, `POST /api/v1/auth/logout`).
+  * **Modul Admin (CRUD Toko):** `apiResource` pada `/api/v1/admin/stores` (middleware `api`, `auth:sanctum`, `role:admin`).
+  * **Modul Catalog (CRUD Produk Tenant):** `apiResource` pada `/api/v1/tenant/{tenant:slug}/products` (middleware `api`, `auth:sanctum`, `tenant` + `scopeBindings()` + `ProductPolicy`).
+  * **Modul Catalog (Katalog Publik Read-Only):** `GET /api/v1/products` & `GET /api/v1/products/{product}` melalui `PublicCatalogQuery`.
+  * Routing terpusat via `PortalRoutes::apiV1Public()`, `PortalRoutes::apiV1Tenant()`, dan `PortalRoutes::apiV1Admin()`, tanpa menimpa fitur web/Livewire bawaan.
 * **Wajib Menggunakan Branch Tersendiri:** Pengerjaan refactor REST API **wajib dilakukan di branch tersendiri** (seperti branch `API` atau branch khusus `interoperabilitas`, **bukan** di `main`), sehingga branch `main` tetap murni mengikuti roadmap Pertemuan 01–14 di `docs/IMPLEMENTATION_STATUS.md`.
 * **Aturan Keamanan Tetap Berlaku:** Endpoint REST API tetap wajib menegakkan isolasi multi-tenant (`TenantContext`, Policy, otorisasi role/token) serta tidak menghapus/melonggarkan test yang sudah ada.
 * **Pengingat Wajib Setiap Selesai 1 Sesi Pengerjaan:** Setiap selesai **1 sesi pengerjaan**, AI **wajib mengingatkan pengguna** untuk melakukan merge antara `main` dan branch `API`/interoperabilitas (terutama `main` → branch `API`/interoperabilitas agar perubahan terbaru dari `main` ikut tersinkron dan tidak menumpuk konflik).
