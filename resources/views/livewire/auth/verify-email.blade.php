@@ -1,28 +1,27 @@
-<x-layouts::auth :title="__('Email verification')">
-    <div class="mt-4 flex flex-col gap-6">
-        <flux:text class="text-center">
-            {{ __('Please verify your email address by clicking on the link we just emailed to you.') }}
-        </flux:text>
+<x-layouts::auth title="Verifikasi Email">
+    <div class="flex flex-col gap-5">
+        <x-auth-header
+            title="Verifikasi Alamat Email"
+            description="Silakan verifikasi alamat email Anda dengan mengklik tautan yang baru saja kami kirimkan ke kotak masuk Anda."
+        />
 
         @if (session('status') == 'verification-link-sent')
-            <flux:text class="text-center font-medium !dark:text-green-400 !text-green-600">
-                {{ __('A new verification link has been sent to the email address you provided during registration.') }}
-            </flux:text>
+            <x-auth-session-status status="Tautan verifikasi baru telah dikirim ke alamat email yang Anda daftarkan." />
         @endif
 
-        <div class="flex flex-col items-center justify-between space-y-3">
+        <div class="flex flex-col gap-3">
             <form method="POST" action="{{ route('verification.send') }}">
                 @csrf
-                <flux:button type="submit" variant="primary" class="w-full">
-                    {{ __('Resend verification email') }}
-                </flux:button>
+                <x-button variant="primary" type="submit" class="w-full">
+                    Kirim Ulang Email Verifikasi
+                </x-button>
             </form>
 
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <flux:button variant="ghost" type="submit" class="text-sm cursor-pointer" data-test="logout-button">
-                    {{ __('Log out') }}
-                </flux:button>
+                <x-button variant="outline" type="submit" class="w-full" data-test="logout-button">
+                    Keluar dari Akun
+                </x-button>
             </form>
         </div>
     </div>

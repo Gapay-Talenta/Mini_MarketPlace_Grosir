@@ -8,7 +8,7 @@ Satu aplikasi Laravel, satu database, satu proses deployment. Batas domain dibua
 
 | Modul | Tanggung Jawab Utama | Rencana Realisasi |
 |---|---|---|
-| `Admin` | Tata kelola platform grosir, verifikasi toko/tenant, skema tarif komisi bertingkat (*effective-dated interval*), pemantauan ledger akun. Pemilik route `admin.*`. | Modul 5 |
+| `Admin` | Tata kelola platform grosir, antrean pengajuan & persetujuan mitra toko mandiri (`store_applications`), onboarding & verifikasi toko/tenant, skema tarif komisi bertingkat (*effective-dated interval*), pemantauan ledger akun. Pemilik route `admin.*`. | Modul 5 |
 | `Catalog` | Manajemen produk grosir, varian, satuan jual (dus, bal, karung, pack), konfigurasi 4 tier harga grosir bertingkat, stok toko. | Modul 7 |
 | `Ordering` | Sesi keranjang multi-toko (Redis), checkout atomik, order induk, sub-order per toko, snapshot harga grosir. Pemilik route `customer.*`. | Modul 8–9 |
 | `Payments` | Kontrak `PaymentGateway`, integrasi Midtrans QRIS Dinamis / Virtual Account, penanganan webhook idempotensi, split settlement, pencatatan ledger akun `1000, 2000, 2100, 2110, 3000`. | Modul 10–11 |

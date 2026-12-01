@@ -4,7 +4,7 @@ namespace App\Modules\Admin\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\Store;
-use App\Modules\Admin\Http\Requests\StoreStoreRequest;
+use App\Modules\Admin\Http\Requests\Api\StoreStoreApiRequest;
 use App\Modules\Admin\Http\Requests\UpdateStoreRequest;
 use App\Modules\Admin\Http\Resources\StoreResource;
 use Illuminate\Http\JsonResponse;
@@ -22,7 +22,7 @@ final class StoreApiController extends Controller
         return StoreResource::collection($stores);
     }
 
-    public function store(StoreStoreRequest $request): JsonResponse
+    public function store(StoreStoreApiRequest $request): JsonResponse
     {
         /** @var array{slug: string, name: string, description?: string|null, status?: string} $validated */
         $validated = $request->validated();

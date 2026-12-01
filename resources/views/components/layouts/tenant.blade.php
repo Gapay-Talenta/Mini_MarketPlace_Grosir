@@ -1,4 +1,7 @@
-@props(['title' => 'Portal Toko Grosir'])
+@props(['title' => 'Portal Toko Grosir', 'tenant' => null])
+@php
+    $activeTenant = $tenant ?? request()->route('tenant');
+@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="antialiased">
 <head>
@@ -6,49 +9,100 @@
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
     <div x-data="{ open: false }" class="flex min-h-screen">
+        <!-- Mobile Backdrop -->
+        <div
+            x-cloak
+            x-show="open"
+            x-transition.opacity.duration.150ms
+            @click="open = false"
+            class="fixed inset-0 z-10 bg-slate-950/50 backdrop-blur-xs lg:hidden"
+            aria-hidden="true"
+        ></div>
+
         <!-- Sidebar Mitra Toko (Industrial Slate) -->
-        <aside :class="open ? 'translate-x-0' : '-translate-x-full'"
-            class="fixed inset-y-0 left-0 z-20 flex w-64 flex-col border-r border-slate-800 bg-slate-900 p-4 text-white transition-transform duration-200 lg:static lg:translate-x-0">
-            <div class="mb-6 flex items-center justify-between border-b border-slate-800 pb-4">
-                <div class="flex items-center gap-2">
-                    <div class="h-4 w-4 rounded-xs bg-amber-500"></div>
-                    <span class="text-xs font-black tracking-wider uppercase text-amber-400">HUB GROSIR</span>
-                </div>
-                <span class="rounded-xs bg-amber-500 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-slate-900">MITRA TOKO</span>
+        <aside
+            :class="open ? 'translate-x-0' : '-translate-x-full'"
+            class="fixed inset-y-0 left-0 z-20 flex w-64 flex-col border-r border-slate-800 bg-slate-950 p-4 text-white transition-transform duration-200 lg:static lg:translate-x-0"
+        >
+            <div class="mb-5 flex items-center justify-between border-b border-slate-800 pb-4">
+                <a href="{{ route('home') }}" class="flex items-center gap-2.5" wire:navigate>
+                    <x-brand-mark size="sm" />
+                    <span class="text-sm font-extrabold tracking-tight text-white">HUB GROSIR</span>
+                </a>
+                <span class="rounded-full border border-amber-400/30 bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-300">
+                    Mitra Toko
+                </span>
             </div>
 
-            <nav class="flex flex-1 flex-col gap-1 text-sm font-semibold">
-                <a href="#" class="flex items-center gap-2 rounded-md border-l-2 border-amber-500 bg-slate-800 px-3 py-2 text-amber-400">
+                        <nav class="flex flex-1 flex-col gap-1 text-xs font-semibold">
+                <a
+                    href="{{ $activeTenant ? route('tenant.dashboard', ['tenant' => $activeTenant]) : '#' }}"
+                    @class([
+                        'flex items-center gap-2.5 rounded-md px-3 py-2.5 transition-colors',
+                        'bg-amber-500/15 font-bold text-amber-400' => request()->routeIs('tenant.dashboard'),
+                        'text-slate-300 hover:bg-slate-900 hover:text-white' => ! request()->routeIs('tenant.dashboard'),
+                    ])
+                    wire:navigate
+                >
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="9" /><rect x="14" y="3" width="7" height="5" /><rect x="14" y="12" width="7" height="9" /><rect x="3" y="16" width="7" height="5" />
+                    </svg>
                     <span>Dashboard Toko</span>
                 </a>
-                <span class="flex items-center gap-2 rounded-md px-3 py-2 text-slate-400">
-                    <span>Katalog Produk (Modul 7)</span>
-                </span>
-                <span class="flex items-center gap-2 rounded-md px-3 py-2 text-slate-400">
-                    <span>Pesanan / Fulfillment (Modul 12)</span>
+                <a
+                    href="{{ $activeTenant ? route('tenant.products.manager', ['tenant' => $activeTenant]) : '#' }}"
+                    @class([
+                        'flex items-center gap-2.5 rounded-md px-3 py-2.5 transition-colors',
+                        'bg-amber-500/15 font-bold text-amber-400' => request()->routeIs('tenant.products.manager'),
+                        'text-slate-300 hover:bg-slate-900 hover:text-white' => ! request()->routeIs('tenant.products.manager'),
+                    ])
+                    wire:navigate
+                >
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                    </svg>
+                    <span>Produk &amp; Tier</span>
+                </a>
+                <span class="flex items-center justify-between gap-2 rounded-md px-3 py-2.5 text-slate-400">
+                    <span class="flex items-center gap-2.5">
+                        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <rect x="1" y="3" width="15" height="13" /><polygon points="16 8 20 8 23 11 23 16 16 16 16 8" /><circle cx="5.5" cy="18.5" r="2.5" /><circle cx="18.5" cy="18.5" r="2.5" />
+                        </svg>
+                        <span>Fulfillment &amp; Resi</span>
+                    </span>
+                    <span class="rounded-full bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-400">Mg 11</span>
                 </span>
             </nav>
 
-            <div class="border-t border-slate-800 pt-3 text-[11px] text-slate-400">
-                <span>Tenant Portal • Industrial UI</span>
+            <div class="border-t border-slate-800 pt-3.5 text-[11px] text-slate-400">
+                <div class="font-semibold text-slate-300">Portal Tenant Terisolasi</div>
+                <div class="mt-0.5 text-slate-500">Hub Toko Grosir</div>
             </div>
         </aside>
 
         <!-- Main Body -->
         <div class="flex min-w-0 flex-1 flex-col">
-            <header class="flex min-h-14 items-center gap-3 border-b border-slate-200 bg-white px-6 dark:border-slate-800 dark:bg-slate-900">
-                <button type="button" @click="open = !open" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 lg:hidden dark:text-slate-300 dark:hover:bg-slate-800" aria-label="Toggle sidebar">
-                    ☰
+            <header class="sticky top-0 z-10 flex min-h-14 items-center gap-3 border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur-md sm:px-6 dark:border-slate-800 dark:bg-slate-900/95">
+                <button
+                    type="button"
+                    @click="open = !open"
+                    class="inline-flex min-h-10 min-w-10 cursor-pointer items-center justify-center rounded-md text-slate-600 transition-colors hover:bg-slate-100 lg:hidden dark:text-slate-300 dark:hover:bg-slate-800"
+                    aria-label="Toggle sidebar"
+                >
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
                 </button>
-                <div class="flex items-baseline gap-2">
-                    <span class="text-sm font-bold text-slate-800 dark:text-slate-100">{{ $title }}</span>
+                <span class="truncate text-sm font-bold text-slate-900 dark:text-slate-100">{{ $title }}</span>
+                <div class="ms-auto flex items-center gap-3">
+                    @isset($headerRight)
+                        {{ $headerRight }}
+                    @endisset
+                    <x-account-menu variant="light" />
                 </div>
-                @isset($headerRight)
-                    <div class="ms-auto flex items-center gap-3">{{ $headerRight }}</div>
-                @endisset
             </header>
 
-            <main class="flex-1 p-6">
+            <main class="flex-1 p-5 sm:p-6">
                 {{ $slot }}
             </main>
         </div>

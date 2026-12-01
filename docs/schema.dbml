@@ -36,6 +36,36 @@ Table stores {
   updated_at timestamp
 }
 
+Table store_applications {
+  id bigint [pk, increment]
+  store_name varchar(120) [not null]
+  store_slug varchar(80) [not null]
+  description text [null]
+  pic_name varchar(120) [not null]
+  pic_email varchar(255) [not null]
+  pic_phone varchar(30) [not null]
+  bank_name varchar(60) [not null]
+  account_holder_name varchar(120) [not null]
+  account_number_encrypted text [not null, note: 'terenkripsi; UI hanya menampilkan last4']
+  account_last4 char(4) [not null]
+  status varchar(20) [not null, default: 'pending', note: 'pending | approved | rejected']
+  rejection_reason text [null]
+  reviewed_by bigint [null]
+  reviewed_at timestamp [null]
+  approved_store_id bigint [null]
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    status
+    (store_slug, status)
+    (pic_email, status)
+  }
+  Note: 'Antrean pengajuan mandiri calon mitra toko grosir sebelum disetujui Admin Hub.'
+}
+Ref: store_applications.reviewed_by > users.id
+Ref: store_applications.approved_store_id > stores.id
+
 Table store_admins {
   id bigint [pk, increment]
   store_id bigint [not null]

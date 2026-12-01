@@ -1,0 +1,3140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub Toko Grosir — Hi-Fi UI Mockup &amp; Interactive Prototype (v2.0)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Core Brand Palette — Industrial Slate & Safety Amber */
+    --ink-950: #0b1120;
+    --ink-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-400: #94a3b8;
+    --slate-300: #cbd5e1;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50:  #f8fafc;
+    --canvas:    #eef2f6;
+    --surface:   #ffffff;
+
+    --amber-700: #b45309;
+    --amber-600: #d97706;
+    --amber-500: #f59e0b;
+    --amber-400: #fbbf24;
+    --amber-200: #fde68a;
+    --amber-100: #fef3c7;
+    --amber-50:  #fffbeb;
+
+    --emerald-700: #047857;
+    --emerald-600: #059669;
+    --emerald-500: #10b981;
+    --emerald-100: #d1fae5;
+    --emerald-50:  #ecfdf5;
+
+    --sky-700: #0369a1;
+    --sky-600: #0284c7;
+    --sky-500: #0ea5e9;
+    --sky-100: #e0f2fe;
+    --sky-50:  #f0f9ff;
+
+    --rose-700: #be123c;
+    --rose-600: #e11d48;
+    --rose-500: #f43f5e;
+    --rose-100: #ffe4e6;
+    --rose-50:  #fff1f2;
+
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --shadow-frame: 0 24px 56px -14px rgba(11, 17, 32, 0.2), 0 0 0 1px rgba(15, 23, 42, 0.08);
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+    --shadow-float: 0 16px 36px -8px rgba(11, 17, 32, 0.24), 0 0 0 1px rgba(15, 23, 42, 0.06);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink-900);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  .num, .price, .mono { font-variant-numeric: tabular-nums; }
+  .mono { font-family: var(--font-mono); }
+  a { color: var(--amber-600); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible {
+    outline: 2px solid var(--amber-500);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+
+  /* ==================== SHOWCASE SHELL ==================== */
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(11, 17, 32, 0.94);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    padding: 12px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+  }
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .brand-version {
+    background: rgba(245, 158, 11, 0.16);
+    color: var(--amber-400);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .nav-links a {
+    color: var(--slate-300);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--amber-400);
+    text-decoration: none;
+  }
+  .nav-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .toggle-notes-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--slate-200);
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .toggle-notes-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(245, 158, 11, 0.5); }
+  body.hide-notes .tech-note { display: none; }
+
+  /* Sections */
+  .showcase-section {
+    padding: 64px 48px;
+    border-bottom: 1px solid var(--slate-300);
+  }
+  .showcase-section.surface-alt { background: var(--surface); }
+  .section-inner { max-width: 1320px; margin: 0 auto; }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 36px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--slate-200);
+  }
+  .section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--amber-700);
+    background: var(--amber-50);
+    border: 1px solid var(--amber-200);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--ink-950);
+    line-height: 1.2;
+  }
+  .section-desc {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: var(--slate-600);
+    max-width: 74ch;
+    line-height: 1.6;
+  }
+  .section-desc code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    background: var(--slate-100);
+    border: 1px solid var(--slate-200);
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: var(--ink-900);
+  }
+
+  /* Hero Intro */
+  .hero-section {
+    background: var(--ink-950);
+    color: #fff;
+    padding: 56px 48px 60px;
+    border-bottom: 3px solid var(--amber-500);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: relative;
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 44px;
+    align-items: center;
+  }
+  .hero-title {
+    margin: 14px 0 14px;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    color: #fff;
+  }
+  .hero-lead {
+    margin: 0 0 24px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--slate-300);
+    max-width: 64ch;
+  }
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hero-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--slate-200);
+  }
+  .hero-pill.accent {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.4);
+    color: var(--amber-400);
+  }
+
+  /* Token Card in Hero */
+  .token-panel {
+    background: rgba(30, 41, 59, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+  }
+  .token-panel-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--slate-300);
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .swatch-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .swatch-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .swatch-chip {
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .swatch-name { font-size: 11px; font-weight: 700; color: #fff; }
+  .swatch-hex { font-family: var(--font-mono); font-size: 10px; color: var(--slate-400); }
+
+  .spec-strip {
+    max-width: 1320px;
+    margin: 34px auto 0;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .spec-card {
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-top: 2px solid var(--amber-500);
+    border-radius: var(--radius-md);
+    padding: 15px 16px;
+  }
+  .spec-card.tone-sky { border-top-color: var(--sky-500); }
+  .spec-card.tone-emerald { border-top-color: var(--emerald-500); }
+  .spec-card.tone-slate { border-top-color: var(--slate-400); }
+  .spec-card h3 {
+    margin: 0 0 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .spec-card p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--slate-300);
+  }
+
+  /* ==================== SCREEN CARDS & DEVICE FRAMES ==================== */
+  .screens-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 52px;
+  }
+  .screens-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+  }
+  .screen-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 100%;
+  }
+  .screen-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .meta-id {
+    background: var(--ink-950);
+    color: var(--amber-400);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: var(--radius-sm);
+  }
+  .meta-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-950);
+  }
+  .meta-route {
+    background: var(--surface);
+    border: 1px solid var(--slate-300);
+    color: var(--slate-600);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: var(--radius-sm);
+  }
+  .meta-interactive {
+    background: var(--emerald-50);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: var(--emerald-700);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--emerald-500);
+    display: inline-block;
+  }
+
+  /* Desktop Browser Frame */
+  .desktop-frame {
+    width: 1200px;
+    max-width: 100%;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-frame);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .desktop-frame.w-md { width: 780px; }
+  .desktop-frame.w-lg { width: 820px; }
+
+  .browser-chrome {
+    background: var(--ink-900);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--slate-800);
+  }
+  .traffic-lights { display: flex; gap: 7px; }
+  .tl-dot { width: 11px; height: 11px; border-radius: 50%; }
+  .tl-red { background: #ef4444; }
+  .tl-yellow { background: #f59e0b; }
+  .tl-green { background: #10b981; }
+
+  .url-pill {
+    flex: 1;
+    max-width: 560px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-sm);
+    padding: 5px 12px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--slate-300);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .url-lock { color: var(--emerald-500); flex-shrink: 0; }
+  .url-host { color: #fff; font-weight: 600; }
+
+  /* Mobile Phone Frame */
+  .mobile-frame {
+    width: 390px;
+    max-width: 100%;
+    min-height: 770px;
+    background: var(--surface);
+    border-radius: 42px;
+    border: 8px solid var(--ink-950);
+    box-shadow: var(--shadow-frame);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .mobile-status {
+    background: var(--surface);
+    padding: 10px 22px 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-900);
+  }
+  .mobile-island {
+    width: 96px;
+    height: 22px;
+    background: var(--ink-950);
+    border-radius: 999px;
+  }
+  .mobile-body {
+    flex: 1;
+    background: var(--slate-50);
+    display: flex;
+    flex-direction: column;
+  }
+  .mobile-home-bar {
+    height: 22px;
+    background: var(--slate-50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mobile-home-bar::after {
+    content: "";
+    width: 116px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--slate-300);
+  }
+
+  /* Tech Note */
+  .tech-note {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--slate-600);
+    background: var(--surface);
+    border: 1px solid var(--slate-200);
+    border-left: 3px solid var(--amber-500);
+    padding: 11px 15px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    max-width: 1200px;
+  }
+  .tech-note.w-md { max-width: 780px; }
+  .tech-note.w-lg { max-width: 820px; }
+  .tech-note.w-mobile { max-width: 390px; }
+  .tech-note strong { color: var(--ink-900); }
+  .tech-note code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    background: var(--slate-100);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--amber-700);
+    font-weight: 600;
+  }
+
+  /* ==================== REUSABLE APP UI PRIMITIVES ==================== */
+  .ui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 8px 15px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+  .ui-btn:active { transform: translateY(1px); }
+  .ui-btn-primary {
+    background: var(--amber-500);
+    color: var(--ink-950);
+  }
+  .ui-btn-primary:hover { background: var(--amber-600); color: #fff; text-decoration: none; }
+  .ui-btn-slate {
+    background: var(--ink-900);
+    color: #fff;
+  }
+  .ui-btn-slate:hover { background: var(--slate-800); text-decoration: none; }
+  .ui-btn-outline {
+    background: var(--surface);
+    border-color: var(--slate-300);
+    color: var(--slate-700);
+  }
+  .ui-btn-outline:hover { background: var(--slate-100); border-color: var(--slate-400); text-decoration: none; }
+  .ui-btn-danger-outline {
+    background: var(--surface);
+    border-color: rgba(225, 29, 72, 0.35);
+    color: var(--rose-600);
+  }
+  .ui-btn-danger-outline:hover { background: var(--rose-50); border-color: var(--rose-600); }
+  .ui-btn-sm { min-height: 32px; padding: 5px 11px; font-size: 11.5px; }
+  .ui-btn-lg { min-height: 44px; padding: 11px 18px; font-size: 13.5px; }
+  .ui-btn-block { width: 100%; }
+
+  .ui-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .badge-amber { background: var(--amber-100); color: var(--amber-700); }
+  .badge-slate { background: var(--slate-100); color: var(--slate-700); }
+  .badge-emerald { background: var(--emerald-100); color: var(--emerald-700); }
+  .badge-sky { background: var(--sky-100); color: var(--sky-700); }
+  .badge-rose { background: var(--rose-100); color: var(--rose-700); }
+  .badge-dark { background: var(--ink-900); color: var(--amber-400); }
+
+  .ui-input, .ui-select, .ui-textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    color: var(--ink-900);
+    background: var(--surface);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .ui-input:focus, .ui-select:focus, .ui-textarea:focus {
+    outline: none;
+    border-color: var(--amber-500);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+  }
+  .ui-input.emphasis {
+    border: 1.5px solid var(--ink-900);
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+  .ui-label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--slate-700);
+    margin-bottom: 5px;
+  }
+
+  .ui-card {
+    background: var(--surface);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+  }
+  .ui-card-strong {
+    background: var(--surface);
+    border: 1.5px solid var(--ink-900);
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+  }
+
+  /* App Topbar inside Mockups */
+  .app-topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--slate-200);
+    padding: 13px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .app-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+    color: var(--ink-950);
+  }
+  .search-box {
+    flex: 1;
+    max-width: 380px;
+    background: var(--slate-50);
+    border: 1px solid var(--slate-300);
+    border-radius: var(--radius-sm);
+    padding: 7px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .search-box input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    width: 100%;
+    color: var(--ink-900);
+  }
+
+  /* ==================== AUTH SCREENS ==================== */
+  .auth-split {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    min-height: 520px;
+  }
+  .auth-aside {
+    background: var(--ink-950);
+    color: #fff;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 3px solid var(--amber-500);
+    position: relative;
+    overflow: hidden;
+  }
+  .auth-aside::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    bottom: -40px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.18), transparent 70%);
+    pointer-events: none;
+  }
+  .auth-main {
+    background: var(--surface);
+    padding: 32px 34px;
+    display: flex;
+    flex-direction: column;
+  }
+  .auth-feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--slate-300);
+  }
+  .auth-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .auth-alert {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .auth-alert.error { background: var(--rose-50); border: 1px solid rgba(225, 29, 72, 0.3); color: var(--rose-700); }
+  .auth-alert.success { background: var(--emerald-50); border: 1px solid rgba(16, 185, 129, 0.35); color: var(--emerald-700); }
+
+  /* ==================== CATALOG & PRODUCT CARDS ==================== */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .filter-pill {
+    background: var(--surface);
+    border: 1px solid var(--slate-300);
+    color: var(--slate-700);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .filter-pill:hover { border-color: var(--slate-500); color: var(--ink-900); }
+  .filter-pill.active {
+    background: var(--ink-900);
+    border-color: var(--ink-900);
+    color: var(--amber-400);
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .product-card:hover {
+    border-color: var(--slate-300);
+    box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.1);
+  }
+  .product-thumb {
+    height: 138px;
+    background: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--slate-200);
+  }
+  .product-body {
+    padding: 14px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .product-store {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--amber-700);
+    margin-bottom: 4px;
+  }
+  .product-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink-900);
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+  .tier-callout {
+    background: var(--amber-50);
+    border: 1px solid var(--amber-200);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    margin-bottom: 12px;
+  }
+  .tier-callout-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--amber-700);
+    margin-bottom: 2px;
+  }
+  .tier-callout-price {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink-950);
+  }
+  .tier-callout-normal {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--slate-500);
+    text-decoration: line-through;
+    margin-left: 4px;
+  }
+  .product-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--slate-100);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* ==================== TABLES ==================== */
+  .ui-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    text-align: left;
+  }
+  .ui-table th {
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--slate-600);
+    background: var(--slate-50);
+    border-bottom: 1px solid var(--slate-200);
+    letter-spacing: 0.02em;
+  }
+  .ui-table.dark-head th {
+    background: var(--ink-900);
+    color: var(--slate-200);
+    border-bottom: none;
+  }
+  .ui-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--slate-200);
+    vertical-align: middle;
+  }
+  .ui-table tbody tr:last-child td { border-bottom: none; }
+  .ui-table tr.row-active {
+    background: var(--amber-50);
+    box-shadow: inset 3px 0 0 var(--amber-500);
+  }
+  .ui-table tr.row-active td { color: var(--ink-950); font-weight: 600; }
+
+  /* ==================== SIDEBAR DASHBOARD (TENANT / ADMIN) ==================== */
+  .dashboard-shell {
+    display: grid;
+    grid-template-columns: 236px 1fr;
+    min-height: 560px;
+  }
+  .dash-sidebar {
+    background: var(--ink-950);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--slate-800);
+  }
+  .dash-nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--slate-400);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .dash-nav-item:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+  .dash-nav-item.active {
+    background: rgba(245, 158, 11, 0.14);
+    color: var(--amber-400);
+    font-weight: 700;
+  }
+  .dash-nav-left { display: flex; align-items: center; gap: 9px; }
+
+  /* Stepper / Progress */
+  .status-stepper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 12px 0;
+  }
+  .step-node {
+    background: var(--slate-100);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--slate-500);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .step-node.done { background: var(--emerald-50); color: var(--emerald-700); }
+  .step-node.current { background: var(--sky-50); color: var(--sky-700); border: 1px solid rgba(2, 132, 199, 0.3); font-weight: 700; }
+
+  /* Toast Notification */
+  .mockup-toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 2000;
+    background: var(--ink-950);
+    color: #fff;
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: var(--shadow-float);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .mockup-toast.show { opacity: 1; transform: translateY(0); }
+
+  /* Diagram Wrapper */
+  .diagram-card {
+    background: var(--surface);
+    border: 1px solid var(--slate-300);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+    overflow-x: auto;
+  }
+
+  /* Responsive */
+  @media (max-width: 1080px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .spec-strip { grid-template-columns: repeat(2, 1fr); }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .dashboard-shell { grid-template-columns: 1fr; }
+    .auth-split { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .top-nav { padding: 12px 18px; }
+    .showcase-section, .hero-section { padding: 36px 18px; }
+    .spec-strip, .product-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== TOP NAVIGATION ==================== -->
+<nav class="top-nav" aria-label="Navigasi Mockup">
+  <div class="brand-lockup">
+    <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <rect width="28" height="28" rx="6" fill="#F59E0B"/>
+      <path d="M6 10.5L14 6L22 10.5V17.5L14 22L6 17.5V10.5Z" stroke="#0B1120" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M6 10.5L14 15L22 10.5M14 15V22" stroke="#0B1120" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+    <span>Hub Toko Grosir</span>
+    <span class="brand-version">UI v2.0</span>
+  </div>
+  <div class="nav-links" id="topNavLinks">
+    <a href="#pengantar" class="active">Sistem Desain</a>
+    <a href="#diagram">Use Case</a>
+    <a href="#grup-auth">Autentikasi</a>
+    <a href="#grup-publik">Portal Publik</a>
+    <a href="#grup-customer">Portal Pembeli</a>
+    <a href="#grup-tenant">Portal Toko</a>
+    <a href="#grup-admin">Portal Admin Hub</a>
+  </div>
+  <div class="nav-tools">
+    <button type="button" class="toggle-notes-btn" id="toggleNotesBtn" aria-pressed="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>Catatan Teknis: Tampil</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ==================== HERO & DESIGN SYSTEM ==================== -->
+<header id="pengantar" class="hero-section">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-pills">
+        <span class="hero-pill accent">Industrial Slate &amp; Safety Amber</span>
+        <span class="hero-pill">Modular Monolith · 4 Portal</span>
+        <span class="hero-pill">13 Layar Hi-Fi Interaktif</span>
+      </div>
+      <h1 class="hero-title">Sistem Antarmuka Marketplace Hub Toko Grosir</h1>
+      <p class="hero-lead">
+        Refaktorisasi mockup Hi-Fi v2.0 berbasis arsitektur <strong>Vertical Slice</strong> (Laravel 13, Livewire 4, Reverb, Redis, MariaDB). Dilengkapi ilustrasi produk &amp; QRIS realistis, tipografi angka tabular, serta simulasi interaktif pada resolver tier grosir, keranjang multi-toko, pembayaran QRIS, fulfillment gudang, komisi berversi, dan neraca double-entry 5 akun.
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill">Plus Jakarta Sans + JetBrains Mono</span>
+        <span class="hero-pill">Midtrans QRIS Sandbox</span>
+        <span class="hero-pill">Fonnte WA &amp; Web Push VAPID</span>
+      </div>
+    </div>
+
+    <!-- Design System Token Card -->
+    <div class="token-panel">
+      <div class="token-panel-title">
+        <span>Token Visual Sistem</span>
+        <span class="mono" style="font-size:10.5px;color:var(--amber-400);">v2.0 Specification</span>
+      </div>
+      <div class="swatch-row">
+        <div class="swatch-item">
+          <div class="swatch-chip" style="background:#0B1120;"></div>
+          <span class="swatch-name">Ink 950</span>
+          <span class="swatch-hex">#0B1120</span>
+        </div>
+        <div class="swatch-item">
+          <div class="swatch-chip" style="background:#1E293B;"></div>
+          <span class="swatch-name">Slate 800</span>
+          <span class="swatch-hex">#1E293B</span>
+        </div>
+        <div class="swatch-item">
+          <div class="swatch-chip" style="background:#F59E0B;"></div>
+          <span class="swatch-name">Safety Amber</span>
+          <span class="swatch-hex">#F59E0B</span>
+        </div>
+        <div class="swatch-item">
+          <div class="swatch-chip" style="background:#059669;"></div>
+          <span class="swatch-name">Emerald</span>
+          <span class="swatch-hex">#059669</span>
+        </div>
+        <div class="swatch-item">
+          <div class="swatch-chip" style="background:#F8FAFC;"></div>
+          <span class="swatch-name">Surface</span>
+          <span class="swatch-hex">#F8FAFC</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:12px;border-top:1px solid rgba(148,163,184,0.18);">
+        <span class="ui-badge badge-emerald">Aktif</span>
+        <span class="ui-badge badge-amber">Menunggu Packing</span>
+        <span class="ui-badge badge-sky">Dalam Pengiriman</span>
+        <span class="ui-badge badge-rose">Klaim Refund</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 Pillar Architecture Summary -->
+  <div class="spec-strip">
+    <div class="spec-card">
+      <h3>Transaksi Multi-Toko</h3>
+      <p>Satu keranjang Redis per pengguna. Checkout atomik menghasilkan 1 Order Induk dengan banyak Sub-Order toko dan ongkir per berat (gram &rarr; kg).</p>
+    </div>
+    <div class="spec-card tone-slate">
+      <h3>Harga Tier Grosir</h3>
+      <p>Satuan fleksibel (kardus, karung, pack, rim, kg, liter) dengan harga normal + maks. 4 tier otomatis (<span class="mono">min_qty &rarr; harga</span>).</p>
+    </div>
+    <div class="spec-card tone-emerald">
+      <h3>Pembayaran &amp; Ledger 5 Akun</h3>
+      <p>QRIS Dinamis Midtrans + pembukuan double-entry (<span class="mono">1000, 2000, 2100, 2110, 3000</span>). Dana ditahan di 2100 hingga pesanan selesai.</p>
+    </div>
+    <div class="spec-card tone-sky">
+      <h3>Notifikasi Ganda Real-Time</h3>
+      <p>Pembaruan status pesanan dikirim otomatis via WhatsApp Fonnte (<span class="mono">users.phone</span>), Web Push VAPID, dan Laravel Reverb.</p>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== SECTION 1: USE CASE DIAGRAM ==================== -->
+<section id="diagram" class="showcase-section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Arsitektur · UML 2.5.1</div>
+        <h2 class="section-title">Diagram Use Case Sistem Hub Toko Grosir</h2>
+        <p class="section-desc">
+          Pemetaan batas sistem <strong>Modular Monolith</strong> yang melibatkan 3 Aktor Utama (Pembeli, Admin Toko Grosir, Admin Hub) dan 3 Aktor Sekunder (Midtrans QRIS, Fonnte WhatsApp, Web Push Service).
+        </p>
+      </div>
+    </div>
+
+    <div class="diagram-card">
+      <svg width="1240" height="820" viewBox="0 0 1240 820" font-family="'Plus Jakarta Sans', sans-serif" role="img" aria-label="Diagram Use Case Sistem Hub Toko Grosir">
+        <defs>
+          <g id="actor-human">
+            <circle cx="0" cy="-30" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+            <line x1="0" y1="-20" x2="0" y2="6" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="-15" y1="-10" x2="15" y2="-10" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="0" y1="6" x2="-12" y2="24" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="0" y1="6" x2="12" y2="24" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+          <g id="actor-sys">
+            <rect x="-26" y="-20" width="52" height="40" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+            <rect x="-18" y="-11" width="36" height="5" rx="2" fill="#f59e0b"/>
+            <rect x="-18" y="-1" width="22" height="4" rx="2" fill="#94a3b8"/>
+            <rect x="-18" y="7" width="28" height="4" rx="2" fill="#64748b"/>
+          </g>
+          <filter id="uc-shadow" x="-5%" y="-10%" width="110%" height="130%">
+            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+          </filter>
+        </defs>
+
+        <!-- System Boundary -->
+        <rect x="210" y="20" width="820" height="776" rx="14" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+        <path d="M210 34 C210 26 216 20 224 20 L1016 20 C1024 20 1030 26 1030 34 L1030 66 L210 66 Z" fill="#0b1120"/>
+        <text x="234" y="48" font-size="13.5" font-weight="800" fill="#fbbf24" letter-spacing="0.4">Sistem Platform Hub Toko Grosir (Modular Monolith · 4 Portal)</text>
+
+        <!-- Swimlane Bands -->
+        <rect x="224" y="80" width="792" height="106" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+        <text x="240" y="100" font-size="10.5" font-weight="700" fill="#64748b">PORTAL 1 · PUBLIK / WEB</text>
+
+        <rect x="224" y="200" width="792" height="224" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+        <text x="240" y="220" font-size="10.5" font-weight="700" fill="#b45309">PORTAL 2 · PEMBELI (AUTH:WEB)</text>
+
+        <rect x="224" y="438" width="792" height="164" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+        <text x="240" y="458" font-size="10.5" font-weight="700" fill="#0369a1">PORTAL 3 · TENANT / ADMIN TOKO GROSIR</text>
+
+        <rect x="224" y="616" width="792" height="164" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+        <text x="240" y="636" font-size="10.5" font-weight="700" fill="#047857">PORTAL 4 · ADMIN HUB (PLATFORM OWNER)</text>
+
+        <!-- Connector Lines (rendered behind ellipses) -->
+        <g stroke="#64748b" stroke-width="1.4" fill="none">
+          <path d="M132 252 C180 252, 200 138, 285 138"/>
+          <path d="M132 262 C190 262, 210 268, 285 268"/>
+          <path d="M132 272 C240 272, 420 268, 520 268"/>
+          <path d="M132 282 C260 282, 650 268, 765 268"/>
+          <path d="M132 292 C200 320, 230 368, 285 368"/>
+          <path d="M132 300 C240 345, 420 368, 520 368"/>
+          <path d="M132 308 C270 370, 640 368, 765 368"/>
+        </g>
+
+        <!-- Secondary Connectors -->
+        <g stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4" fill="none">
+          <path d="M132 518 C210 490, 250 398, 330 392"/>
+          <path d="M132 536 C250 610, 420 712, 520 712"/>
+        </g>
+        <g stroke="#059669" stroke-width="1.6" stroke-dasharray="5 4" fill="none">
+          <path d="M1108 265 C1020 275, 960 368, 955 368"/>
+          <path d="M1108 275 C940 315, 760 368, 715 368"/>
+        </g>
+        <g stroke="#0284c7" stroke-width="1.5" fill="none">
+          <path d="M1108 518 C960 518, 600 526, 485 526"/>
+          <path d="M1108 526 C950 526, 780 526, 720 526"/>
+          <path d="M1108 534 C1040 534, 990 526, 955 526"/>
+        </g>
+        <g stroke="#047857" stroke-width="1.5" fill="none">
+          <path d="M1108 706 C940 706, 590 712, 485 712"/>
+          <path d="M1108 714 C940 714, 780 712, 720 712"/>
+          <path d="M1108 722 C1040 722, 990 712, 955 712"/>
+        </g>
+
+        <!-- Actors Left -->
+        <use href="#actor-human" x="96" y="274"/>
+        <text x="96" y="318" font-size="13" font-weight="800" text-anchor="middle" fill="#0f172a">Pembeli</text>
+        <text x="96" y="334" font-size="10.5" font-weight="600" text-anchor="middle" fill="#d97706">«customer»</text>
+
+        <use href="#actor-sys" x="96" y="524"/>
+        <text x="96" y="562" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">Midtrans QRIS</text>
+        <text x="96" y="577" font-size="10" text-anchor="middle" fill="#64748b">«payment gateway»</text>
+
+        <!-- Actors Right -->
+        <use href="#actor-sys" x="1144" y="268"/>
+        <text x="1144" y="306" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">Fonnte &amp; Web Push</text>
+        <text x="1144" y="321" font-size="10" text-anchor="middle" fill="#64748b">«notification»</text>
+
+        <use href="#actor-human" x="1144" y="522"/>
+        <text x="1144" y="566" font-size="13" font-weight="800" text-anchor="middle" fill="#0f172a">Admin Toko</text>
+        <text x="1144" y="582" font-size="10.5" font-weight="600" text-anchor="middle" fill="#0284c7">«store_admin»</text>
+
+        <use href="#actor-human" x="1144" y="712"/>
+        <text x="1144" y="756" font-size="13" font-weight="800" text-anchor="middle" fill="#0f172a">Admin Hub</text>
+        <text x="1144" y="772" font-size="10.5" font-weight="600" text-anchor="middle" fill="#047857">«admin_hub»</text>
+
+        <!-- Use Case Nodes -->
+        <!-- Portal 1 -->
+        <g transform="translate(385, 138)" filter="url(#uc-shadow)">
+          <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+          <text x="0" y="-4" font-size="10.5" font-weight="800" text-anchor="middle" fill="#d97706">UC-01</text>
+          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Katalog Publik Lintas Toko</text>
+        </g>
+        <g transform="translate(620, 138)" filter="url(#uc-shadow)">
+          <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+          <text x="0" y="-4" font-size="10.5" font-weight="800" text-anchor="middle" fill="#d97706">UC-02</text>
+          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Detail &amp; Tier Harga Grosir</text>
+        </g>
+
+        <!-- Portal 2 -->
+        <g transform="translate(385, 268)" filter="url(#uc-shadow)">
+          <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+          <text x="0" y="-4" font-size="10.5" font-weight="800" text-anchor="middle" fill="#b45309">UC-03</text>
+          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Daftar Akun (WA Wajib)</text>
+        </g>
+        <g transform="translate(620, 268)" filter="url(#uc-shadow)">
+          <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+          <text x="0" y="-4" font-size="10.5" font-weight="800" text-anchor="middle" fill="#b45309">UC-04</text>
+          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Keranjang Multi-Toko Redis</text>
+        </g>
+        <g transform="translate(860, 268)" filter="url(#uc-shadow)">
+          <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+          <text x="0" y="-4" font-size="10.5" font-weight="800" text-anchor="middle" fill="#b45309">UC-05</text>
+          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Checkout &amp; Ongkir Berat</text>
+        </g>
+
+        <g transform="translate(385, 368)" filter="url(#uc-shadow)">
+          <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+          <text x="0" y="-4" font-size="10.5" font-weight="800" text-anchor="middle" fill="#b45309">UC-06</text>
+          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Bayar QRIS Dinamis</text>
+        </g>
+        <g transform="translate(620, 368)" filter="url(#uc-shadow)">
+          <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+          <text x="0" y="-4" font-size="10.5" font-weight="800" text-anchor="middle" fill="#b45309">UC-07</text>
+          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Lacak Resi &amp; Pengiriman</text>
+        </g>
+        <g transform="translate(860, 368)" filter="url(#uc-shadow)">
+          <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+          <text x="0" y="-4" font-size="10.5" font-weight="800" text-anchor="middle" fill="#b45309">UC-08</text>
+          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Klaim Refund &amp; Bukti Foto</text>
+        </g>
+
+        <!-- Portal 3 -->
+        <g transform="translate(385, 526)" filter="url(#uc-shadow)">
+          <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#0369a1" stroke-width="1.6"/>
+          <text x="0" y="-4" font-size="10.5" font-weight="800" text-anchor="middle" fill="#0369a1">UC-10</text>
+          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Kelola Produk &amp; 4 Tier</text>
+        </g>
+        <g transform="translate(620, 526)" filter="url(#uc-shadow)">
+          <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#0369a1" stroke-width="1.6"/>
+          <text x="0" y="-4" font-size="10.5" font-weight="800" text-anchor="middle" fill="#0369a1">UC-11</text>
+          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Fulfillment &amp; Input Resi</text>
+        </g>
+        <g transform="translate(860, 526)" filter="url(#uc-shadow)">
+          <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#0369a1" stroke-width="1.6"/>
+          <text x="0" y="-4" font-size="10.5" font-weight="800" text-anchor="middle" fill="#0369a1">UC-12</text>
+          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Tarik Saldo (Withdrawal)</text>
+        </g>
+
+        <!-- Portal 4 -->
+        <g transform="translate(385, 712)" filter="url(#uc-shadow)">
+          <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#047857" stroke-width="1.6"/>
+          <text x="0" y="-4" font-size="10.5" font-weight="800" text-anchor="middle" fill="#047857">UC-13</text>
+          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Atur Komisi Berversi</text>
+        </g>
+        <g transform="translate(620, 712)" filter="url(#uc-shadow)">
+          <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#047857" stroke-width="1.6"/>
+          <text x="0" y="-4" font-size="10.5" font-weight="800" text-anchor="middle" fill="#047857">UC-14</text>
+          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Review Refund (Midtrans)</text>
+        </g>
+        <g transform="translate(860, 712)" filter="url(#uc-shadow)">
+          <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#047857" stroke-width="1.6"/>
+          <text x="0" y="-4" font-size="10.5" font-weight="800" text-anchor="middle" fill="#047857">UC-15</text>
+          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Ledger 5 Akun &amp; Ekspor</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 2: AUTENTIKASI ==================== -->
+<section id="grup-auth" class="showcase-section surface-alt">
+  <div class="section-inner">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Autentikasi · Laravel Fortify</div>
+        <h2 class="section-title">Login, Registrasi Pembeli &amp; Logout</h2>
+        <p class="section-desc">
+          Alur autentikasi terpadu untuk seluruh portal. Pembeli mendaftar mandiri dengan nomor WhatsApp wajib, sedangkan staf toko dan admin hub didaftarkan oleh admin. Setelah masuk, pengguna diarahkan sesuai peran: <code>customer</code>, <code>store_admin</code>, atau <code>admin_hub</code>.
+        </p>
+      </div>
+    </div>
+
+    <div class="screens-row">
+      <!-- AUTH-01: Login Desktop -->
+      <div class="screen-card">
+        <div class="screen-meta">
+          <span class="meta-id">SCREEN-AUTH-01</span>
+          <span class="meta-title">Login Pengguna (Desktop)</span>
+          <span class="meta-route">POST /login</span>
+        </div>
+        <div class="desktop-frame w-md">
+          <div class="browser-chrome">
+            <div class="traffic-lights"><span class="tl-dot tl-red"></span><span class="tl-dot tl-yellow"></span><span class="tl-dot tl-green"></span></div>
+            <div class="url-pill"><span class="url-lock">&#128274;</span><span>https://<span class="url-host">hubgrosir.test</span>/login</span></div>
+          </div>
+          <div class="auth-split">
+            <div class="auth-aside">
+              <div class="brand-lockup" style="font-size:14px;">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="#F59E0B"/><path d="M6 10.5L14 6L22 10.5V17.5L14 22L6 17.5V10.5Z" stroke="#0B1120" stroke-width="2"/><path d="M6 10.5L14 15L22 10.5M14 15V22" stroke="#0B1120" stroke-width="2"/></svg>
+                <span>Hub Toko Grosir</span>
+              </div>
+              <div>
+                <h3 style="margin:0 0 10px;font-size:23px;font-weight:800;line-height:1.22;letter-spacing:-0.025em;">Belanja grosir lintas toko dalam satu keranjang.</h3>
+                <p style="margin:0;font-size:12.5px;color:var(--slate-300);line-height:1.6;">Harga tier otomatis, ongkir dihitung per berat sub-order, dan pemantauan resi kargo dari satu akun.</p>
+              </div>
+              <div class="auth-feature-list">
+                <div class="auth-feature-item"><span style="color:var(--amber-400);">&#10003;</span><span>Potongan hingga 4 tier grosir otomatis</span></div>
+                <div class="auth-feature-item"><span style="color:var(--amber-400);">&#10003;</span><span>Pembayaran QRIS Dinamis satu tagihan</span></div>
+                <div class="auth-feature-item"><span style="color:var(--amber-400);">&#10003;</span><span>Notifikasi status real-time ke WhatsApp</span></div>
+              </div>
+            </div>
+            <div class="auth-main">
+              <h3 style="margin:0 0 4px;font-size:21px;font-weight:800;color:var(--ink-950);letter-spacing:-0.02em;">Masuk ke akun</h3>
+              <p style="margin:0 0 20px;font-size:12.5px;color:var(--slate-500);">Gunakan email dan password yang telah terdaftar.</p>
+              <form style="display:flex;flex-direction:column;gap:14px;" onsubmit="return false;">
+                <div>
+                  <label class="ui-label">Email</label>
+                  <input class="ui-input" type="email" value="budi.berkah@gmail.com">
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                    <label class="ui-label" style="margin:0;">Password</label>
+                    <a href="#grup-auth" style="font-size:11.5px;font-weight:600;">Lupa password?</a>
+                  </div>
+                  <input class="ui-input" type="password" value="••••••••••••">
+                </div>
+                <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--slate-700);font-weight:600;cursor:pointer;">
+                  <input type="checkbox" checked style="accent-color:var(--amber-500);width:15px;height:15px;">
+                  Ingat saya di perangkat ini
+                </label>
+                <button type="button" class="ui-btn ui-btn-primary ui-btn-lg ui-btn-block" onclick="showToast('Login berhasil — mengarahkan ke /katalog')">Masuk ke Portal</button>
+              </form>
+              <div class="auth-alert error" style="margin-top:16px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span>Contoh galat: Email atau password tidak sesuai.</span>
+              </div>
+              <div style="margin-top:auto;padding-top:18px;text-align:center;font-size:12px;color:var(--slate-600);">
+                Belum punya akun? <a href="#auth-register" style="font-weight:700;">Daftar sebagai pembeli</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tech-note w-md">
+          <strong>Pengalihan Peran:</strong> <code>customer</code> &rarr; <code>/katalog</code>, <code>store_admin</code> &rarr; <code>/toko/{slug}/produk</code>, <code>admin_hub</code> &rarr; <code>/admin/komisi</code>. Rate limit login 5 percobaan/menit.
+        </div>
+      </div>
+
+      <!-- AUTH-04: Mobile Login & Logout Success -->
+      <div class="screen-card">
+        <div class="screen-meta">
+          <span class="meta-id">SCREEN-AUTH-04</span>
+          <span class="meta-title">Login Mobile &amp; Status Logout</span>
+          <span class="meta-route">GET /login</span>
+        </div>
+        <div class="mobile-frame">
+          <div class="mobile-status">
+            <span>09:41</span>
+            <div class="mobile-island"></div>
+            <span>5G · 94%</span>
+          </div>
+          <div class="mobile-body" style="padding:22px 22px 16px;">
+            <div class="app-brand" style="margin-bottom:20px;">
+              <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="#F59E0B"/><path d="M6 10.5L14 6L22 10.5V17.5L14 22L6 17.5V10.5Z" stroke="#0B1120" stroke-width="2"/></svg>
+              <span>Hub Toko Grosir</span>
+            </div>
+            <div class="auth-alert success" style="margin-bottom:18px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Anda berhasil keluar dari akun.</span>
+            </div>
+            <h3 style="margin:0 0 4px;font-size:21px;font-weight:800;color:var(--ink-950);">Masuk ke akun</h3>
+            <p style="margin:0 0 20px;font-size:12.5px;color:var(--slate-500);">Lanjutkan belanja grosir dan pantau pengiriman kargo Anda.</p>
+            <form style="display:flex;flex-direction:column;gap:14px;" onsubmit="return false;">
+              <div>
+                <label class="ui-label">Email</label>
+                <input class="ui-input" type="email" placeholder="nama@tokokelontong.id">
+              </div>
+              <div>
+                <label class="ui-label">Password</label>
+                <input class="ui-input" type="password" placeholder="Masukkan password">
+              </div>
+              <button type="button" class="ui-btn ui-btn-primary ui-btn-lg ui-btn-block" style="margin-top:4px;" onclick="showToast('Login mobile berhasil')">Masuk</button>
+            </form>
+            <div style="margin-top:auto;text-align:center;font-size:12px;color:var(--slate-600);padding-top:20px;">
+              Belum punya akun? <a href="#auth-register" style="font-weight:700;">Daftar di sini</a>
+            </div>
+          </div>
+          <div class="mobile-home-bar"></div>
+        </div>
+      </div>
+
+      <!-- AUTH-02: Registrasi Desktop -->
+      <div class="screen-card" id="auth-register">
+        <div class="screen-meta">
+          <span class="meta-id">SCREEN-AUTH-02</span>
+          <span class="meta-title">Registrasi Pembeli (Desktop)</span>
+          <span class="meta-route">POST /register</span>
+        </div>
+        <div class="desktop-frame w-md">
+          <div class="browser-chrome">
+            <div class="traffic-lights"><span class="tl-dot tl-red"></span><span class="tl-dot tl-yellow"></span><span class="tl-dot tl-green"></span></div>
+            <div class="url-pill"><span class="url-lock">&#128274;</span><span>https://<span class="url-host">hubgrosir.test</span>/register</span></div>
+          </div>
+          <div class="auth-split">
+            <div class="auth-aside">
+              <div class="brand-lockup" style="font-size:14px;">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="#F59E0B"/><path d="M6 10.5L14 6L22 10.5V17.5L14 22L6 17.5V10.5Z" stroke="#0B1120" stroke-width="2"/></svg>
+                <span>Hub Toko Grosir</span>
+              </div>
+              <div>
+                <h3 style="margin:0 0 10px;font-size:22px;font-weight:800;line-height:1.24;">Daftar sekali, belanja dari banyak toko grosir.</h3>
+                <p style="margin:0;font-size:12.5px;color:var(--slate-300);line-height:1.6;">Nomor WhatsApp dipakai untuk notifikasi pembayaran, pengiriman, dan resi kargo. Tanpa verifikasi OTP pada fase MVP.</p>
+              </div>
+              <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:12px 14px;font-size:11.5px;color:var(--slate-300);">
+                <strong style="color:var(--amber-400);display:block;margin-bottom:3px;">Akun Otomatis Terlindungi</strong>
+                Isi keranjang Redis tetap tersimpan lintas sesi perangkat Anda.
+              </div>
+            </div>
+            <div class="auth-main">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--slate-100);padding:4px;border-radius:8px;margin-bottom:14px;font-size:11.5px;font-weight:700;">
+                <span style="background:#fff;color:var(--ink-950);text-align:center;padding:6px 10px;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,0.06);">Pembeli</span>
+                <a href="#screen-auth-05" style="color:var(--slate-600);text-align:center;padding:6px 10px;border-radius:6px;">Mitra Toko (Owner)</a>
+              </div>
+              <h3 style="margin:0 0 4px;font-size:21px;font-weight:800;color:var(--ink-950);">Buat akun pembeli</h3>
+              <p style="margin:0 0 16px;font-size:12.5px;color:var(--slate-500);">Lengkapi data toko atau pemilik untuk mulai berbelanja.</p>
+              <form style="display:flex;flex-direction:column;gap:12px;" onsubmit="return false;">
+                <div>
+                  <label class="ui-label">Nama Pemilik / Toko Kelontong</label>
+                  <input class="ui-input" type="text" value="Budi Santoso (Toko Berkah)">
+                </div>
+                <div>
+                  <label class="ui-label">Email</label>
+                  <input class="ui-input" type="email" value="budi.berkah@gmail.com">
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                    <label class="ui-label" style="margin:0;">Nomor WhatsApp (Wajib)</label>
+                    <span class="ui-badge badge-amber" style="font-size:10px;">Target Notifikasi Fonnte</span>
+                  </div>
+                  <input class="ui-input emphasis" type="tel" value="081234567890">
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <div>
+                    <label class="ui-label">Password</label>
+                    <input class="ui-input" type="password" value="••••••••••••">
+                  </div>
+                  <div>
+                    <label class="ui-label">Konfirmasi Password</label>
+                    <input class="ui-input" type="password" value="••••••••••••">
+                  </div>
+                </div>
+                <label style="display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--slate-700);font-weight:600;">
+                  <input type="checkbox" checked style="accent-color:var(--amber-500);">
+                  Saya menyetujui syarat dan ketentuan platform
+                </label>
+                <button type="button" class="ui-btn ui-btn-primary ui-btn-lg ui-btn-block" onclick="showToast('Akun pembeli berhasil didaftarkan')">Daftar &amp; Mulai Belanja</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="tech-note w-md">
+          <strong>Validasi:</strong> <code>users.phone</code> wajib &amp; unik, password minimal 8 karakter, peran otomatis <code>customer</code>.
+        </div>
+      </div>
+
+      <!-- AUTH-03: Logout Modal -->
+      <div class="screen-card">
+        <div class="screen-meta">
+          <span class="meta-id">SCREEN-AUTH-03</span>
+          <span class="meta-title">Menu Akun &amp; Konfirmasi Logout</span>
+          <span class="meta-route">POST /logout</span>
+        </div>
+        <div class="desktop-frame w-md" style="width:480px;">
+          <div class="browser-chrome">
+            <div class="traffic-lights"><span class="tl-dot tl-red"></span><span class="tl-dot tl-yellow"></span><span class="tl-dot tl-green"></span></div>
+            <div class="url-pill"><span class="url-lock">&#128274;</span><span>https://<span class="url-host">hubgrosir.test</span>/katalog</span></div>
+          </div>
+          <div style="background:var(--slate-50);min-height:460px;position:relative;">
+            <div class="app-topbar" style="padding:12px 18px;">
+              <div class="app-brand" style="font-size:13.5px;">
+                <svg width="20" height="20" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="#F59E0B"/><path d="M6 10.5L14 6L22 10.5V17.5L14 22L6 17.5V10.5Z" stroke="#0B1120" stroke-width="2"/></svg>
+                <span>Hub Toko Grosir</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="ui-badge badge-slate">Keranjang (3)</span>
+                <div style="display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--slate-300);border-radius:999px;padding:4px 10px 4px 5px;">
+                  <span style="width:22px;height:22px;border-radius:50%;background:var(--ink-900);color:var(--amber-400);font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">BS</span>
+                  <span style="font-size:12px;font-weight:700;">Budi S.</span>
+                </div>
+              </div>
+            </div>
+            <!-- Overlay Dialog -->
+            <div style="position:absolute;inset:0;background:rgba(11,17,32,0.56);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;padding:20px;">
+              <div style="width:100%;max-width:356px;background:#fff;border-radius:12px;border-top:4px solid var(--amber-500);box-shadow:var(--shadow-float);padding:24px;">
+                <div style="width:38px;height:38px;border-radius:10px;background:var(--amber-50);color:var(--amber-700);display:flex;align-items:center;justify-content:center;margin-bottom:12px;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                </div>
+                <h3 style="margin:0 0 6px;font-size:17px;font-weight:800;color:var(--ink-950);">Keluar dari akun?</h3>
+                <p style="margin:0 0 18px;font-size:12.5px;color:var(--slate-600);line-height:1.55;">Sesi Anda akan diakhiri di perangkat ini. Isi keranjang Redis tetap tersimpan di akun dan bisa dilanjutkan saat masuk kembali.</p>
+                <div style="display:flex;gap:10px;">
+                  <button type="button" class="ui-btn ui-btn-outline" style="flex:1;" onclick="showToast('Logout dibatalkan')">Batal</button>
+                  <button type="button" class="ui-btn ui-btn-slate" style="flex:1;" onclick="showToast('Sesi diinvalidasi — dialihkan ke /login')">Ya, Keluar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tech-note" style="max-width:480px;">
+          <strong>Keamanan Logout:</strong> <code>POST /logout</code> + CSRF menginvalidasi sesi &amp; regenerasi token tanpa menghapus <code>cart:user:{id}</code>.
+        </div>
+      </div>
+
+      <!-- AUTH-05: Pengajuan Mitra Toko Mandiri -->
+      <div class="screen-card" id="screen-auth-05">
+        <div class="screen-meta">
+          <span class="meta-id">SCREEN-AUTH-05</span>
+          <span class="meta-title">Pengajuan Mitra Toko Mandiri (Menunggu Persetujuan Admin)</span>
+          <span class="meta-route">POST /daftar-mitra</span>
+        </div>
+        <div class="desktop-frame w-md">
+          <div class="browser-chrome">
+            <div class="traffic-lights"><span class="tl-dot tl-red"></span><span class="tl-dot tl-yellow"></span><span class="tl-dot tl-green"></span></div>
+            <div class="url-pill"><span class="url-lock">&#128274;</span><span>https://<span class="url-host">hubgrosir.test</span>/daftar-mitra</span></div>
+          </div>
+          <div class="auth-split">
+            <div class="auth-aside">
+              <div class="brand-lockup" style="font-size:14px;">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="#F59E0B"/><path d="M6 10.5L14 6L22 10.5V17.5L14 22L6 17.5V10.5Z" stroke="#0B1120" stroke-width="2"/></svg>
+                <span>Hub Toko Grosir</span>
+              </div>
+              <div>
+                <h3 style="margin:0 0 10px;font-size:21px;font-weight:800;line-height:1.25;">Buka toko grosir Anda dan jangkau ribuan warung.</h3>
+                <p style="margin:0;font-size:12.5px;color:var(--slate-300);line-height:1.6;">Pengajuan masuk antrean verifikasi Admin Hub. Setelah disetujui, akun owner diaktifkan dan tautan kata sandi dikirim ke surel terdaftar.</p>
+              </div>
+              <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:12px 14px;font-size:11.5px;color:var(--slate-300);">
+                <strong style="color:var(--amber-400);display:block;margin-bottom:4px;">Status Awal: Pending Review</strong>
+                Toko baru tampil di katalog publik setelah Admin Hub menetapkan komisi &amp; ongkir awal.
+              </div>
+            </div>
+            <div class="auth-main">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--slate-100);padding:4px;border-radius:8px;margin-bottom:14px;font-size:11.5px;font-weight:700;">
+                <a href="#auth-register" style="color:var(--slate-600);text-align:center;padding:6px 10px;border-radius:6px;">Pembeli</a>
+                <span style="background:#fff;color:var(--ink-950);text-align:center;padding:6px 10px;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,0.06);">Mitra Toko (Owner)</span>
+              </div>
+              <h3 style="margin:0 0 4px;font-size:20px;font-weight:800;color:var(--ink-950);">Ajukan Mitra Toko Grosir</h3>
+              <p style="margin:0 0 14px;font-size:12px;color:var(--slate-500);">Isi identitas toko, PIC, nomor WA, dan rekening pencairan.</p>
+              <form style="display:flex;flex-direction:column;gap:10px;" onsubmit="return false;">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <div><label class="ui-label">Nama Toko Grosir</label><input class="ui-input" value="Grosir Jaya Abadi"></div>
+                  <div><label class="ui-label">Slug URL</label><input class="ui-input mono" value="grosir-jaya-abadi"></div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <div><label class="ui-label">Nama Owner (PIC)</label><input class="ui-input" value="Slamet Riyadi"></div>
+                  <div><label class="ui-label">Nomor WhatsApp</label><input class="ui-input mono" value="081299887766"></div>
+                </div>
+                <div><label class="ui-label">Surel Pemilik (Aktivasi Akun)</label><input class="ui-input" value="slamet@jayaabadi.test"></div>
+                <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:10px;">
+                  <div><label class="ui-label">Bank Pencairan</label><input class="ui-input" value="BCA · Slamet R."></div>
+                  <div><label class="ui-label">Nomor Rekening</label><input class="ui-input mono" value="8877665544"></div>
+                </div>
+                <button type="button" class="ui-btn ui-btn-primary ui-btn-lg ui-btn-block" style="margin-top:4px;" onclick="showToast('Pengajuan mitra dikirim — menunggu persetujuan Admin Hub')">Kirim Pengajuan Mitra Toko</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="tech-note w-md">
+          <strong>Persetujuan Admin Hub:</strong> Data disimpan di <code>store_applications</code> (rekening terenkripsi). Admin Hub meninjau di <code>/admin/pengajuan-toko</code>, lalu klik Setujui untuk membentuk <code>Store</code> + akun owner secara atomik.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 3: PORTAL PUBLIK ==================== -->
+<section id="grup-publik" class="showcase-section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Portal 1 · PortalRoutes::web</div>
+        <h2 class="section-title">Portal Publik — Katalog Lintas Toko &amp; Tier Harga</h2>
+        <p class="section-desc">
+          Dapat diakses publik tanpa login. Memanfaatkan <code>PublicCatalogQuery</code> dengan bypass scope terkontrol untuk menampilkan produk dan toko berstatus aktif tanpa N+1 query.
+        </p>
+      </div>
+    </div>
+
+    <div class="screens-stack">
+      <!-- SCREEN-PUB-01: Katalog Publik -->
+      <div class="screen-card">
+        <div class="screen-meta">
+          <span class="meta-id">SCREEN-PUB-01</span>
+          <span class="meta-title">Katalog Publik Lintas Toko Grosir</span>
+          <span class="meta-route">/katalog</span>
+          <span class="meta-interactive"><span class="pulse-dot"></span>Interaktif: Filter Kategori &amp; Toko</span>
+        </div>
+
+        <div class="desktop-frame">
+          <div class="browser-chrome">
+            <div class="traffic-lights"><span class="tl-dot tl-red"></span><span class="tl-dot tl-yellow"></span><span class="tl-dot tl-green"></span></div>
+            <div class="url-pill"><span class="url-lock">&#128274;</span><span>https://<span class="url-host">hubgrosir.test</span>/katalog</span></div>
+          </div>
+
+          <!-- App Topbar -->
+          <div class="app-topbar">
+            <div class="app-brand">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="#F59E0B"/><path d="M6 10.5L14 6L22 10.5V17.5L14 22L6 17.5V10.5Z" stroke="#0B1120" stroke-width="2"/><path d="M6 10.5L14 15L22 10.5M14 15V22" stroke="#0B1120" stroke-width="2"/></svg>
+              <span>Hub Toko Grosir</span>
+            </div>
+            <div class="search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="catalogSearch" placeholder="Cari minyak, beras, sabun, kertas A4...">
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <a href="#grup-auth" class="ui-btn ui-btn-outline ui-btn-sm">Masuk</a>
+              <a href="#auth-register" class="ui-btn ui-btn-primary ui-btn-sm">Daftar Pembeli</a>
+            </div>
+          </div>
+
+          <div style="background:var(--slate-50);padding:20px 24px 28px;">
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+              <button type="button" class="filter-pill active" data-cat="all">Semua Produk (4)</button>
+              <button type="button" class="filter-pill" data-cat="pangan">Bahan Pangan</button>
+              <button type="button" class="filter-pill" data-cat="kebersihan">Kebersihan &amp; Sabun</button>
+              <button type="button" class="filter-pill" data-cat="atk">Alat Tulis &amp; Kertas</button>
+              <div style="margin-left:auto;display:flex;align-items:center;gap:8px;">
+                <span style="font-size:11.5px;font-weight:600;color:var(--slate-500);">Filter Toko:</span>
+                <select id="storeFilter" class="ui-select" style="width:auto;padding:6px 10px;font-size:12px;">
+                  <option value="all">Semua Toko Mitra (14 Toko)</option>
+                  <option value="makmur">Grosir Makmur Jaya (Surabaya)</option>
+                  <option value="rejeki">Sumber Rejeki Sembako (Sidoarjo)</option>
+                  <option value="berkah">Berkah Pangan Nusantara (Gresik)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="product-grid" id="catalogGrid">
+              <!-- Card 1: Minyak Goreng -->
+              <article class="product-card" data-cat="pangan" data-store="makmur" data-name="minyak goreng sawit 2l kardus">
+                <div class="product-thumb">
+                  <svg width="110" height="92" viewBox="0 0 110 92" fill="none" aria-hidden="true">
+                    <rect x="16" y="24" width="78" height="54" rx="5" fill="#D9A066" stroke="#854D0E" stroke-width="2"/>
+                    <path d="M16 36H94" stroke="#854D0E" stroke-width="1.5"/>
+                    <rect x="46" y="24" width="18" height="54" fill="#FDE68A" fill-opacity="0.45"/>
+                    <rect x="28" y="46" width="54" height="20" rx="3" fill="#FFFBEB"/>
+                    <text x="55" y="59" text-anchor="middle" font-size="9" font-weight="800" fill="#B45309">SAWIT 2L × 6</text>
+                    <path d="M24 24L32 14H78L86 24" fill="#E6B882" stroke="#854D0E" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="ui-badge badge-slate" style="position:absolute;top:10px;left:10px;background:rgba(255,255,255,0.92);">Kardus · 12 kg</span>
+                </div>
+                <div class="product-body">
+                  <div class="product-store">Grosir Makmur Jaya · Surabaya</div>
+                  <div class="product-name">Minyak Goreng Sawit 2L (Kardus isi 6 Pouch)</div>
+                  <div class="tier-callout">
+                    <div class="tier-callout-label">Tier Grosir Terbaik (&ge; 25 Kardus)</div>
+                    <div class="price"><span class="tier-callout-price">Rp138.000</span><span class="tier-callout-normal">Rp160.000</span></div>
+                  </div>
+                  <div class="product-foot">
+                    <div>
+                      <div style="font-size:10.5px;color:var(--slate-500);">Stok Gudang</div>
+                      <div class="num" style="font-size:12.5px;font-weight:800;color:var(--emerald-700);">240 Kardus</div>
+                    </div>
+                    <a href="#screen-pub-02" class="ui-btn ui-btn-primary ui-btn-sm">Lihat Tier</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 2: Beras Karung -->
+              <article class="product-card" data-cat="pangan" data-store="rejeki" data-name="beras premium rojolele 25kg karung">
+                <div class="product-thumb">
+                  <svg width="110" height="92" viewBox="0 0 110 92" fill="none" aria-hidden="true">
+                    <path d="M28 24C28 18 36 14 55 14C74 14 82 18 82 24L86 72C86 78 76 82 55 82C34 82 24 78 24 72L28 24Z" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+                    <path d="M32 22H78" stroke="#D97706" stroke-width="2.5" stroke-dasharray="4 3"/>
+                    <rect x="33" y="38" width="44" height="28" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.4"/>
+                    <text x="55" y="50" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0F172A">ROJOLELE</text>
+                    <text x="55" y="61" text-anchor="middle" font-size="8" font-weight="700" fill="#B45309">25 KG</text>
+                  </svg>
+                  <span class="ui-badge badge-slate" style="position:absolute;top:10px;left:10px;background:rgba(255,255,255,0.92);">Karung · 25 kg</span>
+                </div>
+                <div class="product-body">
+                  <div class="product-store">Sumber Rejeki · Sidoarjo</div>
+                  <div class="product-name">Beras Premium Rojolele 25kg (Karung Jahit)</div>
+                  <div class="tier-callout">
+                    <div class="tier-callout-label">Tier Grosir Terbaik (&ge; 20 Karung)</div>
+                    <div class="price"><span class="tier-callout-price">Rp345.000</span><span class="tier-callout-normal">Rp365.000</span></div>
+                  </div>
+                  <div class="product-foot">
+                    <div>
+                      <div style="font-size:10.5px;color:var(--slate-500);">Stok Gudang</div>
+                      <div class="num" style="font-size:12.5px;font-weight:800;color:var(--emerald-700);">85 Karung</div>
+                    </div>
+                    <a href="#screen-pub-02" class="ui-btn ui-btn-primary ui-btn-sm">Lihat Tier</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 3: Sabun Cuci Piring -->
+              <article class="product-card" data-cat="kebersihan" data-store="makmur" data-name="sabun cuci piring cair 800ml karton pack">
+                <div class="product-thumb">
+                  <svg width="110" height="92" viewBox="0 0 110 92" fill="none" aria-hidden="true">
+                    <rect x="20" y="28" width="70" height="48" rx="6" fill="#D1FAE5" stroke="#047857" stroke-width="2"/>
+                    <rect x="30" y="18" width="20" height="14" rx="3" fill="#10B981" stroke="#047857" stroke-width="1.8"/>
+                    <rect x="60" y="18" width="20" height="14" rx="3" fill="#10B981" stroke="#047857" stroke-width="1.8"/>
+                    <rect x="30" y="42" width="50" height="22" rx="3" fill="#FFFFFF"/>
+                    <text x="55" y="56" text-anchor="middle" font-size="8.5" font-weight="800" fill="#047857">800ML × 12</text>
+                  </svg>
+                  <span class="ui-badge badge-slate" style="position:absolute;top:10px;left:10px;background:rgba(255,255,255,0.92);">Pack · 8 kg</span>
+                </div>
+                <div class="product-body">
+                  <div class="product-store">Grosir Makmur Jaya · Surabaya</div>
+                  <div class="product-name">Sabun Cuci Piring Cair 800ml (Karton isi 12)</div>
+                  <div class="tier-callout">
+                    <div class="tier-callout-label">Tier Grosir Terbaik (&ge; 15 Pack)</div>
+                    <div class="price"><span class="tier-callout-price">Rp102.000</span><span class="tier-callout-normal">Rp114.000</span></div>
+                  </div>
+                  <div class="product-foot">
+                    <div>
+                      <div style="font-size:10.5px;color:var(--slate-500);">Stok Gudang</div>
+                      <div class="num" style="font-size:12.5px;font-weight:800;color:var(--emerald-700);">130 Pack</div>
+                    </div>
+                    <a href="#screen-pub-02" class="ui-btn ui-btn-primary ui-btn-sm">Lihat Tier</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 4: Kertas HVS A4 -->
+              <article class="product-card" data-cat="atk" data-store="berkah" data-name="kertas hvs a4 70gr sinar dunia dus rim">
+                <div class="product-thumb">
+                  <svg width="110" height="92" viewBox="0 0 110 92" fill="none" aria-hidden="true">
+                    <rect x="18" y="26" width="74" height="50" rx="4" fill="#E0F2FE" stroke="#0369A1" stroke-width="2"/>
+                    <rect x="26" y="34" width="58" height="34" rx="2" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.5"/>
+                    <text x="55" y="49" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369A1">HVS A4 70G</text>
+                    <text x="55" y="61" text-anchor="middle" font-size="8" font-weight="700" fill="#475569">5 RIM / DUS</text>
+                  </svg>
+                  <span class="ui-badge badge-slate" style="position:absolute;top:10px;left:10px;background:rgba(255,255,255,0.92);">Dus · 12.5 kg</span>
+                  <span class="ui-badge badge-amber" style="position:absolute;top:10px;right:10px;">Sisa Sedikit</span>
+                </div>
+                <div class="product-body">
+                  <div class="product-store">Berkah Pangan · Gresik</div>
+                  <div class="product-name">Kertas HVS A4 70gr Sinar Dunia (Dus isi 5 Rim)</div>
+                  <div class="tier-callout">
+                    <div class="tier-callout-label">Tier Grosir Terbaik (&ge; 8 Dus)</div>
+                    <div class="price"><span class="tier-callout-price">Rp210.000</span><span class="tier-callout-normal">Rp228.000</span></div>
+                  </div>
+                  <div class="product-foot">
+                    <div>
+                      <div style="font-size:10.5px;color:var(--slate-500);">Stok Gudang</div>
+                      <div class="num" style="font-size:12.5px;font-weight:800;color:var(--amber-700);">8 Dus</div>
+                    </div>
+                    <a href="#screen-pub-02" class="ui-btn ui-btn-primary ui-btn-sm">Lihat Tier</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div id="catalogEmpty" style="display:none;text-align:center;padding:36px 16px;border:1.5px dashed var(--slate-300);border-radius:10px;color:var(--slate-500);margin-top:8px;">
+              Tidak ada produk grosir yang cocok dengan filter saat ini.
+            </div>
+          </div>
+        </div>
+        <div class="tech-note">
+          <strong>Aturan Katalog Publik:</strong> <code>PublicCatalogQuery</code> menggunakan <code>withoutGlobalScope('tenant')</code> secara terkontrol dan selalu menyaring <code>products.status = 'aktif'</code> serta <code>stores.status = 'aktif'</code>.
+        </div>
+      </div>
+
+      <!-- SCREEN-PUB-02: Detail Produk & Interactive Tier Resolver -->
+      <div class="screen-card" id="screen-pub-02">
+        <div class="screen-meta">
+          <span class="meta-id">SCREEN-PUB-02</span>
+          <span class="meta-title">Detail Produk &amp; Live Resolver Tier Harga Grosir</span>
+          <span class="meta-route">/produk/minyak-goreng-sawit-2l-kardus</span>
+          <span class="meta-interactive"><span class="pulse-dot"></span>Interaktif: Ubah Qty untuk Lihat Tier Aktif</span>
+        </div>
+
+        <div class="desktop-frame">
+          <div class="browser-chrome">
+            <div class="traffic-lights"><span class="tl-dot tl-red"></span><span class="tl-dot tl-yellow"></span><span class="tl-dot tl-green"></span></div>
+            <div class="url-pill"><span class="url-lock">&#128274;</span><span>https://<span class="url-host">hubgrosir.test</span>/produk/minyak-goreng-sawit-2l-kardus</span></div>
+          </div>
+
+          <div style="background:var(--surface);padding:28px 32px;display:grid;grid-template-columns:1fr 1.35fr;gap:32px;">
+            <!-- Left Visual & Specs -->
+            <div>
+              <div style="height:260px;background:linear-gradient(145deg,#f8fafc 0%,#e2e8f0 100%);border:1px solid var(--slate-200);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;">
+                <svg width="160" height="130" viewBox="0 0 110 92" fill="none">
+                  <rect x="14" y="24" width="82" height="54" rx="6" fill="#D9A066" stroke="#854D0E" stroke-width="2"/>
+                  <path d="M14 36H96" stroke="#854D0E" stroke-width="1.5"/>
+                  <rect x="46" y="24" width="18" height="54" fill="#FDE68A" fill-opacity="0.45"/>
+                  <rect x="26" y="45" width="58" height="22" rx="4" fill="#FFFBEB"/>
+                  <text x="55" y="59" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B45309">SAWIT 2L × 6</text>
+                  <path d="M22 24L30 13H80L88 24" fill="#E6B882" stroke="#854D0E" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <span class="mono" style="font-size:11px;color:var(--slate-500);">Kemasan Kardus Pabrik · 6 × 2L Pouch</span>
+              </div>
+
+              <div class="ui-card" style="margin-top:16px;padding:16px;background:var(--slate-50);">
+                <div style="font-size:12px;font-weight:800;color:var(--ink-900);margin-bottom:10px;">Spesifikasi Fisik &amp; Logistik</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;">
+                  <div><span style="color:var(--slate-500);display:block;font-size:11px;">Satuan Jual</span><strong>Kardus</strong></div>
+                  <div><span style="color:var(--slate-500);display:block;font-size:11px;">Berat per Satuan</span><strong class="num">12.000 g (12 kg)</strong></div>
+                  <div><span style="color:var(--slate-500);display:block;font-size:11px;">Toko Penjual</span><strong>Grosir Makmur Jaya</strong></div>
+                  <div><span style="color:var(--slate-500);display:block;font-size:11px;">Lokasi Gudang</span><strong>Surabaya Timur</strong></div>
+                  <div><span style="color:var(--slate-500);display:block;font-size:11px;">Kategori</span><strong>Bahan Pangan</strong></div>
+                  <div><span style="color:var(--slate-500);display:block;font-size:11px;">Tarif Ongkir Toko</span><strong class="num">Rp1.500 / kg</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Pricing & Live Tier Table -->
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+                <span class="ui-badge badge-slate mono">SKU: GMJ-MYK-02</span>
+                <span class="ui-badge badge-emerald">Stok Tersedia: 240 Kardus</span>
+              </div>
+              <h2 style="margin:0 0 8px;font-size:23px;font-weight:800;color:var(--ink-950);letter-spacing:-0.02em;">
+                Minyak Goreng Sawit 2L (Kardus isi 6 Pouch)
+              </h2>
+              <p style="margin:0 0 18px;font-size:13px;color:var(--slate-600);line-height:1.55;">
+                Minyak goreng kelapa sawit murni kemasan pouch 2 liter dalam kardus karton tebal standar pabrik. Ideal untuk stok toko kelontong, katering, dan pedagang kuliner.
+              </p>
+
+              <!-- Tier Table -->
+              <div class="ui-card-strong" style="overflow:hidden;margin-bottom:18px;">
+                <div style="background:var(--ink-900);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;">
+                  <span>Tingkatan Harga Grosir (Maks. 4 Tier)</span>
+                  <span style="color:var(--amber-400);">Potongan Otomatis</span>
+                </div>
+                <table class="ui-table" id="tierTable">
+                  <thead>
+                    <tr>
+                      <th>Tingkatan</th>
+                      <th>Minimal Beli</th>
+                      <th>Harga / Kardus</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-tier="0">
+                      <td>Harga Normal</td>
+                      <td class="num">1 – 4 Kardus</td>
+                      <td class="price">Rp160.000</td>
+                      <td class="tier-status-cell">—</td>
+                    </tr>
+                    <tr data-tier="1">
+                      <td>Tier 1</td>
+                      <td class="num">&ge; 5 Kardus</td>
+                      <td class="price">Rp152.000</td>
+                      <td class="tier-status-cell">—</td>
+                    </tr>
+                    <tr data-tier="2" class="row-active">
+                      <td>Tier 2</td>
+                      <td class="num">&ge; 10 Kardus</td>
+                      <td class="price">Rp145.000</td>
+                      <td class="tier-status-cell"><span class="ui-badge badge-amber">Aktif pada 15 Kardus</span></td>
+                    </tr>
+                    <tr data-tier="3">
+                      <td>Tier 3</td>
+                      <td class="num">&ge; 25 Kardus</td>
+                      <td class="price">Rp138.000</td>
+                      <td class="tier-status-cell">—</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Live Qty Selector -->
+              <div class="ui-card" style="background:var(--slate-50);padding:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+                <div>
+                  <label class="ui-label" for="tierQtyInput">Jumlah Pembelian</label>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <button type="button" class="ui-btn ui-btn-outline ui-btn-sm" id="tierMinusBtn" style="width:36px;padding:0;font-size:16px;">&minus;</button>
+                    <input type="number" id="tierQtyInput" class="ui-input num" value="15" min="1" max="240" style="width:78px;text-align:center;font-weight:800;font-size:14px;">
+                    <button type="button" class="ui-btn ui-btn-outline ui-btn-sm" id="tierPlusBtn" style="width:36px;padding:0;font-size:16px;">&#43;</button>
+                    <span style="font-size:12.5px;font-weight:700;color:var(--slate-700);">Kardus</span>
+                  </div>
+                  <div style="font-size:11.5px;color:var(--slate-500);margin-top:6px;">
+                    Total Berat: <strong class="num" id="tierWeightText">180 kg</strong> &middot; Est. Ongkir: <strong class="num" id="tierShipText">Rp270.000</strong>
+                  </div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:11.5px;color:var(--slate-500);">Subtotal Produk</div>
+                  <div class="price" id="tierSubtotalText" style="font-size:22px;font-weight:800;color:var(--ink-950);">Rp2.175.000</div>
+                  <div class="num" id="tierSavingsText" style="font-size:11.5px;font-weight:700;color:var(--emerald-700);">Hemat Rp225.000 via Tier 2</div>
+                </div>
+              </div>
+
+              <button type="button" class="ui-btn ui-btn-primary ui-btn-lg ui-btn-block" id="tierAddCartBtn" style="margin-top:16px;" onclick="showToast(this.textContent.trim() + ' — tersimpan di Redis')">
+                Tambah 15 Kardus ke Keranjang
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="tech-note">
+          <strong>Resolver Tier Grosir:</strong> Livewire mengevaluasi <code>min_qty &le; qty</code> secara reaktif dan mengunci (snapshot) harga satuan serta tier yang terpakai saat checkout agar perubahan harga di masa depan tidak memengaruhi histori transaksi.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 4: PORTAL PEMBELI ==================== -->
+<section id="grup-customer" class="showcase-section surface-alt">
+  <div class="section-inner">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Portal 2 · PortalRoutes::customer</div>
+        <h2 class="section-title">Portal Pembeli — Keranjang Multi-Toko, Checkout, QRIS &amp; Pelacakan</h2>
+        <p class="section-desc">
+          Wajib autentikasi pembeli (<code>auth:web</code>). Setiap akun terikat nomor WhatsApp (<code>users.phone</code>) dan <code>user_id</code> sebagai pemilik keranjang Redis serta Order Induk.
+        </p>
+      </div>
+    </div>
+
+    <div class="screens-stack">
+      <!-- Row: Mobile Register + Multi-Store Cart -->
+      <div class="screens-row">
+        <!-- SCREEN-CUS-01: Mobile Register -->
+        <div class="screen-card">
+          <div class="screen-meta">
+            <span class="meta-id">SCREEN-CUS-01</span>
+            <span class="meta-title">Registrasi Pembeli (Mobile)</span>
+            <span class="meta-route">/register</span>
+          </div>
+          <div class="mobile-frame">
+            <div class="mobile-status">
+              <span>09:41</span>
+              <div class="mobile-island"></div>
+              <span>5G · 94%</span>
+            </div>
+            <div class="mobile-body" style="padding:20px 22px 14px;">
+              <div class="app-brand" style="margin-bottom:16px;">
+                <svg width="20" height="20" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="#F59E0B"/><path d="M6 10.5L14 6L22 10.5V17.5L14 22L6 17.5V10.5Z" stroke="#0B1120" stroke-width="2"/></svg>
+                <span>Hub Toko Grosir</span>
+              </div>
+              <h3 style="margin:0 0 4px;font-size:20px;font-weight:800;color:var(--ink-950);">Daftar Akun Pembeli</h3>
+              <p style="margin:0 0 18px;font-size:12px;color:var(--slate-500);line-height:1.5;">Belanja harga tier grosir lintas toko dan lacak kiriman kargo langsung dari ponsel.</p>
+              <form style="display:flex;flex-direction:column;gap:12px;" onsubmit="return false;">
+                <div>
+                  <label class="ui-label">Nama Pemilik / Toko Kelontong</label>
+                  <input class="ui-input" type="text" value="Budi Santoso (Toko Berkah)">
+                </div>
+                <div>
+                  <label class="ui-label">Email</label>
+                  <input class="ui-input" type="email" value="budi.berkah@gmail.com">
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                    <label class="ui-label" style="margin:0;">Nomor WhatsApp (Wajib)</label>
+                    <span class="ui-badge badge-amber" style="font-size:9.5px;">Notifikasi Fonnte</span>
+                  </div>
+                  <input class="ui-input emphasis" type="tel" value="081234567890">
+                  <span style="font-size:10.5px;color:var(--slate-500);display:block;margin-top:4px;">Menerima status pembayaran &amp; nomor resi otomatis tanpa OTP.</span>
+                </div>
+                <div>
+                  <label class="ui-label">Password</label>
+                  <input class="ui-input" type="password" value="••••••••••••">
+                </div>
+                <button type="button" class="ui-btn ui-btn-primary ui-btn-lg ui-btn-block" style="margin-top:6px;" onclick="showToast('Pendaftaran mobile berhasil')">Daftar &amp; Mulai Belanja</button>
+              </form>
+              <div style="margin-top:auto;text-align:center;font-size:12px;color:var(--slate-600);padding-top:16px;">
+                Sudah punya akun? <a href="#grup-auth" style="font-weight:700;">Masuk di sini</a>
+              </div>
+            </div>
+            <div class="mobile-home-bar"></div>
+          </div>
+          <div class="tech-note w-mobile">
+            <strong>Target Notifikasi:</strong> Kolom <code>users.phone</code> digunakan Fonnte Gateway saat status order berubah ke <code>paid</code>, <code>shipped</code>, dan <code>completed</code>.
+          </div>
+        </div>
+
+        <!-- SCREEN-CUS-02: Multi-Store Cart -->
+        <div class="screen-card">
+          <div class="screen-meta">
+            <span class="meta-id">SCREEN-CUS-02</span>
+            <span class="meta-title">Keranjang Multi-Toko (Redis Per User)</span>
+            <span class="meta-route">/keranjang</span>
+            <span class="meta-interactive"><span class="pulse-dot"></span>Interaktif: Ubah Qty Item</span>
+          </div>
+          <div class="desktop-frame w-md">
+            <div class="browser-chrome">
+              <div class="traffic-lights"><span class="tl-dot tl-red"></span><span class="tl-dot tl-yellow"></span><span class="tl-dot tl-green"></span></div>
+              <div class="url-pill"><span class="url-lock">&#128274;</span><span>https://<span class="url-host">hubgrosir.test</span>/keranjang</span></div>
+            </div>
+            <div style="background:var(--slate-50);padding:22px 24px;min-height:570px;display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <h3 style="margin:0;font-size:18px;font-weight:800;color:var(--ink-950);">Keranjang Belanja Grosir</h3>
+                  <div style="font-size:12px;color:var(--slate-500);">Dikelompokkan otomatis per toko mitra (2 Sub-Order)</div>
+                </div>
+                <span class="ui-badge badge-slate mono">cart:user:42</span>
+              </div>
+
+              <!-- Store 1 Group -->
+              <div class="ui-card" style="overflow:hidden;">
+                <div style="background:var(--slate-100);padding:10px 14px;border-bottom:1px solid var(--slate-200);display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:12.5px;font-weight:800;color:var(--ink-900);">Grosir Makmur Jaya · Surabaya</span>
+                  <span class="ui-badge badge-amber num">Ongkir: Rp1.500 / kg</span>
+                </div>
+                <div style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--slate-100);" data-cart-item="0" data-unit-price="145000" data-unit-weight="12">
+                  <div>
+                    <div style="font-size:13px;font-weight:700;color:var(--ink-900);">Minyak Goreng Sawit 2L (Kardus isi 6)</div>
+                    <div style="font-size:11.5px;color:var(--slate-500);">Tier 2 Aktif (<span class="price" style="color:var(--amber-700);font-weight:700;">@Rp145.000</span>) · 12 kg/kardus</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px;">
+                    <div style="display:flex;align-items:center;gap:4px;">
+                      <button type="button" class="ui-btn ui-btn-outline ui-btn-sm cart-dec" style="width:28px;min-height:28px;padding:0;">&minus;</button>
+                      <span class="num cart-qty" style="min-width:26px;text-align:center;font-weight:800;">10</span>
+                      <button type="button" class="ui-btn ui-btn-outline ui-btn-sm cart-inc" style="width:28px;min-height:28px;padding:0;">&#43;</button>
+                    </div>
+                    <div style="text-align:right;min-width:105px;">
+                      <div class="price cart-line-total" style="font-size:14px;font-weight:800;">Rp1.450.000</div>
+                      <div class="num cart-line-weight" style="font-size:11px;color:var(--slate-500);">120 kg</div>
+                    </div>
+                  </div>
+                </div>
+                <div style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;" data-cart-item="1" data-unit-price="600000" data-unit-weight="50">
+                  <div>
+                    <div style="font-size:13px;font-weight:700;color:var(--ink-900);">Gula Pasir Kristal 50kg (Karung)</div>
+                    <div style="font-size:11.5px;color:var(--slate-500);">Tier 1 Aktif (<span class="price" style="color:var(--amber-700);font-weight:700;">@Rp600.000</span>) · 50 kg/karung</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px;">
+                    <div style="display:flex;align-items:center;gap:4px;">
+                      <button type="button" class="ui-btn ui-btn-outline ui-btn-sm cart-dec" style="width:28px;min-height:28px;padding:0;">&minus;</button>
+                      <span class="num cart-qty" style="min-width:26px;text-align:center;font-weight:800;">5</span>
+                      <button type="button" class="ui-btn ui-btn-outline ui-btn-sm cart-inc" style="width:28px;min-height:28px;padding:0;">&#43;</button>
+                    </div>
+                    <div style="text-align:right;min-width:105px;">
+                      <div class="price cart-line-total" style="font-size:14px;font-weight:800;">Rp3.000.000</div>
+                      <div class="num cart-line-weight" style="font-size:11px;color:var(--slate-500);">250 kg</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Store 2 Group -->
+              <div class="ui-card" style="overflow:hidden;">
+                <div style="background:var(--slate-100);padding:10px 14px;border-bottom:1px solid var(--slate-200);display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:12.5px;font-weight:800;color:var(--ink-900);">Sumber Rejeki Sembako · Sidoarjo</span>
+                  <span class="ui-badge badge-amber num">Ongkir: Rp2.000 / kg</span>
+                </div>
+                <div style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;" data-cart-item="2" data-unit-price="110000" data-unit-weight="8">
+                  <div>
+                    <div style="font-size:13px;font-weight:700;color:var(--ink-900);">Sabun Cuci Piring Cair 800ml (Karton isi 12)</div>
+                    <div style="font-size:11.5px;color:var(--slate-500);">Tier 1 Aktif (<span class="price" style="color:var(--amber-700);font-weight:700;">@Rp110.000</span>) · 8 kg/karton</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px;">
+                    <div style="display:flex;align-items:center;gap:4px;">
+                      <button type="button" class="ui-btn ui-btn-outline ui-btn-sm cart-dec" style="width:28px;min-height:28px;padding:0;">&minus;</button>
+                      <span class="num cart-qty" style="min-width:26px;text-align:center;font-weight:800;">8</span>
+                      <button type="button" class="ui-btn ui-btn-outline ui-btn-sm cart-inc" style="width:28px;min-height:28px;padding:0;">&#43;</button>
+                    </div>
+                    <div style="text-align:right;min-width:105px;">
+                      <div class="price cart-line-total" style="font-size:14px;font-weight:800;">Rp880.000</div>
+                      <div class="num cart-line-weight" style="font-size:11px;color:var(--slate-500);">64 kg</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Summary Bar -->
+              <div style="margin-top:auto;background:var(--ink-950);color:#fff;padding:16px 20px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:16px;">
+                <div>
+                  <div style="font-size:11.5px;color:var(--slate-300);">Total Muatan: <strong class="num" id="cartTotalWeight">434 kg</strong> (2 Sub-Order Toko)</div>
+                  <div class="price" id="cartGrandSubtotal" style="font-size:20px;font-weight:800;color:var(--amber-400);">Rp5.330.000</div>
+                </div>
+                <a href="#screen-cus-03" class="ui-btn ui-btn-primary ui-btn-lg">Lanjut ke Checkout</a>
+              </div>
+            </div>
+          </div>
+          <div class="tech-note w-md">
+            <strong>Revalidasi Atomik:</strong> Keranjang disimpan di Redis per <code>user_id</code>. Sebelum masuk checkout, sistem memvalidasi ulang stok gudang &amp; tier harga aktif.
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN-CUS-03: Checkout Atomik -->
+      <div class="screen-card" id="screen-cus-03">
+        <div class="screen-meta">
+          <span class="meta-id">SCREEN-CUS-03</span>
+          <span class="meta-title">Checkout Atomik Multi-Toko &amp; Kalkulasi Ongkir Berat</span>
+          <span class="meta-route">/checkout</span>
+        </div>
+        <div class="desktop-frame">
+          <div class="browser-chrome">
+            <div class="traffic-lights"><span class="tl-dot tl-red"></span><span class="tl-dot tl-yellow"></span><span class="tl-dot tl-green"></span></div>
+            <div class="url-pill"><span class="url-lock">&#128274;</span><span>https://<span class="url-host">hubgrosir.test</span>/checkout</span></div>
+          </div>
+          <div style="background:var(--slate-50);padding:26px 30px;display:grid;grid-template-columns:1.45fr 1fr;gap:26px;">
+            <div style="display:flex;flex-direction:column;gap:18px;">
+              <!-- Address Card -->
+              <div class="ui-card" style="padding:18px 20px;">
+                <div style="font-size:13px;font-weight:800;color:var(--ink-950);margin-bottom:12px;">1. Alamat Pengiriman Gudang Pembeli</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                  <div>
+                    <label class="ui-label">Nama Penerima</label>
+                    <input class="ui-input" type="text" value="Budi Santoso (Toko Berkah)">
+                  </div>
+                  <div>
+                    <label class="ui-label">Nomor WhatsApp Aktif</label>
+                    <input class="ui-input mono" type="text" value="081234567890">
+                  </div>
+                  <div style="grid-column:span 2;">
+                    <label class="ui-label">Alamat Lengkap Gudang / Toko</label>
+                    <textarea class="ui-textarea" rows="2">Jl. Raya Rungkut Industri No. 45, Rungkut Kidul, Kec. Rungkut, Kota Surabaya (Akses Truk Double Engkel Lancar)</textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-order Breakdown -->
+              <div class="ui-card" style="padding:18px 20px;">
+                <div style="font-size:13px;font-weight:800;color:var(--ink-950);margin-bottom:12px;">2. Rincian Sub-Order &amp; Ongkir per Berat</div>
+                <div style="border:1px solid var(--slate-200);border-radius:8px;padding:13px 15px;margin-bottom:12px;background:var(--slate-50);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <strong style="font-size:13px;color:var(--ink-950);">Sub-Order 1 · Grosir Makmur Jaya</strong>
+                    <span class="ui-badge badge-slate num">370 kg</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--slate-600);line-height:1.55;">
+                    10 Kardus Minyak Goreng 2L (Rp1.450.000) &middot; 5 Karung Gula Pasir 50kg (Rp3.000.000)
+                  </div>
+                  <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--slate-300);display:flex;justify-content:space-between;font-size:12px;">
+                    <span style="color:var(--slate-600);">Ongkir (370 kg &times; Rp1.500/kg)</span>
+                    <strong class="price">Rp555.000</strong>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--ink-950);margin-top:4px;">
+                    <span>Total Sub-Order 1</span>
+                    <span class="price">Rp5.005.000</span>
+                  </div>
+                </div>
+
+                <div style="border:1px solid var(--slate-200);border-radius:8px;padding:13px 15px;background:var(--slate-50);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <strong style="font-size:13px;color:var(--ink-950);">Sub-Order 2 · Sumber Rejeki Sembako</strong>
+                    <span class="ui-badge badge-slate num">64 kg</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--slate-600);line-height:1.55;">
+                    8 Karton Sabun Cuci Piring 800ml (Rp880.000)
+                  </div>
+                  <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--slate-300);display:flex;justify-content:space-between;font-size:12px;">
+                    <span style="color:var(--slate-600);">Ongkir (64 kg &times; Rp2.000/kg)</span>
+                    <strong class="price">Rp128.000</strong>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--ink-950);margin-top:4px;">
+                    <span>Total Sub-Order 2</span>
+                    <span class="price">Rp1.008.000</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Order Summary -->
+            <div>
+              <div class="ui-card-strong" style="padding:22px;">
+                <div style="font-size:13px;font-weight:800;color:var(--ink-950);margin-bottom:16px;">Ringkasan Order Induk</div>
+                <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;margin-bottom:16px;">
+                  <div style="display:flex;justify-content:space-between;color:var(--slate-600);">
+                    <span>Subtotal Produk (2 Toko)</span>
+                    <strong class="price" style="color:var(--ink-950);">Rp5.330.000</strong>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;color:var(--slate-600);">
+                    <span>Total Ongkir (434 kg)</span>
+                    <strong class="price" style="color:var(--ink-950);">Rp683.000</strong>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;color:var(--slate-600);">
+                    <span>Biaya Layanan Pembeli</span>
+                    <strong style="color:var(--emerald-700);">Gratis (Rp0)</strong>
+                  </div>
+                </div>
+                <div style="border-top:1.5px solid var(--ink-900);padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;">
+                  <span style="font-size:14px;font-weight:800;">Total Bayar</span>
+                  <span class="price" style="font-size:24px;font-weight:800;color:var(--amber-700);">Rp6.013.000</span>
+                </div>
+                <div style="background:var(--slate-50);border:1px solid var(--slate-300);border-radius:8px;padding:12px 14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;">
+                  <input type="radio" checked style="accent-color:var(--amber-500);width:16px;height:16px;">
+                  <div>
+                    <div style="font-size:12.5px;font-weight:800;color:var(--ink-950);">QRIS Dinamis (Midtrans Sandbox)</div>
+                    <div style="font-size:11px;color:var(--slate-500);">BCA, Mandiri, BRI, GoPay, OVO, Dana, ShopeePay</div>
+                  </div>
+                </div>
+                <a href="#screen-cus-04" class="ui-btn ui-btn-primary ui-btn-lg ui-btn-block" onclick="showToast('Order #ORD-8891 dibuat — stok dikunci atomik')">
+                  Buat Order &amp; Bayar QRIS
+                </a>
+                <p style="margin:10px 0 0;font-size:11px;color:var(--slate-500);text-align:center;">
+                  Deduksi stok &amp; snapshot komisi dieksekusi atomik via <code>lockForUpdate()</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tech-note">
+          <strong>Checkout Atomik:</strong> Dalam 1 transaksi DB, <code>CheckoutService</code> memvalidasi stok (<code>lockForUpdate</code>), mencatat <code>stock_movements</code>, mengambil snapshot komisi berversi, dan menyimpan rincian ongkir per sub-order.
+        </div>
+      </div>
+
+      <!-- Row: QRIS Mobile + Order Tracking Desktop -->
+      <div class="screens-row">
+        <!-- SCREEN-CUS-04: QRIS Payment (Interactive) -->
+        <div class="screen-card" id="screen-cus-04">
+          <div class="screen-meta">
+            <span class="meta-id">SCREEN-CUS-04</span>
+            <span class="meta-title">Pembayaran QRIS Dinamis Midtrans</span>
+            <span class="meta-route">/order/ORD-8891/bayar</span>
+            <span class="meta-interactive"><span class="pulse-dot"></span>Interaktif: Simulator Webhook</span>
+          </div>
+          <div class="mobile-frame">
+            <div class="mobile-status">
+              <span>09:42</span>
+              <div class="mobile-island"></div>
+              <span>5G · 94%</span>
+            </div>
+            <div class="mobile-body" style="padding:18px 20px 14px;text-align:center;" id="qrisContainer">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <span class="mono" style="font-size:11px;font-weight:700;color:var(--slate-600);">#ORD-8891</span>
+                <span class="ui-badge badge-amber num" id="qrisStatusBadge">Sisa Waktu 14:38</span>
+              </div>
+              <h3 style="margin:0 0 3px;font-size:17px;font-weight:800;color:var(--ink-950);" id="qrisHeading">Scan QRIS untuk Membayar</h3>
+              <p style="margin:0 0 14px;font-size:12px;color:var(--slate-500);" id="qrisSub">Satu pembayaran untuk 2 sub-order toko grosir</p>
+
+              <!-- Crisp Realistic QRIS Card -->
+              <div id="qrisVisualBox" class="ui-card-strong" style="padding:16px;display:inline-block;margin:0 auto 14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--slate-200);">
+                  <span style="font-weight:800;font-size:13px;letter-spacing:0.06em;color:var(--ink-950);">QRIS</span>
+                  <span class="mono" style="font-size:9.5px;color:var(--slate-500);">MIDTRANS SANDBOX</span>
+                </div>
+                <svg width="176" height="176" viewBox="0 0 176 176" fill="none" aria-label="QR Code QRIS Dinamis">
+                  <rect width="176" height="176" fill="#FFFFFF"/>
+                  <!-- Finder Patterns -->
+                  <rect x="8" y="8" width="44" height="44" rx="4" stroke="#0B1120" stroke-width="6"/>
+                  <rect x="20" y="20" width="20" height="20" rx="2" fill="#0B1120"/>
+                  <rect x="124" y="8" width="44" height="44" rx="4" stroke="#0B1120" stroke-width="6"/>
+                  <rect x="136" y="20" width="20" height="20" rx="2" fill="#0B1120"/>
+                  <rect x="8" y="124" width="44" height="44" rx="4" stroke="#0B1120" stroke-width="6"/>
+                  <rect x="20" y="136" width="20" height="20" rx="2" fill="#0B1120"/>
+                  <!-- Data Modules -->
+                  <g fill="#0B1120">
+                    <rect x="64" y="10" width="8" height="8"/><rect x="80" y="10" width="8" height="8"/><rect x="96" y="10" width="16" height="8"/>
+                    <rect x="64" y="26" width="16" height="8"/><rect x="96" y="26" width="8" height="8"/><rect x="104" y="34" width="8" height="16"/>
+                    <rect x="64" y="42" width="8" height="16"/><rect x="80" y="42" width="16" height="8"/>
+                    <rect x="10" y="64" width="16" height="8"/><rect x="34" y="64" width="8" height="16"/><rect x="50" y="64" width="16" height="8"/>
+                    <rect x="10" y="80" width="8" height="16"/><rect x="26" y="88" width="16" height="8"/><rect x="50" y="80" width="8" height="24"/>
+                    <rect x="10" y="104" width="24" height="8"/><rect x="42" y="104" width="8" height="8"/>
+                    <rect x="116" y="64" width="16" height="8"/><rect x="140" y="64" width="8" height="24"/><rect x="156" y="64" width="12" height="8"/>
+                    <rect x="124" y="80" width="8" height="16"/><rect x="156" y="80" width="12" height="16"/>
+                    <rect x="116" y="104" width="24" height="8"/><rect x="148" y="104" width="20" height="8"/>
+                    <rect x="64" y="124" width="16" height="8"/><rect x="88" y="124" width="8" height="24"/><rect x="104" y="124" width="16" height="8"/>
+                    <rect x="128" y="124" width="16" height="16"/><rect x="152" y="124" width="16" height="8"/>
+                    <rect x="64" y="140" width="8" height="24"/><rect x="80" y="148" width="24" height="8"/>
+                    <rect x="112" y="140" width="8" height="28"/><rect x="128" y="148" width="24" height="8"/><rect x="160" y="140" width="8" height="28"/>
+                    <rect x="80" y="160" width="16" height="8"/><rect x="136" y="160" width="16" height="8"/>
+                  </g>
+                  <!-- Center Brand Badge -->
+                  <rect x="70" y="70" width="36" height="36" rx="8" fill="#F59E0B" stroke="#FFFFFF" stroke-width="3"/>
+                  <path d="M80 84L88 79L96 84V92L88 97L80 92V84Z" stroke="#0B1120" stroke-width="2"/>
+                </svg>
+                <div class="mono" style="font-size:10px;color:var(--slate-500);margin-top:8px;">NMID: ID1020083921831</div>
+              </div>
+
+              <!-- Paid/Expired Feedback Banner (Hidden by default) -->
+              <div id="qrisResultBanner" style="display:none;padding:18px;border-radius:10px;margin-bottom:14px;"></div>
+
+              <div class="ui-card" style="padding:11px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <span style="font-size:12px;color:var(--slate-600);">Total Bayar</span>
+                <span class="price" style="font-size:17px;font-weight:800;color:var(--ink-950);">Rp6.013.000</span>
+              </div>
+
+              <!-- Dev Simulator -->
+              <div style="border:1.5px dashed var(--slate-300);border-radius:8px;padding:11px;background:#fff;">
+                <div style="font-size:10.5px;font-weight:700;color:var(--slate-500);margin-bottom:8px;">Simulator Webhook Gateway (Dev/Testing)</div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="ui-btn ui-btn-slate ui-btn-sm" style="flex:1;" onclick="simulateQris('paid')">Simulasi Sukses</button>
+                  <button type="button" class="ui-btn ui-btn-outline ui-btn-sm" style="flex:1;" onclick="simulateQris('expired')">Simulasi Expired</button>
+                </div>
+                <button type="button" id="qrisResetBtn" class="ui-btn ui-btn-outline ui-btn-sm ui-btn-block" style="display:none;margin-top:6px;" onclick="simulateQris('reset')">Reset ke Menunggu Bayar</button>
+              </div>
+
+              <div style="margin-top:auto;padding-top:12px;font-size:11px;color:var(--slate-500);">
+                Notifikasi WA otomatis dikirim ke <strong class="mono">081234567890</strong>.
+              </div>
+            </div>
+            <div class="mobile-home-bar"></div>
+          </div>
+          <div class="tech-note w-mobile">
+            <strong>Idempotensi Webhook:</strong> Deduplikasi berdasarkan <code>provider_event_id</code> memastikan settlement &amp; jurnal ledger hanya dicatat tepat 1 kali.
+          </div>
+        </div>
+
+        <!-- SCREEN-CUS-05: Order Tracking -->
+        <div class="screen-card">
+          <div class="screen-meta">
+            <span class="meta-id">SCREEN-CUS-05</span>
+            <span class="meta-title">Pelacakan Pesanan &amp; Resi Pengiriman Kargo</span>
+            <span class="meta-route">/order/ORD-8891</span>
+          </div>
+          <div class="desktop-frame w-md">
+            <div class="browser-chrome">
+              <div class="traffic-lights"><span class="tl-dot tl-red"></span><span class="tl-dot tl-yellow"></span><span class="tl-dot tl-green"></span></div>
+              <div class="url-pill"><span class="url-lock">&#128274;</span><span>https://<span class="url-host">hubgrosir.test</span>/order/ORD-8891</span></div>
+            </div>
+            <div style="background:var(--slate-50);padding:22px 24px;min-height:570px;display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <h3 style="margin:0;font-size:17px;font-weight:800;color:var(--ink-950);">Pesanan #ORD-20261014-8891</h3>
+                    <span class="ui-badge badge-emerald">Lunas · Paid</span>
+                  </div>
+                  <div style="font-size:11.5px;color:var(--slate-500);margin-top:2px;">14 Okt 2026, 06:15 WIB &middot; Total Rp6.013.000</div>
+                </div>
+                <button type="button" class="ui-btn ui-btn-outline ui-btn-sm" onclick="showToast('Web Push VAPID diaktifkan untuk perangkat ini')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  Aktifkan Web Push
+                </button>
+              </div>
+
+              <!-- Sub-Order 1: Shipped -->
+              <div class="ui-card" style="padding:16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <strong style="font-size:13.5px;color:var(--ink-950);">Sub-Order #SUB-1042 · Grosir Makmur Jaya</strong>
+                  <span class="ui-badge badge-sky">Dalam Pengiriman</span>
+                </div>
+                <div class="status-stepper">
+                  <div class="step-node done">&#10003; Dibayar</div>
+                  <div class="step-node done">&#10003; Packing</div>
+                  <div class="step-node current">&#9679; Dikirim</div>
+                  <div class="step-node">Selesai</div>
+                </div>
+                <div style="background:var(--sky-50);border:1px solid #bae6fd;border-radius:8px;padding:10px 13px;font-size:12px;color:var(--sky-700);margin-bottom:12px;">
+                  <strong>Baraka Sarana Kargo</strong> &middot; Resi: <code class="mono" style="background:#fff;padding:1px 6px;border-radius:4px;font-weight:700;">BSK-SBY-992140</code><br>
+                  Armada truk engkel menuju Rungkut, Surabaya (Estimasi tiba: 14 Okt, 14:00 WIB).
+                </div>
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:12px;">
+                  <span style="color:var(--slate-600);">Muatan: <strong class="num">370 kg</strong> (10 Kardus Minyak, 5 Karung Gula)</span>
+                  <div style="display:flex;gap:8px;">
+                    <button type="button" class="ui-btn ui-btn-primary ui-btn-sm" onclick="showToast('Pesanan dikonfirmasi diterima — dana hold 2100 cair ke toko')">Konfirmasi Diterima</button>
+                    <button type="button" class="ui-btn ui-btn-danger-outline ui-btn-sm" onclick="showToast('Form pengajuan klaim refund dibuka')">Ajukan Refund</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-Order 2: Processing -->
+              <div class="ui-card" style="padding:16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <strong style="font-size:13.5px;color:var(--ink-950);">Sub-Order #SUB-1043 · Sumber Rejeki Sembako</strong>
+                  <span class="ui-badge badge-amber">Packing Gudang</span>
+                </div>
+                <div class="status-stepper">
+                  <div class="step-node done">&#10003; Dibayar</div>
+                  <div class="step-node current">&#9679; Packing</div>
+                  <div class="step-node">Dikirim</div>
+                  <div class="step-node">Selesai</div>
+                </div>
+                <p style="margin:6px 0 0;font-size:12px;color:var(--slate-600);">
+                  8 Karton Sabun Cuci Piring (64 kg) sedang diikat pallet di gudang Sidoarjo, menunggu penjemputan ekspedisi.
+                </p>
+              </div>
+
+              <!-- Hold Info -->
+              <div style="margin-top:auto;background:var(--amber-50);border:1px solid var(--amber-200);border-radius:8px;padding:11px 14px;font-size:11.5px;color:var(--amber-700);line-height:1.5;">
+                <strong>Perlindungan Dana Pembeli:</strong> Dana sub-order ditahan di akun <code class="mono">2100 Saldo Hold Refund</code> dan dicairkan ke saldo toko (<code class="mono">2000</code>) setelah Anda konfirmasi terima atau otomatis 4 hari setelah estimasi tiba tanpa klaim refund.
+              </div>
+            </div>
+          </div>
+          <div class="tech-note w-md">
+            <strong>Notifikasi Ganda:</strong> Perubahan status ke <code>shipped</code> atau <code>completed</code> mengirim pesan WhatsApp via Fonnte sekaligus notifikasi browser Web Push VAPID.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 5: PORTAL TENANT / TOKO GROSIR ==================== -->
+<section id="grup-tenant" class="showcase-section">
+  <div class="section-inner">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Portal 3 · PortalRoutes::tenant</div>
+        <h2 class="section-title">Portal Tenant — Katalog Produk &amp; Fulfillment Gudang</h2>
+        <p class="section-desc">
+          Ruang kerja terisolasi per toko (<code>/toko/{store:slug}</code>) yang dijaga 5 lapisan defense-in-depth: <code>TenantContext</code>, <code>SetTenantContext</code>, <code>BelongsToTenant</code>, <code>scopeBindings()</code>, dan composite FK.
+        </p>
+      </div>
+    </div>
+
+    <div class="screens-stack">
+      <!-- SCREEN-TNT-01: Manajemen Produk & Tier -->
+      <div class="screen-card">
+        <div class="screen-meta">
+          <span class="meta-id">SCREEN-TNT-01</span>
+          <span class="meta-title">Katalog Produk Toko &amp; Pengaturan 4 Tier Grosir</span>
+          <span class="meta-route">/toko/grosir-makmur-jaya/produk</span>
+        </div>
+
+        <div class="desktop-frame">
+          <div class="browser-chrome">
+            <div class="traffic-lights"><span class="tl-dot tl-red"></span><span class="tl-dot tl-yellow"></span><span class="tl-dot tl-green"></span></div>
+            <div class="url-pill"><span class="url-lock">&#128274;</span><span>https://<span class="url-host">hubgrosir.test</span>/toko/grosir-makmur-jaya/produk</span></div>
+          </div>
+
+          <div class="dashboard-shell">
+            <!-- Sidebar -->
+            <aside class="dash-sidebar">
+              <div style="padding:18px 16px;border-bottom:1px solid var(--slate-800);display:flex;align-items:center;gap:11px;">
+                <div style="width:32px;height:32px;border-radius:8px;background:var(--amber-500);color:var(--ink-950);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">GM</div>
+                <div>
+                  <div style="font-size:13px;font-weight:800;color:#fff;line-height:1.2;">Grosir Makmur Jaya</div>
+                  <div style="font-size:11px;color:var(--slate-400);">Gudang Surabaya Timur</div>
+                </div>
+              </div>
+              <nav style="padding:14px 10px;display:flex;flex-direction:column;gap:4px;">
+                <div class="dash-nav-item">
+                  <span class="dash-nav-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Dashboard Toko</span>
+                </div>
+                <div class="dash-nav-item active">
+                  <span class="dash-nav-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Produk &amp; Tier Grosir</span>
+                </div>
+                <div class="dash-nav-item">
+                  <span class="dash-nav-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Pesanan &amp; Resi</span>
+                  <span class="ui-badge badge-amber" style="font-size:10px;padding:1px 7px;">3</span>
+                </div>
+                <div class="dash-nav-item">
+                  <span class="dash-nav-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Saldo &amp; Penarikan</span>
+                </div>
+                <div class="dash-nav-item">
+                  <span class="dash-nav-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Tarif Ongkir / kg</span>
+                </div>
+              </nav>
+              <div style="margin-top:auto;padding:14px 16px;border-top:1px solid var(--slate-800);font-size:11.5px;color:var(--slate-400);">
+                <div style="color:#fff;font-weight:700;">Hendra Wijaya</div>
+                <div>Admin Toko · store_admins</div>
+              </div>
+            </aside>
+
+            <!-- Main Content -->
+            <div style="background:var(--slate-50);display:flex;flex-direction:column;">
+              <div style="background:#fff;padding:16px 24px;border-bottom:1px solid var(--slate-200);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+                <div>
+                  <h3 style="margin:0;font-size:17px;font-weight:800;color:var(--ink-950);">Katalog Produk &amp; Tingkatan Harga</h3>
+                  <div style="font-size:12px;color:var(--slate-500);">Kelola satuan jual, bobot pengiriman, stok gudang, dan maks. 4 tier grosir</div>
+                </div>
+                <button type="button" class="ui-btn ui-btn-primary ui-btn-sm" onclick="showToast('Modal tambah produk grosir dibuka')">+ Tambah Produk</button>
+              </div>
+
+              <!-- Quick KPI Row -->
+              <div style="padding:18px 24px 0;display:grid;grid-template-columns:repeat(3, 1fr);gap:14px;">
+                <div class="ui-card" style="padding:13px 16px;">
+                  <div style="font-size:11px;font-weight:600;color:var(--slate-500);">Produk Aktif</div>
+                  <div class="num" style="font-size:20px;font-weight:800;color:var(--ink-950);">38 SKU</div>
+                </div>
+                <div class="ui-card" style="padding:13px 16px;">
+                  <div style="font-size:11px;font-weight:600;color:var(--slate-500);">Stok Menipis (&le; 15)</div>
+                  <div class="num" style="font-size:20px;font-weight:800;color:var(--amber-700);">3 SKU</div>
+                </div>
+                <div class="ui-card" style="padding:13px 16px;">
+                  <div style="font-size:11px;font-weight:600;color:var(--slate-500);">Saldo Siap Tarik (Akun 2000)</div>
+                  <div class="price" style="font-size:20px;font-weight:800;color:var(--emerald-700);">Rp14.820.000</div>
+                </div>
+              </div>
+
+              <!-- Product Table -->
+              <div style="padding:18px 24px 24px;">
+                <div class="ui-card" style="overflow:hidden;">
+                  <table class="ui-table">
+                    <thead>
+                      <tr>
+                        <th>Produk</th>
+                        <th>Satuan</th>
+                        <th>Berat</th>
+                        <th>Stok</th>
+                        <th>Konfigurasi Tier Grosir</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <div style="font-weight:700;color:var(--ink-950);">Minyak Goreng Sawit 2L</div>
+                          <div class="mono" style="font-size:10.5px;color:var(--slate-500);">GMJ-MYK-02 · Pangan</div>
+                        </td>
+                        <td><span class="ui-badge badge-slate">Kardus</span></td>
+                        <td class="num" style="font-weight:600;">12 kg</td>
+                        <td class="num" style="font-weight:800;color:var(--emerald-700);">240</td>
+                        <td class="num" style="font-size:11.5px;color:var(--slate-700);line-height:1.45;">
+                          Normal Rp160.000 &middot; &ge;5 Rp152.000<br>
+                          &ge;10 Rp145.000 &middot; &ge;25 Rp138.000
+                        </td>
+                        <td><span class="ui-badge badge-emerald">Aktif</span></td>
+                        <td><button type="button" class="ui-btn ui-btn-outline ui-btn-sm" onclick="showToast('Membuka editor tier untuk GMJ-MYK-02')">Edit Tier</button></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div style="font-weight:700;color:var(--ink-950);">Gula Pasir Kristal 50kg</div>
+                          <div class="mono" style="font-size:10.5px;color:var(--slate-500);">GMJ-GLA-50 · Pangan</div>
+                        </td>
+                        <td><span class="ui-badge badge-slate">Karung</span></td>
+                        <td class="num" style="font-weight:600;">50 kg</td>
+                        <td class="num" style="font-weight:800;color:var(--emerald-700);">85</td>
+                        <td class="num" style="font-size:11.5px;color:var(--slate-700);line-height:1.45;">
+                          Normal Rp620.000<br>
+                          &ge;5 Rp600.000 &middot; &ge;20 Rp580.000
+                        </td>
+                        <td><span class="ui-badge badge-emerald">Aktif</span></td>
+                        <td><button type="button" class="ui-btn ui-btn-outline ui-btn-sm" onclick="showToast('Membuka editor tier untuk GMJ-GLA-50')">Edit Tier</button></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div style="font-weight:700;color:var(--ink-950);">Sabun Cuci Piring 800ml</div>
+                          <div class="mono" style="font-size:10.5px;color:var(--slate-500);">GMJ-SBN-12 · Kebersihan</div>
+                        </td>
+                        <td><span class="ui-badge badge-slate">Pack</span></td>
+                        <td class="num" style="font-weight:600;">8 kg</td>
+                        <td class="num" style="font-weight:800;color:var(--amber-700);">12 (Menipis)</td>
+                        <td class="num" style="font-size:11.5px;color:var(--slate-700);line-height:1.45;">
+                          Normal Rp114.000<br>
+                          &ge;15 Rp102.000
+                        </td>
+                        <td><span class="ui-badge badge-emerald">Aktif</span></td>
+                        <td><button type="button" class="ui-btn ui-btn-outline ui-btn-sm" onclick="showToast('Membuka editor tier untuk GMJ-SBN-12')">Edit Tier</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tech-note">
+          <strong>Satuan &amp; Validasi Tier:</strong> Satuan jual dipilih dari daftar resmi (<code>pcs, kardus, karung, pack, rim, kg, liter</code>). Maksimal 4 tier grosir dengan <code>min_qty</code> unik dan berurutan naik.
+        </div>
+      </div>
+
+      <!-- SCREEN-TNT-02: Fulfillment & Input Resi (Interactive) -->
+      <div class="screen-card">
+        <div class="screen-meta">
+          <span class="meta-id">SCREEN-TNT-02</span>
+          <span class="meta-title">Fulfillment Gudang &amp; Input Resi Kargo</span>
+          <span class="meta-route">/toko/grosir-makmur-jaya/pesanan/SUB-1042</span>
+          <span class="meta-interactive"><span class="pulse-dot"></span>Interaktif: Checklist &amp; Kirim Resi</span>
+        </div>
+
+        <div class="desktop-frame">
+          <div class="browser-chrome">
+            <div class="traffic-lights"><span class="tl-dot tl-red"></span><span class="tl-dot tl-yellow"></span><span class="tl-dot tl-green"></span></div>
+            <div class="url-pill"><span class="url-lock">&#128274;</span><span>https://<span class="url-host">hubgrosir.test</span>/toko/grosir-makmur-jaya/pesanan/SUB-1042</span></div>
+          </div>
+
+          <div style="background:var(--slate-50);padding:26px 30px;display:grid;grid-template-columns:1.35fr 1fr;gap:26px;">
+            <!-- Left Packing Checklist -->
+            <div class="ui-card" style="padding:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <h3 style="margin:0;font-size:16px;font-weight:800;color:var(--ink-950);">Sub-Order #SUB-1042</h3>
+                <span class="ui-badge badge-amber" id="fulfillmentBadge">Paid · Perlu Packing</span>
+              </div>
+              <div style="font-size:12.5px;color:var(--slate-600);line-height:1.55;margin-bottom:16px;">
+                Order Induk: <strong class="mono">#ORD-8891</strong> &middot; Pembeli: <strong>Budi Santoso (Toko Berkah)</strong><br>
+                Tujuan: Jl. Raya Rungkut Industri No. 45, Kota Surabaya.
+              </div>
+
+              <!-- Progress Bar -->
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--slate-700);margin-bottom:6px;">
+                <span>Progres Muat Barang ke Truk</span>
+                <span class="num" id="packProgressLabel">2 / 2 Item Siap</span>
+              </div>
+              <div style="height:7px;background:var(--slate-200);border-radius:999px;overflow:hidden;margin-bottom:14px;">
+                <div id="packProgressBar" style="width:100%;height:100%;background:var(--emerald-500);transition:width 0.2s ease;"></div>
+              </div>
+
+              <div style="border:1px solid var(--slate-200);border-radius:8px;overflow:hidden;margin-bottom:16px;">
+                <label style="padding:12px 14px;border-bottom:1px solid var(--slate-100);display:flex;align-items:center;gap:10px;font-size:12.5px;cursor:pointer;background:#fff;">
+                  <input type="checkbox" class="pack-check" checked style="accent-color:var(--emerald-600);width:16px;height:16px;">
+                  <span><strong>10 Kardus</strong> · Minyak Goreng Sawit 2L</span>
+                  <span class="num" style="margin-left:auto;font-weight:700;color:var(--slate-500);">120 kg</span>
+                </label>
+                <label style="padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:12.5px;cursor:pointer;background:#fff;">
+                  <input type="checkbox" class="pack-check" checked style="accent-color:var(--emerald-600);width:16px;height:16px;">
+                  <span><strong>5 Karung</strong> · Gula Pasir Kristal 50kg</span>
+                  <span class="num" style="margin-left:auto;font-weight:700;color:var(--slate-500);">250 kg</span>
+                </label>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;background:var(--slate-50);border:1px solid var(--slate-200);padding:11px 14px;border-radius:8px;font-size:12.5px;">
+                <span>Total Muatan: <strong class="num">370 kg</strong></span>
+                <button type="button" class="ui-btn ui-btn-outline ui-btn-sm" onclick="showToast('Packing slip PDF & label truk siap dicetak')">Cetak Packing Slip</button>
+              </div>
+            </div>
+
+            <!-- Right Input Resi -->
+            <div class="ui-card-strong" style="padding:20px;">
+              <div style="font-size:13px;font-weight:800;color:var(--ink-950);margin-bottom:14px;">Input Ekspedisi &amp; Nomor Resi</div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div>
+                  <label class="ui-label">Ekspedisi / Armada Pengirim</label>
+                  <select class="ui-select" id="carrierSelect">
+                    <option>Baraka Sarana Kargo (Truk Engkel)</option>
+                    <option>Dakota Cargo</option>
+                    <option>Armada Truk Pribadi Toko</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="ui-label">Nomor Resi / Surat Jalan</label>
+                  <input class="ui-input emphasis" id="resiInput" type="text" value="BSK-SBY-992140">
+                </div>
+                <div>
+                  <label class="ui-label">Estimasi Tiba di Gudang Pembeli</label>
+                  <input class="ui-input" type="date" value="2026-10-14">
+                </div>
+                <button type="button" class="ui-btn ui-btn-primary ui-btn-lg ui-btn-block" id="shipSubmitBtn" style="margin-top:4px;" onclick="submitShipment()">
+                  Konfirmasi Pengiriman &amp; Kirim Resi
+                </button>
+                <p style="margin:0;font-size:11px;color:var(--slate-500);line-height:1.45;">
+                  Mengubah status menjadi <code class="mono">SHIPPED</code>, mengirim notifikasi WA Fonnte ke pembeli, dan memulai hitungan auto-release saldo hold.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tech-note">
+          <strong>State Machine Sub-Order:</strong> <code>paid &rarr; processing &rarr; shipped &rarr; completed</code>. Ongkir dialokasikan 100% ke saldo toko tanpa potongan komisi platform.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 6: PORTAL ADMIN HUB ==================== -->
+<section id="grup-admin" class="showcase-section surface-alt">
+  <div class="section-inner">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Portal 4 · PortalRoutes::admin</div>
+        <h2 class="section-title">Portal Admin Hub — Komisi Berversi, Refund &amp; Ledger 5 Akun</h2>
+        <p class="section-desc">
+          Dasbor pemilik platform (<code>/admin</code>, peran <code>admin_hub</code>) untuk mengelola tarif komisi <em>effective-dated</em> tanpa overlap, menyetujui klaim refund via Midtrans API, dan memantau keseimbangan neraca double-entry.
+        </p>
+      </div>
+    </div>
+
+    <div class="screens-stack">
+      <!-- SCREEN-ADM-01: Effective-Dated Commission (Interactive) -->
+      <div class="screen-card">
+        <div class="screen-meta">
+          <span class="meta-id">SCREEN-ADM-01</span>
+          <span class="meta-title">Manajemen Toko &amp; Tarif Komisi Effective-Dated</span>
+          <span class="meta-route">/admin/komisi</span>
+          <span class="meta-interactive"><span class="pulse-dot"></span>Interaktif: Pilih Toko Mitra</span>
+        </div>
+
+        <div class="desktop-frame">
+          <div class="browser-chrome">
+            <div class="traffic-lights"><span class="tl-dot tl-red"></span><span class="tl-dot tl-yellow"></span><span class="tl-dot tl-green"></span></div>
+            <div class="url-pill"><span class="url-lock">&#128274;</span><span>https://<span class="url-host">hubgrosir.test</span>/admin/komisi</span></div>
+          </div>
+
+          <div style="background:var(--slate-50);padding:26px 30px;display:grid;grid-template-columns:1.5fr 1fr;gap:26px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <h3 style="margin:0;font-size:17px;font-weight:800;color:var(--ink-950);">Tarif Komisi Mitra Toko Grosir</h3>
+                <span class="ui-badge badge-slate mono">Effective-Dated Interval</span>
+              </div>
+              <div class="ui-card" style="overflow:hidden;">
+                <table class="ui-table" id="commissionTable">
+                  <thead>
+                    <tr>
+                      <th>Toko Grosir</th>
+                      <th>Komisi Aktif</th>
+                      <th>Periode Berlaku</th>
+                      <th>Status</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="row-active" data-store-row="Grosir Makmur Jaya">
+                      <td><strong>Grosir Makmur Jaya</strong></td>
+                      <td class="num" style="font-weight:800;color:var(--amber-700);">4.5 %</td>
+                      <td style="font-size:11.5px;color:var(--slate-600);">01 Jan 2026 – 31 Des 2026</td>
+                      <td><span class="ui-badge badge-emerald">Berjalan</span></td>
+                      <td><button type="button" class="ui-btn ui-btn-outline ui-btn-sm" onclick="selectCommissionStore('Grosir Makmur Jaya', '5.0')">Atur Versi</button></td>
+                    </tr>
+                    <tr data-store-row="Sumber Rejeki Sembako">
+                      <td><strong>Sumber Rejeki Sembako</strong></td>
+                      <td class="num" style="font-weight:800;">5.0 %</td>
+                      <td style="font-size:11.5px;color:var(--slate-600);">01 Jan 2026 – Seterusnya</td>
+                      <td><span class="ui-badge badge-emerald">Berjalan</span></td>
+                      <td><button type="button" class="ui-btn ui-btn-outline ui-btn-sm" onclick="selectCommissionStore('Sumber Rejeki Sembako', '5.5')">Atur Versi</button></td>
+                    </tr>
+                    <tr data-store-row="Berkah Pangan Nusantara">
+                      <td><strong>Berkah Pangan Nusantara</strong></td>
+                      <td class="num" style="font-weight:800;">4.0 %</td>
+                      <td style="font-size:11.5px;color:var(--slate-600);">01 Jan 2026 – Seterusnya</td>
+                      <td><span class="ui-badge badge-emerald">Berjalan</span></td>
+                      <td><button type="button" class="ui-btn ui-btn-outline ui-btn-sm" onclick="selectCommissionStore('Berkah Pangan Nusantara', '4.5')">Atur Versi</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ui-card-strong" style="padding:20px;">
+              <div style="font-size:13px;font-weight:800;color:var(--ink-950);margin-bottom:14px;">Terbitkan Versi Komisi Baru</div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div>
+                  <label class="ui-label">Toko Target</label>
+                  <input class="ui-input" id="commStoreInput" type="text" value="Grosir Makmur Jaya" readonly style="background:var(--slate-100);font-weight:700;">
+                </div>
+                <div>
+                  <label class="ui-label">Persentase Komisi Baru (%)</label>
+                  <input class="ui-input emphasis num" id="commRateInput" type="text" value="5.0 %">
+                </div>
+                <div>
+                  <label class="ui-label">Tanggal Mulai Berlaku (<span class="mono">valid_from</span>)</label>
+                  <input class="ui-input" type="date" value="2026-11-01">
+                </div>
+                <div style="background:var(--amber-50);border:1px solid var(--amber-200);border-radius:8px;padding:10px 12px;font-size:11.5px;color:var(--amber-700);line-height:1.45;">
+                  <strong>Proteksi No-Overlap:</strong> Periode komisi yang tumpang tindih ditolak otomatis. Transaksi lama tetap memakai snapshot komisi saat checkout.
+                </div>
+                <button type="button" class="ui-btn ui-btn-primary ui-btn-lg ui-btn-block" onclick="showToast('Versi komisi baru untuk ' + document.getElementById('commStoreInput').value + ' diterbitkan')">
+                  Simpan Versi Komisi
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tech-note">
+          <strong>Basis Perhitungan Komisi:</strong> Komisi platform hanya dihitung dari subtotal harga produk. Ongkos kirim dikecualikan dan diteruskan penuh ke toko.
+        </div>
+      </div>
+
+      <!-- SCREEN-ADM-02: General Ledger 5 Akun & Review Refund (Interactive) -->
+      <div class="screen-card">
+        <div class="screen-meta">
+          <span class="meta-id">SCREEN-ADM-02</span>
+          <span class="meta-title">Neraca Saldo 5 Akun Ledger &amp; Review Klaim Refund</span>
+          <span class="meta-route">/admin/ledger &amp; /admin/refund</span>
+          <span class="meta-interactive"><span class="pulse-dot"></span>Interaktif: Keputusan Refund Update Ledger</span>
+        </div>
+
+        <div class="desktop-frame">
+          <div class="browser-chrome">
+            <div class="traffic-lights"><span class="tl-dot tl-red"></span><span class="tl-dot tl-yellow"></span><span class="tl-dot tl-green"></span></div>
+            <div class="url-pill"><span class="url-lock">&#128274;</span><span>https://<span class="url-host">hubgrosir.test</span>/admin/ledger</span></div>
+          </div>
+
+          <div style="background:var(--slate-50);padding:26px 30px;display:grid;grid-template-columns:1.28fr 1fr;gap:26px;">
+            <!-- Left Ledger Table -->
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <h3 style="margin:0;font-size:17px;font-weight:800;color:var(--ink-950);">Neraca Saldo 5 Akun Ledger</h3>
+                <span class="ui-badge badge-emerald">Seimbang (&Sigma;D = &Sigma;K)</span>
+              </div>
+              <div class="ui-card" style="overflow:hidden;margin-bottom:14px;">
+                <table class="ui-table dark-head">
+                  <thead>
+                    <tr>
+                      <th>Kode</th>
+                      <th>Nama Akun Buku Besar</th>
+                      <th>Tipe</th>
+                      <th style="text-align:right;">Saldo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono" style="font-weight:700;">1000</td>
+                      <td>Kas / Payment Gateway</td>
+                      <td><span class="ui-badge badge-sky">Aset</span></td>
+                      <td class="price" id="ledger1000" style="text-align:right;font-weight:800;">Rp48.250.000</td>
+                    </tr>
+                    <tr>
+                      <td class="mono" style="font-weight:700;">2000</td>
+                      <td>Saldo Toko (Available Payout)</td>
+                      <td><span class="ui-badge badge-slate">Liabilitas</span></td>
+                      <td class="price" style="text-align:right;font-weight:800;">Rp32.140.000</td>
+                    </tr>
+                    <tr class="row-active">
+                      <td class="mono" style="font-weight:700;">2100</td>
+                      <td>Saldo Hold Refund (Pesanan Jalan)</td>
+                      <td><span class="ui-badge badge-amber">Liabilitas</span></td>
+                      <td class="price" id="ledger2100" style="text-align:right;font-weight:800;color:var(--amber-700);">Rp12.650.000</td>
+                    </tr>
+                    <tr>
+                      <td class="mono" style="font-weight:700;">2110</td>
+                      <td>Saldo Hold Withdrawal (Antre Payout)</td>
+                      <td><span class="ui-badge badge-slate">Liabilitas</span></td>
+                      <td class="price" style="text-align:right;font-weight:800;">Rp1.500.000</td>
+                    </tr>
+                    <tr>
+                      <td class="mono" style="font-weight:700;">3000</td>
+                      <td>Pendapatan Komisi Platform</td>
+                      <td><span class="ui-badge badge-emerald">Pendapatan</span></td>
+                      <td class="price" id="ledger3000" style="text-align:right;font-weight:800;color:var(--emerald-700);">Rp1.960.000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button type="button" class="ui-btn ui-btn-slate ui-btn-sm" onclick="showToast('Mengunduh laporan ledger.xlsx (ZipArchive)')">Ekspor XLSX</button>
+                <button type="button" class="ui-btn ui-btn-outline ui-btn-sm" onclick="showToast('Mengunduh laporan ledger.csv')">Ekspor CSV</button>
+                <button type="button" class="ui-btn ui-btn-outline ui-btn-sm" onclick="showToast('Mengunduh laporan ledger.pdf (dompdf)')">Ekspor PDF</button>
+              </div>
+            </div>
+
+            <!-- Right Refund Ticket -->
+            <div class="ui-card-strong" style="padding:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span class="mono" style="font-size:12px;font-weight:800;color:var(--ink-950);">KLAIM REFUND #REF-04</span>
+                <span class="ui-badge badge-rose" id="refundBadge">Pending Review</span>
+              </div>
+              <div style="font-size:12px;color:var(--slate-600);line-height:1.55;margin-bottom:12px;">
+                Sub-Order: <strong class="mono">#SUB-1042</strong> &middot; Toko: <strong>Grosir Makmur Jaya</strong><br>
+                Pembeli: <strong>Budi Santoso</strong> &middot; Nilai Klaim: <strong class="price" style="color:var(--ink-950);">Rp1.200.000</strong>
+              </div>
+              <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--slate-700);margin-bottom:12px;">
+                <strong style="display:block;margin-bottom:2px;color:var(--ink-900);">Alasan Klaim Pembeli</strong>
+                2 Karung gula pasir basah terkena rembesan terpal truk ekspedisi saat hujan deras di perjalanan.
+              </div>
+
+              <!-- Bespoke Evidence Thumbnail -->
+              <div style="border:1px solid var(--slate-200);border-radius:8px;padding:10px 12px;background:linear-gradient(135deg,#f1f5f9 0%,#e2e8f0 100%);display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                <svg width="52" height="44" viewBox="0 0 56 48" fill="none" style="flex-shrink:0;">
+                  <rect width="56" height="48" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+                  <path d="M14 14C14 11 18 9 28 9C38 9 42 11 42 14L44 36C44 39 39 41 28 41C17 41 12 39 12 36L14 14Z" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
+                  <circle cx="33" cy="27" r="7" fill="#0EA5E9" fill-opacity="0.35"/>
+                  <circle cx="23" cy="31" r="5" fill="#0EA5E9" fill-opacity="0.35"/>
+                </svg>
+                <div style="font-size:11.5px;">
+                  <div style="font-weight:700;color:var(--ink-900);">bukti_karung_basah_01.jpg</div>
+                  <div class="mono" style="font-size:10.5px;color:var(--slate-500);">1.4 MB · Diunggah 14 Okt 14:22 WIB</div>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="ui-btn ui-btn-primary ui-btn-sm" style="flex:1;" onclick="decideRefund('approve')">Setujui (Midtrans API)</button>
+                <button type="button" class="ui-btn ui-btn-danger-outline ui-btn-sm" style="flex:1;" onclick="decideRefund('reject')">Tolak (Kembali Shipped)</button>
+              </div>
+              <button type="button" id="refundResetBtn" class="ui-btn ui-btn-outline ui-btn-sm ui-btn-block" style="display:none;margin-top:8px;" onclick="decideRefund('reset')">Reset Simulasi Klaim</button>
+            </div>
+          </div>
+        </div>
+        <div class="tech-note">
+          <strong>Reversal Double-Entry saat Refund:</strong> Persetujuan refund mengeksekusi jurnal balik pada akun <code>1000</code>, <code>2100</code>, dan <code>3000</code> (komisi dikembalikan penuh) lalu memanggil Midtrans Refund API. Penolakan mengembalikan status sub-order ke <code>SHIPPED</code>.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer style="background:var(--ink-950);color:var(--slate-400);padding:36px 48px;border-top:2px solid var(--amber-500);text-align:center;">
+  <div style="display:inline-flex;align-items:center;gap:10px;margin-bottom:8px;color:#fff;font-weight:800;font-size:14.5px;">
+    <svg width="20" height="20" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="#F59E0B"/><path d="M6 10.5L14 6L22 10.5V17.5L14 22L6 17.5V10.5Z" stroke="#0B1120" stroke-width="2"/></svg>
+    <span>Hub Toko Grosir — Mockup UI &amp; Prototipe Interaktif v2.0</span>
+  </div>
+  <p style="margin:0 auto;max-width:680px;font-size:12.5px;line-height:1.6;">
+    Mengacu pada <code class="mono" style="color:var(--amber-400);">docs/architecture.md</code>, <code class="mono" style="color:var(--amber-400);">docs/draft_rincian_project_laravel.md</code>, dan <code class="mono" style="color:var(--amber-400);">docs/schema.dbml</code>.
+  </p>
+</footer>
+
+<!-- Toast -->
+<div class="mockup-toast" id="mockupToast" role="status" aria-live="polite">
+  <span style="width:8px;height:8px;border-radius:50%;background:var(--amber-400);flex-shrink:0;"></span>
+  <span id="mockupToastMsg"></span>
+</div>
+
+<script>
+  // Currency formatter (IDR)
+  const formatRp = (n) => 'Rp' + Math.round(n).toLocaleString('id-ID');
+
+  // Toast helper
+  let toastTimer = null;
+  function showToast(message) {
+    const el = document.getElementById('mockupToast');
+    const msg = document.getElementById('mockupToastMsg');
+    msg.textContent = message;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  // Toggle Technical Notes
+  const toggleNotesBtn = document.getElementById('toggleNotesBtn');
+  toggleNotesBtn.addEventListener('click', () => {
+    const hidden = document.body.classList.toggle('hide-notes');
+    toggleNotesBtn.setAttribute('aria-pressed', String(hidden));
+    toggleNotesBtn.querySelector('span').textContent = hidden ? 'Catatan Teknis: Sembunyi' : 'Catatan Teknis: Tampil';
+  });
+
+  // Scroll-spy for Top Nav
+  const navLinks = Array.from(document.querySelectorAll('#topNavLinks a'));
+  const observedSections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+      }
+    });
+  }, { rootMargin: '-25% 0px -65% 0px' });
+  observedSections.forEach(sec => io.observe(sec));
+
+  // 1. SCREEN-PUB-01: Catalog Category, Store & Search Filter
+  let activeCategory = 'all';
+  const catalogCards = Array.from(document.querySelectorAll('#catalogGrid .product-card'));
+  const catalogEmpty = document.getElementById('catalogEmpty');
+  const storeFilter = document.getElementById('storeFilter');
+  const catalogSearch = document.getElementById('catalogSearch');
+
+  function filterCatalog() {
+    const store = storeFilter.value;
+    const query = catalogSearch.value.trim().toLowerCase();
+    let visibleCount = 0;
+    catalogCards.forEach(card => {
+      const okCat = activeCategory === 'all' || card.dataset.cat === activeCategory;
+      const okStore = store === 'all' || card.dataset.store === store;
+      const okQuery = !query || card.dataset.name.includes(query);
+      const show = okCat && okStore && okQuery;
+      card.style.display = show ? 'flex' : 'none';
+      if (show) visibleCount++;
+    });
+    catalogEmpty.style.display = visibleCount === 0 ? 'block' : 'none';
+  }
+
+  document.querySelectorAll('.filter-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCategory = btn.dataset.cat;
+      filterCatalog();
+    });
+  });
+  storeFilter.addEventListener('change', filterCatalog);
+  catalogSearch.addEventListener('input', filterCatalog);
+
+  // 2. SCREEN-PUB-02: Live Wholesale Tier Resolver
+  const tiers = [
+    { idx: 0, min: 1,  price: 160000, label: 'Harga Normal' },
+    { idx: 1, min: 5,  price: 152000, label: 'Tier 1' },
+    { idx: 2, min: 10, price: 145000, label: 'Tier 2' },
+    { idx: 3, min: 25, price: 138000, label: 'Tier 3' }
+  ];
+  const tierQtyInput = document.getElementById('tierQtyInput');
+  function updateTierResolver() {
+    let qty = parseInt(tierQtyInput.value, 10);
+    if (isNaN(qty) || qty < 1) qty = 1;
+    if (qty > 240) qty = 240;
+    tierQtyInput.value = qty;
+
+    let active = tiers[0];
+    for (const t of tiers) {
+      if (qty >= t.min) active = t;
+    }
+
+    document.querySelectorAll('#tierTable tbody tr').forEach(row => {
+      const isMatch = Number(row.dataset.tier) === active.idx;
+      row.classList.toggle('row-active', isMatch);
+      row.querySelector('.tier-status-cell').innerHTML = isMatch
+        ? `<span class="ui-badge badge-amber">Aktif pada ${qty} Kardus</span>`
+        : '—';
+    });
+
+    const weight = qty * 12;
+    const ship = weight * 1500;
+    const subtotal = qty * active.price;
+    const savings = qty * (160000 - active.price);
+
+    document.getElementById('tierWeightText').textContent = `${weight.toLocaleString('id-ID')} kg`;
+    document.getElementById('tierShipText').textContent = formatRp(ship);
+    document.getElementById('tierSubtotalText').textContent = formatRp(subtotal);
+    document.getElementById('tierSavingsText').textContent = savings > 0
+      ? `Hemat ${formatRp(savings)} via ${active.label}`
+      : 'Tambah minimal 5 Kardus untuk potongan Tier 1';
+    document.getElementById('tierAddCartBtn').textContent = `Tambah ${qty} Kardus ke Keranjang`;
+  }
+  document.getElementById('tierMinusBtn').addEventListener('click', () => { tierQtyInput.value = Math.max(1, Number(tierQtyInput.value) - 1); updateTierResolver(); });
+  document.getElementById('tierPlusBtn').addEventListener('click', () => { tierQtyInput.value = Math.min(240, Number(tierQtyInput.value) + 1); updateTierResolver(); });
+  tierQtyInput.addEventListener('input', updateTierResolver);
+
+  // 3. SCREEN-CUS-02: Interactive Multi-Store Cart
+  function recalcCart() {
+    let grandTotal = 0;
+    let totalWeight = 0;
+    document.querySelectorAll('[data-cart-item]').forEach(row => {
+      const qty = Number(row.querySelector('.cart-qty').textContent);
+      const unitPrice = Number(row.dataset.unitPrice);
+      const unitWeight = Number(row.dataset.unitWeight);
+      const lineTotal = qty * unitPrice;
+      const lineWeight = qty * unitWeight;
+      row.querySelector('.cart-line-total').textContent = formatRp(lineTotal);
+      row.querySelector('.cart-line-weight').textContent = `${lineWeight} kg`;
+      grandTotal += lineTotal;
+      totalWeight += lineWeight;
+    });
+    document.getElementById('cartGrandSubtotal').textContent = formatRp(grandTotal);
+    document.getElementById('cartTotalWeight').textContent = `${totalWeight.toLocaleString('id-ID')} kg`;
+  }
+  document.querySelectorAll('[data-cart-item]').forEach(row => {
+    const qtyEl = row.querySelector('.cart-qty');
+    row.querySelector('.cart-dec').addEventListener('click', () => {
+      qtyEl.textContent = Math.max(1, Number(qtyEl.textContent) - 1);
+      recalcCart();
+    });
+    row.querySelector('.cart-inc').addEventListener('click', () => {
+      qtyEl.textContent = Number(qtyEl.textContent) + 1;
+      recalcCart();
+    });
+  });
+
+  // 4. SCREEN-CUS-04: Interactive QRIS Simulator
+  function simulateQris(state) {
+    const badge = document.getElementById('qrisStatusBadge');
+    const heading = document.getElementById('qrisHeading');
+    const sub = document.getElementById('qrisSub');
+    const qrBox = document.getElementById('qrisVisualBox');
+    const banner = document.getElementById('qrisResultBanner');
+    const resetBtn = document.getElementById('qrisResetBtn');
+
+    if (state === 'paid') {
+      badge.className = 'ui-badge badge-emerald';
+      badge.textContent = 'Settlement Sukses';
+      heading.textContent = 'Pembayaran Terverifikasi';
+      sub.textContent = 'Webhook Midtrans diproses idempoten (1x)';
+      qrBox.style.display = 'none';
+      banner.style.display = 'block';
+      banner.style.background = 'var(--emerald-50)';
+      banner.style.border = '1px solid rgba(16,185,129,0.4)';
+      banner.style.color = 'var(--emerald-700)';
+      banner.innerHTML = '<strong style="display:block;font-size:14px;margin-bottom:4px;">&#10003; Lunas — Rp6.013.000</strong><span style="font-size:11.5px;">Saldo ditahan di Akun 2100. Notifikasi WA dikirim ke 081234567890.</span>';
+      resetBtn.style.display = 'block';
+      showToast('Webhook Midtrans: settlement berhasil & ledger tercatat');
+    } else if (state === 'expired') {
+      badge.className = 'ui-badge badge-rose';
+      badge.textContent = 'Kedaluwarsa';
+      heading.textContent = 'Waktu Pembayaran Habis';
+      sub.textContent = 'Order dibatalkan otomatis oleh scheduler';
+      qrBox.style.display = 'none';
+      banner.style.display = 'block';
+      banner.style.background = 'var(--rose-50)';
+      banner.style.border = '1px solid rgba(225,29,72,0.35)';
+      banner.style.color = 'var(--rose-700)';
+      banner.innerHTML = '<strong style="display:block;font-size:14px;margin-bottom:4px;">&#10005; Order Expired</strong><span style="font-size:11.5px;">Stok 10 Kardus Minyak, 5 Karung Gula, dan 8 Karton Sabun telah dilepas kembali ke gudang.</span>';
+      resetBtn.style.display = 'block';
+      showToast('Order expired — stok dikembalikan secara atomik');
+    } else {
+      badge.className = 'ui-badge badge-amber num';
+      badge.textContent = 'Sisa Waktu 14:38';
+      heading.textContent = 'Scan QRIS untuk Membayar';
+      sub.textContent = 'Satu pembayaran untuk 2 sub-order toko grosir';
+      qrBox.style.display = 'inline-block';
+      banner.style.display = 'none';
+      resetBtn.style.display = 'none';
+    }
+  }
+
+  // 5. SCREEN-TNT-02: Fulfillment Checklist & Shipment
+  const packChecks = Array.from(document.querySelectorAll('.pack-check'));
+  function updatePackProgress() {
+    const done = packChecks.filter(c => c.checked).length;
+    const pct = (done / packChecks.length) * 100;
+    document.getElementById('packProgressLabel').textContent = `${done} / ${packChecks.length} Item Siap`;
+    document.getElementById('packProgressBar').style.width = `${pct}%`;
+  }
+  packChecks.forEach(c => c.addEventListener('change', updatePackProgress));
+
+  function submitShipment() {
+    const resi = document.getElementById('resiInput').value.trim() || 'BSK-SBY-992140';
+    const badge = document.getElementById('fulfillmentBadge');
+    badge.className = 'ui-badge badge-sky';
+    badge.textContent = 'Shipped · Resi ' + resi;
+    showToast(`Resi ${resi} dikirim — notifikasi WA & Reverb aktif`);
+  }
+
+  // 6. SCREEN-ADM-01: Commission Store Picker
+  function selectCommissionStore(storeName, suggestedRate) {
+    document.getElementById('commStoreInput').value = storeName;
+    document.getElementById('commRateInput').value = suggestedRate + ' %';
+    document.querySelectorAll('#commissionTable tbody tr').forEach(tr => {
+      tr.classList.toggle('row-active', tr.dataset.storeRow === storeName);
+    });
+    showToast(`Memilih ${storeName} untuk versi komisi baru`);
+  }
+
+  // 7. SCREEN-ADM-02: Interactive Refund Decision + Ledger Reversal
+  function decideRefund(action) {
+    const badge = document.getElementById('refundBadge');
+    const l1000 = document.getElementById('ledger1000');
+    const l2100 = document.getElementById('ledger2100');
+    const l3000 = document.getElementById('ledger3000');
+    const resetBtn = document.getElementById('refundResetBtn');
+
+    if (action === 'approve') {
+      badge.className = 'ui-badge badge-emerald';
+      badge.textContent = 'Disetujui · Refunded';
+      l1000.textContent = formatRp(48250000 - 1200000);
+      l2100.textContent = formatRp(12650000 - 1146000);
+      l3000.textContent = formatRp(1960000 - 54000);
+      resetBtn.style.display = 'block';
+      showToast('Refund Rp1.200.000 disetujui — jurnal balik 1000/2100/3000 tereksekusi');
+    } else if (action === 'reject') {
+      badge.className = 'ui-badge badge-sky';
+      badge.textContent = 'Ditolak · Kembali Shipped';
+      l1000.textContent = formatRp(48250000);
+      l2100.textContent = formatRp(12650000);
+      l3000.textContent = formatRp(1960000);
+      resetBtn.style.display = 'block';
+      showToast('Klaim ditolak — status sub-order dikembalikan ke SHIPPED');
+    } else {
+      badge.className = 'ui-badge badge-rose';
+      badge.textContent = 'Pending Review';
+      l1000.textContent = formatRp(48250000);
+      l2100.textContent = formatRp(12650000);
+      l3000.textContent = formatRp(1960000);
+      resetBtn.style.display = 'none';
+    }
+  }
+</script>
+</body>
+</html>

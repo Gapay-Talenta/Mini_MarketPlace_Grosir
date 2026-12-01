@@ -1,6 +1,6 @@
 # Data Dictionary — Baseline Skema Grosir (Modul 03)
 
-Diturunkan dari `docs/schema.dbml` (26 tabel LOCKED), `docs/ERD_Mini_Marketplace_Grosir.svg`, dan `docs/draft_rincian_project_laravel.md`.
+Diturunkan dari `docs/schema.dbml` (27 tabel: 26 baseline + `store_applications`), `docs/ERD_Mini_Marketplace_Grosir.svg`, dan `docs/draft_rincian_project_laravel.md`.
 
 ---
 
@@ -22,7 +22,7 @@ Diturunkan dari `docs/schema.dbml` (26 tabel LOCKED), `docs/ERD_Mini_Marketplace
 
 ---
 
-## 2. Pemetaan 26 Tabel Baseline ke Model Eloquent
+## 2. Pemetaan 27 Tabel ke Model Eloquent
 
 | # | Nama Tabel | Scope | Model Eloquent | Kunci & Invariant Utama |
 |---|---|:---:|---|---|
@@ -52,6 +52,7 @@ Diturunkan dari `docs/schema.dbml` (26 tabel LOCKED), `docs/ERD_Mini_Marketplace
 | 24 | `outbox_events` | M | `OutboxEvent` | Transactional outbox pattern untuk event broadcast Reverb |
 | 25 | `push_subscriptions` | P | `PushSubscription` | UQ `(user_id, endpoint)` langganan Web Push browser |
 | 26 | `report_exports` | T | `ReportExport` | Antrean job ekspor CSV/XLSX/PDF per toko / requester dengan signed URL |
+| 27 | `store_applications` | P | `StoreApplication` | Antrean pengajuan mitra toko mandiri (`pending` / `approved` / `rejected`), `account_number_encrypted` terenkripsi, FK `reviewed_by` & `approved_store_id` |
 
 ---
 

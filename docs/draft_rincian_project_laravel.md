@@ -15,6 +15,7 @@
 - **Pembeli:** terdaftar, wajib login. Registrasi memakai nama, email, password, dan **nomor HP (tanpa OTP)** — nomor HP juga jadi target notifikasi WhatsApp. Identitas order/refund/push terikat **`user_id`**. Konsekuensinya: tidak ada sesi anonim, tidak ada tracking token; keranjang milik akun.
 - **Login wajib untuk belanja:** add-to-cart, checkout, lihat order, ajukan refund, opt-in Web Push — semua butuh sesi login. **Katalog publik** tetap bisa dibaca tanpa login.
 - **Peran `users.role`:** `customer` (pembeli) dan `admin_hub` (petugas platform). Admin toko bukan role di tabel users — admin toko = user yang punya baris membership di `store_admins` (owner | admin | operator).
+- **Onboarding Mitra Toko (Hybrid Self-Service + Persetujuan Admin Hub):** Calon pemilik toko grosir dapat mengajukan kemitraan secara mandiri melalui `/daftar-mitra` (terhubung lewat tab switch *Pembeli | Mitra Toko* pada `/register` dan CTA di halaman beranda `/`) dengan melampirkan identitas toko, penanggung jawab (PIC), nomor WA, dan rekening pencairan terenkripsi. Pengajuan masuk antrean `store_applications` berstatus `pending` dan **tidak otomatis tampil di katalog publik**. Admin Hub meninjau di `/admin/pengajuan-toko`, menetapkan tarif komisi awal & ongkir/kg, lalu menyetujui (otomatis membentuk `Store`, akun `owner`, `StoreAdmin`, `CommissionRate`, `StoreShippingRate`, `StoreBankAccount`, `AuditLog`, serta mengirim tautan atur kata sandi) atau menolak dengan catatan alasan. Jalur pendaftaran manual oleh Admin Hub (`/admin/stores/create`) tetap tersedia sebagai *fast-track*.
 - **Katalog publik:** lintas toko, bisa difilter per toko & kategori, search, detail produk.
 - **Produk:** tiap produk punya **kategori** (daftar tetap global: `bahan_pangan, minuman, alat_tulis, kebersihan, rumah_tangga, lainnya`), **satuan jual** (daftar tetap: `pcs, kardus, karung, pack, rim, kg, liter` — dipilih admin, 1 per produk), **1 foto** (jpg/png/webp maks 2MB, disk public), dan **deskripsi**. Satuan jual jadi acuan qty, tier `min_qty`, harga, berat, dan stok.
 - Query katalog lintas toko memakai `withoutGlobalScopes()` **eksplisit** + filter pengganti: produk & toko `aktif` saja (pengecualian yang direview, bukan celah).
@@ -98,7 +99,7 @@ Refund dicatat sebagai **reversal penuh** dari posting settled sub-order itu —
 
 | Kelompok         | Tabel                                                                                                                  |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Toko & admin     | `stores`, `store_admins` (role), `commission_rates`, `store_shipping_rates` (tarif per kg), `store_bank_accounts`      |
+| Toko & admin     | `stores`, `store_applications` (antrean pengajuan mitra), `store_admins` (role), `commission_rates`, `store_shipping_rates` (tarif per kg), `store_bank_accounts` |
 | Katalog          | `products`, `product_prices` (normal + grosir min_qty), `stock_movements`                                              |
 | Order            | `orders` (pemilik = user login), `sub_orders`, `order_items` (snapshot), `shipping_addresses`                          |
 | Payment          | `payments`, `payment_attempts`, `payment_events` (log webhook append-only, dedup `provider_event_id`)                  |
@@ -108,7 +109,7 @@ Refund dicatat sebagai **reversal penuh** dari posting settled sub-order itu —
 | Reporting        | `report_exports` (metadata job ekspor CSV/XLSX/PDF + signed URL)                                                       |
 | Audit & realtime | `audit_logs` (tindakan admin, append-only), `outbox_events` (broadcast), `push_subscriptions` (web push, terikat user) |
 
-Skrip DBML (`schema.dbml`, 26 tabel) sudah dibuat dari daftar ini — tabel, kolom inti, tipe, relasi, composite FK `(store_id, resource_id)` untuk tabel tenant-owned. Import ke dbdiagram.io untuk visualisasi; migrasi Laravel minggu 3 mengikuti skrip ini.
+Skrip DBML (`schema.dbml`, 27 tabel: 26 baseline + `store_applications`) sudah dibuat dari daftar ini — tabel, kolom inti, tipe, relasi, composite FK `(store_id, resource_id)` untuk tabel tenant-owned. Import ke dbdiagram.io untuk visualisasi; migrasi Laravel mengikuti skrip ini.
 
 ## 7. Refund
 
