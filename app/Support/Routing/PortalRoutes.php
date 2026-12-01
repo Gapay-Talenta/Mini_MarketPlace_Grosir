@@ -47,4 +47,40 @@ final class PortalRoutes
             ->name('admin.')
             ->group($routes);
     }
+
+    /**
+     * REST API v1 publik (tanpa autentikasi wajib).
+     */
+    public static function apiV1Public(Closure|string $routes): void
+    {
+        Route::middleware('api')
+            ->prefix('api/v1')
+            ->name('api.v1.')
+            ->group($routes);
+    }
+
+    /**
+     * REST API v1 portal operator toko grosir / tenant.
+     * Dilindungi auth:sanctum + SetTenantContext + scopeBindings().
+     */
+    public static function apiV1Tenant(Closure|string $routes): void
+    {
+        Route::middleware(['api', 'auth:sanctum', 'tenant'])
+            ->prefix('api/v1/tenant/{tenant:slug}')
+            ->name('api.v1.tenant.')
+            ->scopeBindings()
+            ->group($routes);
+    }
+
+    /**
+     * REST API v1 portal pengelola platform admin.
+     * Dilindungi auth:sanctum + role:admin.
+     */
+    public static function apiV1Admin(Closure|string $routes): void
+    {
+        Route::middleware(['api', 'auth:sanctum', 'role:admin'])
+            ->prefix('api/v1/admin')
+            ->name('api.v1.admin.')
+            ->group($routes);
+    }
 }
