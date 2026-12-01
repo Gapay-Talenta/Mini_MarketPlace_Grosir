@@ -2,7 +2,10 @@
 
 use App\Models\Product;
 use App\Models\Store;
+use App\Models\User;
 use App\Modules\Catalog\Services\PublicCatalogQuery;
+use App\Modules\Ordering\Exceptions\CartException;
+use App\Modules\Ordering\Services\CartService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Route;
@@ -31,9 +34,33 @@ new class extends Component
     #[Url(except: null)]
     public ?int $storeId = null;
 
+    public ?string $cartNotice = null;
+
     public function mount(?string $lockedStoreSlug = null): void
     {
         $this->lockedStoreSlug = $lockedStoreSlug;
+    }
+
+    public function addToCart(int $productId): mixed
+    {
+        $user = auth()->user();
+
+        if (! $user instanceof User) {
+            return $this->redirectRoute('login', navigate: true);
+        }
+
+        $this->resetErrorBag('cart');
+        $this->cartNotice = null;
+
+        try {
+            app(CartService::class)->add($user, $productId, 1);
+            $this->cartNotice = 'Produk berhasil ditambahkan ke keranjang.';
+            $this->dispatch('cart-updated');
+        } catch (CartException $e) {
+            $this->addError('cart', $e->getMessage());
+        }
+
+        return null;
     }
 
     public function updatingSearch(): void
@@ -205,6 +232,21 @@ new class extends Component
             Memuat katalog produk...
         </div>
 
+        @error('cart')
+            <div class="rounded-lg border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-semibold text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300">
+                {{ $message }}
+            </div>
+        @enderror
+
+        @if ($cartNotice)
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300">
+                <span>{{ $cartNotice }}</span>
+                <a href="{{ route('cart.index') }}" class="font-extrabold underline hover:text-emerald-950 dark:hover:text-emerald-200" wire:navigate>
+                    Lihat Keranjang &rarr;
+                </a>
+            </div>
+        @endif
+
         <!-- Grid Produk -->
         @if ($this->products && $this->products->isNotEmpty())
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -282,6 +324,29 @@ new class extends Component
                                 <span>Stok: <strong class="font-mono text-slate-700 dark:text-slate-300">{{ number_format($product->stock, 0, ',', '.') }}</strong></span>
                                 <span class="font-mono">{{ number_format($product->weight_gram / 1000, 1, ',', '.') }} kg</span>
                             </div>
+
+                            @if ($sellable)
+                                <div class="mt-3 border-t border-slate-100 pt-3 dark:border-slate-800">
+                                    @auth
+                                        <button
+                                            type="button"
+                                            wire:click="addToCart({{ $product->id }})"
+                                            wire:loading.attr="disabled"
+                                            class="w-full cursor-pointer rounded-md bg-slate-900 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-amber-500 hover:text-slate-950 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+                                        >
+                                            + Keranjang
+                                        </button>
+                                    @else
+                                        <a
+                                            href="{{ route('login') }}"
+                                            wire:navigate
+                                            class="block w-full rounded-md border border-slate-300 px-3 py-1.5 text-center text-xs font-bold text-slate-700 transition hover:border-amber-500 hover:text-amber-700 dark:border-slate-700 dark:text-slate-300"
+                                        >
+                                            Masuk untuk Belanja
+                                        </a>
+                                    @endauth
+                                </div>
+                            @endif
                         </div>
                     </article>
                 @endforeach

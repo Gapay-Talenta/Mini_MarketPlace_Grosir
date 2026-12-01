@@ -19,6 +19,9 @@
                     @isset($headerRight)
                         {{ $headerRight }}
                     @endisset
+                    @auth
+                        <livewire:ordering::cart-badge />
+                    @endauth
                     <x-account-menu variant="dark" />
                 </div>
             </div>

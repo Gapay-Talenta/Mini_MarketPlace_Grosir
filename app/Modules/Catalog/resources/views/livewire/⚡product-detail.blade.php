@@ -1,9 +1,12 @@
 <?php
 
 use App\Models\Product;
+use App\Models\User;
 use App\Modules\Catalog\Data\ResolvedWholesalePrice;
 use App\Modules\Catalog\Services\PublicCatalogQuery;
 use App\Modules\Catalog\Services\WholesalePriceResolver;
+use App\Modules\Ordering\Exceptions\CartException;
+use App\Modules\Ordering\Services\CartService;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
@@ -17,9 +20,36 @@ new class extends Component
 
     public int $qty = 1;
 
+    public ?string $cartNotice = null;
+
     public function mount(int $productId): void
     {
         $this->productId = $productId;
+    }
+
+    public function addToCart(): mixed
+    {
+        $user = auth()->user();
+
+        if (! $user instanceof User) {
+            return $this->redirectRoute('login', navigate: true);
+        }
+
+        $this->resetErrorBag('cart');
+        $this->cartNotice = null;
+
+        $qty = max(1, $this->qty);
+        $product = $this->product;
+
+        try {
+            app(CartService::class)->add($user, $product->id, $qty);
+            $this->cartNotice = "Berhasil menambahkan {$qty} {$product->sales_unit} {$product->name} ke keranjang.";
+            $this->dispatch('cart-updated');
+        } catch (CartException $e) {
+            $this->addError('cart', $e->getMessage());
+        }
+
+        return null;
     }
 
     public function incrementQty(): void
@@ -251,6 +281,21 @@ new class extends Component
                     </div>
                 </div>
 
+                @error('cart')
+                    <div class="mt-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300">
+                        {{ $message }}
+                    </div>
+                @enderror
+
+                @if ($cartNotice)
+                    <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300">
+                        <span>{{ $cartNotice }}</span>
+                        <a href="{{ route('cart.index') }}" class="font-extrabold underline hover:text-emerald-950 dark:hover:text-emerald-200" wire:navigate>
+                            Lihat Keranjang &rarr;
+                        </a>
+                    </div>
+                @endif
+
                 <div class="mt-4">
                     @if (! $sellable)
                         <x-button variant="secondary" class="w-full" disabled>Stok Produk Habis</x-button>
@@ -259,8 +304,8 @@ new class extends Component
                             <x-button variant="primary" class="w-full">Masuk untuk Mulai Belanja</x-button>
                         </a>
                     @else
-                        <x-button variant="primary" class="w-full" disabled>
-                            Tambah ke Keranjang (Aktif di Pertemuan 07)
+                        <x-button type="button" variant="primary" class="w-full" wire:click="addToCart" wire:loading.attr="disabled">
+                            Tambah ke Keranjang
                         </x-button>
                     @endif
                 </div>

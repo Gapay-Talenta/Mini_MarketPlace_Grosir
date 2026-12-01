@@ -14,10 +14,10 @@ Dokumen pelacak progres mingguan kumulatif pengembangan aplikasi **Mini MarketPl
 
 | Komponen                        | Status Saat Ini                                                                                         |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| **Fase**                        | Fase 2 — Katalog & Operasional Toko                                                                     |
-| **Pertemuan Terakhir Selesai**  | **Pertemuan 06** (Katalog Publik, Katalog Produk Toko, 4 Tier Harga Grosir, Stok Atomik & Foto WebP)    |
-| **Tag Git Terakhir**            | `pertemuan-06`                                                                                          |
-| **Quality Gate**                | **PASS** (123 test passing, Pint clean, PHPStan Level 7 clean, Vite clean)                              |
+| **Fase**                        | Fase 3 — Ordering (Keranjang & Checkout)                                                                |
+| **Pertemuan Terakhir Selesai**  | **Pertemuan 07** (Cart Multi-Toko di Redis milik User, Revalidasi Harga Grosir & Stok, UI Cart Livewire & Login Gate) |
+| **Tag Git Terakhir**            | `pertemuan-07`                                                                                          |
+| **Quality Gate**                | **PASS** (134 test passing, Pint clean, PHPStan Level 7 clean, Vite clean)                              |
 | **Database Dev / Test**         | `project_sem3` / `project_sem3_test` (MariaDB 11.4+)                                                    |
 | **Cache, Queue, Session, Cart** | Redis 7.x (`127.0.0.1:6379`)                                                                            |
 | **Broadcasting / Realtime**     | Laravel Reverb (`0.0.0.0:8080`)                                                                         |
@@ -34,7 +34,7 @@ Dokumen pelacak progres mingguan kumulatif pengembangan aplikasi **Mini MarketPl
 | **04** | **Isolasi multi-tenant berlapis**                           | `TenantContext`, `BelongsToTenant` scope, policy tenant, scoped binding, controlled bypass & test allow/deny                            | Matrix allow/deny tenant isolation test (65 passed)                   | ✅ **SELESAI**  |
 | **05** | **Admin hub + admin toko**                                  | CRUD toko, pengajuan mitra mandiri (`/daftar-mitra`) + persetujuan Admin Hub (`/admin/pengajuan-toko`), role `store_admins`, komisi effective-dated, rekening toko terenkripsi, tarif ongkir/kg, audit log, UC-19 & UC-21 | Commission overlap guard, encrypted bank, lockout, self-service onboarding & UI v2 (104 passed) | ✅ **SELESAI**  |
 | **06** | **Katalog publik + katalog toko + tier harga**              | CRUD produk (kategori, satuan, foto WebP, deskripsi, berat), 1 harga normal + maks 4 tier grosir, stok atomik, katalog publik `/katalog`, `/toko/{store}`, `/produk/{product}` | Tier resolver test (#11), anti N+1, `withoutGlobalScope` review (123 passed) | ✅ **SELESAI**  |
-| **07** | Cart multi-toko di Redis (milik user)                       | `CartService` (key terikat `user_id`), revalidasi harga & stok saat buka cart, UI cart Livewire, login gate                            | Cart isolation per user test, stock/price revalidation test           |   ⬜ Rencana    |
+| **07** | **Cart multi-toko di Redis (milik user)**                   | `CartService` (key `cart:user:{id}`, TTL 24 jam + Redis lock), revalidasi harga grosir/stok/ongkir per toko, UI cart & badge Livewire, server-side login gate | Cart isolation per user, stock/price revalidation, login gate (134 passed) | ✅ **SELESAI**  |
 | **08** | Checkout atomik multi-toko                                  | Order induk + sub-order, snapshot tier & satuan, ongkir per berat, deduksi stok atomik, idempotency key, riwayat order                 | Atomic checkout test, oversell lock test, idempotency test            |   ⬜ Rencana    |
 | **09** | Payment gateway + QRIS sandbox                              | `PaymentGateway` contract, fake + sandbox adapter, halaman QR, contract test, auto-cancel expired                                      | Contract test adapter, auto-cancel scheduler test, stock release test |   ⬜ Rencana    |
 | **10** | Webhook idempoten + settlement + ledger                     | Endpoint webhook, verifikasi signature, idempotency `provider_event_id`, posting double-entry 5 akun                                   | Webhook replay test, ledger balance invariant (Σ debit = Σ credit)    |   ⬜ Rencana    |
@@ -170,3 +170,30 @@ Dokumen pelacak progres mingguan kumulatif pengembangan aplikasi **Mini MarketPl
 - **PHPStan:** PASS (Level 7, 0 errors).
 - **Vite Build:** PASS (`✓ built in 612ms`).
 - Evidence pengujian tersimpan di `evidence/pertemuan-06/test-results/pest-summary.txt`.
+
+---
+
+## 8. Rincian Capaian Pertemuan 07
+
+### A. Domain Keranjang Multi-Toko di Redis (`App\Modules\Ordering`)
+- **DTO Immutable (`App\Modules\Ordering\Data`):** `CartLine`, `CartStoreGroup`, dan `CartView` dengan helper `isEmpty()`, `isOrderable()`, `grandTotal()`, `priceChanged()`, dan `isWholesale()`.
+- **Exception Domain:** `CartException` dengan pesan aman untuk pengguna (produk tidak tersedia, stok habis, stok kurang, qty tidak valid, keranjang penuh maks 50 baris, dan lock timeout).
+- **`CartService` (`App\Modules\Ordering\Services\CartService`):**
+  - Isolasi penuh per akun pembeli melalui key `cart:user:{userId}` dengan TTL eksplisit 24 jam (`SETEX`) tanpa `FLUSHDB`, serta penghapusan key otomatis saat kosong.
+  - Proteksi konkurensi (*two-tab race*) memakai Redis distributed lock (`Cache::store('redis')` → `LockProvider::lock()`, lease 5 dtk, tunggu maks 3 dtk).
+  - Revalidasi penuh batch `whereIn` (anti N+1, bypass `withoutGlobalScope('tenant')` terkontrol) terhadap MariaDB saat `view()` dipanggil: memvalidasi status produk & toko (`product_unavailable`), stok (`insufficient_stock`), tarif ongkir toko (`shipping_rate_missing`), serta menghitung ulang tier grosir melalui `WholesalePriceResolver` (`price_changed`) dan estimasi ongkir per toko (`max(1, ceil(beratGram / 1000)) × rate_per_kg`).
+
+### B. Routing Terautentikasi, UI Cart Livewire & Integrasi Katalog
+- **`PortalRoutes::customerAuth()`:** Grup route terpusat bermiddleware `['web', 'auth']` untuk fitur belanja pembeli; mendaftarkan `GET /keranjang` (`cart.index`) di `app/Modules/Ordering/routes/customer.php` → `CartController@index`.
+- **Komponen Livewire `ordering::cart` & `ordering::cart-badge`:**
+  - `ordering::cart`: mengelompokkan item per toko grosir, menampilkan badge tier grosir aktif, peringatan harga berubah/stok kurang/produk nonaktif, tombol penyesuaian cepat ke stok tersedia, kontrol qty (`−`/`+`/hapus/kosongkan), estimasi berat & ongkir per toko, serta menonaktifkan tombol checkout bila kosong atau ada isu pemblokir.
+  - `ordering::cart-badge`: terpasang di header pembeli (`customer.blade.php`, `catalog::public.index`, `catalog::public.show`) dan tersinkronisasi reaktif via event `cart-updated`.
+- **Integrasi Add-to-Cart & Server-Side Login Gate:** Tombol **"Tambah ke Keranjang"** pada `catalog::product-detail` dan tombol cepat **"+ Keranjang"** pada `catalog::public-catalog` terhubung ke `CartService::add()`, memancarkan `cart-updated`, serta menolak guest di sisi server dengan redirect ke `route('login')`.
+
+### C. Quality Gate & Evidence
+- Feature tests baru: `tests/Feature/CartServiceTest.php` (7 passed) dan `tests/Feature/CartLivewireTest.php` (4 passed) — mencakup isolasi cart per user, tier grosir, multi-toko & ongkir, revalidasi harga/stok/status, dan login gate (#14).
+- **Total Test Suite:** **134 passed (644 assertions)**, 0 failed, 0 skipped.
+- **Pint:** PASS (clean code style).
+- **PHPStan:** PASS (Level 7, 0 errors).
+- **Vite Build:** PASS (`✓ built in 590ms`).
+- Evidence pengujian tersimpan di `evidence/pertemuan-07/test-results/pest-summary.txt`.

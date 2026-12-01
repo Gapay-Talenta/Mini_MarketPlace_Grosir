@@ -14,6 +14,7 @@
             <div class="flex items-center gap-3">
                 <a href="{{ route('catalog.index') }}" class="text-xs font-bold text-amber-400" wire:navigate>Katalog</a>
                 @auth
+                    <livewire:ordering::cart-badge />
                     <x-account-menu variant="dark" />
                 @else
                     <a href="{{ route('login') }}" class="rounded-md bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-amber-400" wire:navigate>Masuk</a>

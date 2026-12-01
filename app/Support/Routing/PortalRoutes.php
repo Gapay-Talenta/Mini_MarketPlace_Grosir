@@ -32,6 +32,14 @@ final class PortalRoutes
     }
 
     /**
+     * Route belanja pembeli yang wajib login (keranjang, checkout, riwayat order, refund).
+     */
+    public static function customerAuth(Closure|string $routes): void
+    {
+        Route::middleware(['web', 'auth'])->group($routes);
+    }
+
+    /**
      * Portal operator toko grosir / tenant (internal).
      * Dilindungi auth + verified + resolver SetTenantContext (alias 'tenant').
      * Mengikat parameter {tenant:slug} langsung ke model Store.
