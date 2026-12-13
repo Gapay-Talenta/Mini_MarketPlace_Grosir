@@ -6,7 +6,7 @@ use App\Modules\ModuleServiceProvider;
 
 /**
  * Modul: Ordering (alias `ordering`).
- * Tanggung jawab: Keranjang (Redis), checkout atomik, order induk, snapshot (Modul 8-9). Pemilik route customer.
+ * Tanggung jawab: Keranjang multi-toko (Redis), checkout atomik, order induk & sub-order, pengiriman, pembatalan, dan update status realtime (Reverb).
  *
  * Titik perakitan modul: binding container di register(); route (routes/*.php), view
  * (`ordering::`) dan komponen Livewire (`<livewire:ordering::...>`) dimuat oleh

@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Account;
 use App\Models\CommissionRate;
 use App\Models\Order;
 use App\Models\Product;
@@ -10,7 +9,6 @@ use App\Models\Store;
 use App\Models\StoreShippingRate;
 use App\Models\SubOrder;
 use App\Models\User;
-use Database\Seeders\AccountSeeder;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -160,28 +158,6 @@ class DatabaseConstraintTest extends TestCase
         ]);
     }
 
-    public function test_ledger_entry_idempotency_key_is_unique(): void
-    {
-        $this->seed(AccountSeeder::class);
-
-        $row = fn () => [
-            'account_code' => '1000',
-            'store_id' => null,
-            'debit' => 100000,
-            'credit' => 0,
-            'idempotency_key' => 'ledger-key-001',
-            'reference_type' => 'settlement',
-            'reference_id' => 1,
-            'created_at' => now(),
-        ];
-
-        DB::table('ledger_entries')->insert($row());
-
-        $this->expectException(QueryException::class);
-
-        DB::table('ledger_entries')->insert($row());
-    }
-
     public function test_orders_has_no_store_id_and_supports_multiple_sub_orders(): void
     {
         // 1. Verifikasi orders tidak memiliki store_id
@@ -259,19 +235,5 @@ class DatabaseConstraintTest extends TestCase
         ]);
 
         $this->assertSame('15.50', $comm->refresh()->rate_percent);
-    }
-
-    public function test_five_chart_of_accounts_exist_and_match_specification(): void
-    {
-        $this->seed(AccountSeeder::class);
-
-        $codes = Account::query()->pluck('code')->all();
-
-        $this->assertContains('1000', $codes);
-        $this->assertContains('2000', $codes);
-        $this->assertContains('2100', $codes);
-        $this->assertContains('2110', $codes);
-        $this->assertContains('3000', $codes);
-        $this->assertCount(5, $codes);
     }
 }

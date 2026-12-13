@@ -5,7 +5,7 @@
             <div>
                 <h1 class="text-xl font-extrabold tracking-tight text-slate-950 dark:text-slate-100">Pusat Kendali Platform Grosir</h1>
                 <p class="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                    Tata kelola kemitraan toko, tarif komisi platform bertingkat, dan pengawasan neraca ledger akun.
+                    Tata kelola kemitraan toko, tarif komisi platform bertingkat, dan ringkasan transaksi marketplace.
                 </p>
             </div>
             <div class="flex flex-wrap items-center gap-2.5">

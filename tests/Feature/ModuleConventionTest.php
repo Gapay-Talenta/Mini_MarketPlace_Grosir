@@ -36,7 +36,7 @@ class ModuleConventionTest extends TestCase
     {
         $hints = View::getFinder()->getHints();
 
-        foreach (['Admin', 'Catalog', 'Ordering', 'Payments', 'Fulfillment', 'Reporting'] as $module) {
+        foreach (['Admin', 'Catalog', 'Ordering', 'Payments'] as $module) {
             $alias = strtolower($module);
             $this->assertArrayHasKey($alias, $hints, "Namespace view '{$alias}::' tidak terdaftar");
             $normalizedHints = array_map(fn (string $path): string => str_replace(['\\', '/'], DIRECTORY_SEPARATOR, $path), $hints[$alias]);
