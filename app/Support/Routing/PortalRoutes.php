@@ -32,7 +32,7 @@ final class PortalRoutes
     }
 
     /**
-     * Route belanja pembeli yang wajib login (keranjang, checkout, riwayat order, refund).
+     * Route belanja pembeli yang wajib login (keranjang, checkout, pembayaran, riwayat order).
      */
     public static function customerAuth(Closure|string $routes): void
     {

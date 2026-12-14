@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\BalanceProjection;
 use App\Models\CommissionRate;
 use App\Models\Product;
 use App\Models\ProductPrice;
@@ -16,7 +15,7 @@ use Illuminate\Support\Facades\Hash;
 
 /**
  * Seeder data demo deterministik & idempoten untuk 2 Toko Grosir,
- * produk dengan tier harga, rekening bank, komisi, tarif ongkir, dan balance projections.
+ * produk dengan tier harga, rekening bank, komisi, dan tarif ongkir.
  */
 class DemoGrosirSeeder extends Seeder
 {
@@ -214,22 +213,6 @@ class DemoGrosirSeeder extends Seeder
                     );
                 }
             }
-
-            // Inisialisasi Proyeksi Saldo Toko (Akun 2000, 2100, 2110)
-            foreach (['2000', '2100', '2110'] as $code) {
-                BalanceProjection::query()->updateOrCreate(
-                    ['account_code' => $code, 'store_id' => $store->id],
-                    ['balance' => 0, 'updated_at' => now()]
-                );
-            }
-        }
-
-        // Inisialisasi Proyeksi Saldo Platform (1000 Kas & 3000 Komisi Platform)
-        foreach (['1000', '3000'] as $code) {
-            BalanceProjection::query()->updateOrCreate(
-                ['account_code' => $code, 'store_id' => null],
-                ['balance' => 0, 'updated_at' => now()]
-            );
         }
     }
 }

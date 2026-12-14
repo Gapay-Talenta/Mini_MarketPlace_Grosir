@@ -60,7 +60,7 @@ return new class extends Migration
             $table->timestamps(6);
         });
 
-        // 6. Store Bank Accounts (rekening bank toko terenkripsi, last4, target composite FK withdrawal)
+        // 6. Store Bank Accounts (rekening bank toko terenkripsi & last4)
         Schema::create('store_bank_accounts', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('store_id')->constrained('stores')->cascadeOnDelete();
@@ -71,7 +71,7 @@ return new class extends Migration
             $table->string('status', 20)->default('pending'); // pending|verified|rejected
             $table->timestamps(6);
 
-            // Composite UNIQUE menopang composite FK anti-lintas-toko (misal di tabel withdrawals)
+            // Composite UNIQUE menopang integritas tenant-scoped bank account
             $table->unique(['store_id', 'id']);
         });
     }

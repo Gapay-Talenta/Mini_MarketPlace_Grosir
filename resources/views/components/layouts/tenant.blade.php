@@ -68,9 +68,9 @@
                         <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <rect x="1" y="3" width="15" height="13" /><polygon points="16 8 20 8 23 11 23 16 16 16 16 8" /><circle cx="5.5" cy="18.5" r="2.5" /><circle cx="18.5" cy="18.5" r="2.5" />
                         </svg>
-                        <span>Fulfillment &amp; Resi</span>
+                        <span>Pesanan &amp; Kirim</span>
                     </span>
-                    <span class="rounded-full bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-400">Mg 11</span>
+                    <span class="rounded-full bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-400">Tahap 3</span>
                 </span>
             </nav>
 

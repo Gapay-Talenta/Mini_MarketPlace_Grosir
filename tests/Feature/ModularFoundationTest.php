@@ -7,10 +7,8 @@ use App\Models\StoreAdmin;
 use App\Models\User;
 use App\Modules\Admin\AdminServiceProvider;
 use App\Modules\Catalog\CatalogServiceProvider;
-use App\Modules\Fulfillment\FulfillmentServiceProvider;
 use App\Modules\Ordering\OrderingServiceProvider;
 use App\Modules\Payments\PaymentsServiceProvider;
-use App\Modules\Reporting\ReportingServiceProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\ServiceProvider;
 use Tests\TestCase;
@@ -84,7 +82,7 @@ class ModularFoundationTest extends TestCase
         $this->get(route('tenant.dashboard', ['tenant' => $store->slug]))->assertForbidden();
     }
 
-    public function test_all_six_module_providers_are_registered(): void
+    public function test_all_four_module_providers_are_registered(): void
     {
         $providers = array_map('get_class', app()->getProviders(ServiceProvider::class));
 
@@ -93,8 +91,6 @@ class ModularFoundationTest extends TestCase
             CatalogServiceProvider::class,
             OrderingServiceProvider::class,
             PaymentsServiceProvider::class,
-            FulfillmentServiceProvider::class,
-            ReportingServiceProvider::class,
         ] as $p) {
             $this->assertContains($p, $providers, "Provider tidak terdaftar: {$p}");
         }

@@ -79,12 +79,4 @@ class Store extends Model
     {
         return $this->hasMany(SubOrder::class);
     }
-
-    /**
-     * @return HasMany<Withdrawal, $this>
-     */
-    public function withdrawals(): HasMany
-    {
-        return $this->hasMany(Withdrawal::class);
-    }
 }

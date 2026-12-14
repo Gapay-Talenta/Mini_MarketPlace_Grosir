@@ -44,18 +44,18 @@
                     </span>
                 </div>
                 <div class="mt-2 font-mono text-2xl font-extrabold tabular-nums text-slate-950 dark:text-slate-100">0</div>
-                <div class="mt-1 text-[11px] text-slate-400">Aktif di Modul Fulfillment &amp; Resi</div>
+                <div class="mt-1 text-[11px] text-slate-400">Aktif di Modul Ordering &amp; Pengiriman</div>
             </div>
 
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Saldo Tertahan (Hold)</span>
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Omzet Bersih Toko</span>
                     <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2" /><line x1="2" y1="10" x2="22" y2="10" /></svg>
                     </span>
                 </div>
                 <div class="mt-2 font-mono text-2xl font-extrabold tabular-nums text-amber-700 dark:text-amber-400">Rp 0</div>
-                <div class="mt-1 text-[11px] text-slate-400">Akun 2100 · Ledger Hold Refund</div>
+                <div class="mt-1 text-[11px] text-slate-400">Ringkasan omzet &amp; ekspor CSV toko</div>
             </div>
         </div>
 

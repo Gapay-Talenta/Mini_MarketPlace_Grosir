@@ -53,10 +53,7 @@ class DatabaseSeeder extends Seeder
                 ->save();
         }
 
-        // 3. Seeder Akun Finansial (Chart of Accounts)
-        $this->call(AccountSeeder::class);
-
-        // 4. Seeder Demo Toko Grosir, Produk, Tier Harga, dan Proyeksi Saldo
+        // 3. Seeder Demo Toko Grosir, Produk, Tier Harga, Komisi, dan Tarif Ongkir
         $this->call(DemoGrosirSeeder::class);
     }
 }

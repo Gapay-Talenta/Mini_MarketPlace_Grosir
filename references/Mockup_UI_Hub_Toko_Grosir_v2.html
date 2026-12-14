@@ -1004,7 +1004,7 @@
       <path d="M6 10.5L14 15L22 10.5M14 15V22" stroke="#0B1120" stroke-width="2" stroke-linejoin="round"/>
     </svg>
     <span>Hub Toko Grosir</span>
-    <span class="brand-version">UI v2.0</span>
+    <span class="brand-version">UI v2.1 · Lean</span>
   </div>
   <div class="nav-links" id="topNavLinks">
     <a href="#pengantar" class="active">Sistem Desain</a>
@@ -1029,17 +1029,17 @@
     <div>
       <div class="hero-pills">
         <span class="hero-pill accent">Industrial Slate &amp; Safety Amber</span>
-        <span class="hero-pill">Modular Monolith · 4 Portal</span>
+        <span class="hero-pill">Modular Monolith · 4 Modul · 18 Tabel</span>
         <span class="hero-pill">13 Layar Hi-Fi Interaktif</span>
       </div>
       <h1 class="hero-title">Sistem Antarmuka Marketplace Hub Toko Grosir</h1>
       <p class="hero-lead">
-        Refaktorisasi mockup Hi-Fi v2.0 berbasis arsitektur <strong>Vertical Slice</strong> (Laravel 13, Livewire 4, Reverb, Redis, MariaDB). Dilengkapi ilustrasi produk &amp; QRIS realistis, tipografi angka tabular, serta simulasi interaktif pada resolver tier grosir, keranjang multi-toko, pembayaran QRIS, fulfillment gudang, komisi berversi, dan neraca double-entry 5 akun.
+        Mockup Hi-Fi v2.1 berbasis arsitektur <strong>Vertical Slice</strong> (Laravel 13, Livewire 4, Reverb, Redis, MariaDB — 4 modul: <code>Admin</code>, <code>Catalog</code>, <code>Ordering</code>, <code>Payments</code>). Dilengkapi simulasi interaktif pada resolver tier grosir, keranjang multi-toko, pembayaran QRIS &amp; webhook idempoten, pengiriman pesanan, komisi berversi, pengajuan mitra, dan ringkasan omzet CSV.
       </p>
       <div class="hero-pills">
         <span class="hero-pill">Plus Jakarta Sans + JetBrains Mono</span>
-        <span class="hero-pill">Midtrans QRIS Sandbox</span>
-        <span class="hero-pill">Fonnte WA &amp; Web Push VAPID</span>
+        <span class="hero-pill">Midtrans QRIS Sandbox + Fake</span>
+        <span class="hero-pill">Laravel Reverb Live Status</span>
       </div>
     </div>
 
@@ -1080,7 +1080,7 @@
         <span class="ui-badge badge-emerald">Aktif</span>
         <span class="ui-badge badge-amber">Menunggu Packing</span>
         <span class="ui-badge badge-sky">Dalam Pengiriman</span>
-        <span class="ui-badge badge-rose">Klaim Refund</span>
+        <span class="ui-badge badge-rose">Dibatalkan / Expired</span>
       </div>
     </div>
   </div>
@@ -1096,12 +1096,12 @@
       <p>Satuan fleksibel (kardus, karung, pack, rim, kg, liter) dengan harga normal + maks. 4 tier otomatis (<span class="mono">min_qty &rarr; harga</span>).</p>
     </div>
     <div class="spec-card tone-emerald">
-      <h3>Pembayaran &amp; Ledger 5 Akun</h3>
-      <p>QRIS Dinamis Midtrans + pembukuan double-entry (<span class="mono">1000, 2000, 2100, 2110, 3000</span>). Dana ditahan di 2100 hingga pesanan selesai.</p>
+      <h3>Pembayaran QRIS &amp; Split Komisi</h3>
+      <p>QRIS Dinamis Midtrans (sandbox + fake adapter) dengan webhook idempoten (<span class="mono">provider_event_id</span>) dan snapshot komisi per <span class="mono">sub_orders</span>.</p>
     </div>
     <div class="spec-card tone-sky">
-      <h3>Notifikasi Ganda Real-Time</h3>
-      <p>Pembaruan status pesanan dikirim otomatis via WhatsApp Fonnte (<span class="mono">users.phone</span>), Web Push VAPID, dan Laravel Reverb.</p>
+      <h3>Realtime Reverb &amp; Ekspor CSV</h3>
+      <p>Pembaruan status pesanan live lewat 1 event Laravel Reverb (<span class="mono">OrderStatusUpdated</span>) + KPI omzet &amp; ekspor CSV langsung di dashboard.</p>
     </div>
   </div>
 </header>
@@ -1114,7 +1114,7 @@
         <div class="section-kicker">Arsitektur · UML 2.5.1</div>
         <h2 class="section-title">Diagram Use Case Sistem Hub Toko Grosir</h2>
         <p class="section-desc">
-          Pemetaan batas sistem <strong>Modular Monolith</strong> yang melibatkan 3 Aktor Utama (Pembeli, Admin Toko Grosir, Admin Hub) dan 3 Aktor Sekunder (Midtrans QRIS, Fonnte WhatsApp, Web Push Service).
+          Pemetaan batas sistem <strong>Modular Monolith (4 Modul · 18 Tabel)</strong> yang melibatkan 3 Aktor Utama (Pembeli, Admin Toko Grosir, Admin Hub) dan 2 Aktor Sekunder (Midtrans QRIS Gateway, Laravel Reverb WebSocket).
         </p>
       </div>
     </div>
@@ -1143,7 +1143,7 @@
         <!-- System Boundary -->
         <rect x="210" y="20" width="820" height="776" rx="14" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
         <path d="M210 34 C210 26 216 20 224 20 L1016 20 C1024 20 1030 26 1030 34 L1030 66 L210 66 Z" fill="#0b1120"/>
-        <text x="234" y="48" font-size="13.5" font-weight="800" fill="#fbbf24" letter-spacing="0.4">Sistem Platform Hub Toko Grosir (Modular Monolith · 4 Portal)</text>
+        <text x="234" y="48" font-size="13.5" font-weight="800" fill="#fbbf24" letter-spacing="0.4">Sistem Platform Hub Toko Grosir (Modular Monolith · 4 Modul · 18 Tabel)</text>
 
         <!-- Swimlane Bands -->
         <rect x="224" y="80" width="792" height="106" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
@@ -1200,8 +1200,8 @@
 
         <!-- Actors Right -->
         <use href="#actor-sys" x="1144" y="268"/>
-        <text x="1144" y="306" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">Fonnte &amp; Web Push</text>
-        <text x="1144" y="321" font-size="10" text-anchor="middle" fill="#64748b">«notification»</text>
+        <text x="1144" y="306" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">Laravel Reverb</text>
+        <text x="1144" y="321" font-size="10" text-anchor="middle" fill="#64748b">«websocket live»</text>
 
         <use href="#actor-human" x="1144" y="522"/>
         <text x="1144" y="566" font-size="13" font-weight="800" text-anchor="middle" fill="#0f172a">Admin Toko</text>
@@ -1254,7 +1254,7 @@
         <g transform="translate(860, 368)" filter="url(#uc-shadow)">
           <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
           <text x="0" y="-4" font-size="10.5" font-weight="800" text-anchor="middle" fill="#b45309">UC-08</text>
-          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Klaim Refund &amp; Bukti Foto</text>
+          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Batal Order / Konfirmasi</text>
         </g>
 
         <!-- Portal 3 -->
@@ -1266,12 +1266,12 @@
         <g transform="translate(620, 526)" filter="url(#uc-shadow)">
           <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#0369a1" stroke-width="1.6"/>
           <text x="0" y="-4" font-size="10.5" font-weight="800" text-anchor="middle" fill="#0369a1">UC-11</text>
-          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Fulfillment &amp; Input Resi</text>
+          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Proses &amp; Kirim Pesanan</text>
         </g>
         <g transform="translate(860, 526)" filter="url(#uc-shadow)">
           <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#0369a1" stroke-width="1.6"/>
           <text x="0" y="-4" font-size="10.5" font-weight="800" text-anchor="middle" fill="#0369a1">UC-12</text>
-          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Tarik Saldo (Withdrawal)</text>
+          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">KPI Omzet &amp; Ekspor CSV</text>
         </g>
 
         <!-- Portal 4 -->
@@ -1283,12 +1283,12 @@
         <g transform="translate(620, 712)" filter="url(#uc-shadow)">
           <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#047857" stroke-width="1.6"/>
           <text x="0" y="-4" font-size="10.5" font-weight="800" text-anchor="middle" fill="#047857">UC-14</text>
-          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Review Refund (Midtrans)</text>
+          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Review Pengajuan Mitra</text>
         </g>
         <g transform="translate(860, 712)" filter="url(#uc-shadow)">
           <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#047857" stroke-width="1.6"/>
           <text x="0" y="-4" font-size="10.5" font-weight="800" text-anchor="middle" fill="#047857">UC-15</text>
-          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Ledger 5 Akun &amp; Ekspor</text>
+          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Ringkasan Omzet &amp; CSV</text>
         </g>
       </svg>
     </div>
@@ -1461,8 +1461,8 @@
                 </div>
                 <div>
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
-                    <label class="ui-label" style="margin:0;">Nomor WhatsApp (Wajib)</label>
-                    <span class="ui-badge badge-amber" style="font-size:10px;">Target Notifikasi Fonnte</span>
+                    <label class="ui-label" style="margin:0;">Nomor HP / Kontak (Wajib)</label>
+                    <span class="ui-badge badge-amber" style="font-size:10px;">Kontak Pengiriman</span>
                   </div>
                   <input class="ui-input emphasis" type="tel" value="081234567890">
                 </div>
@@ -1972,11 +1972,11 @@
                 </div>
                 <div>
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-                    <label class="ui-label" style="margin:0;">Nomor WhatsApp (Wajib)</label>
-                    <span class="ui-badge badge-amber" style="font-size:9.5px;">Notifikasi Fonnte</span>
+                    <label class="ui-label" style="margin:0;">Nomor HP / Kontak (Wajib)</label>
+                    <span class="ui-badge badge-amber" style="font-size:9.5px;">Tanpa OTP</span>
                   </div>
                   <input class="ui-input emphasis" type="tel" value="081234567890">
-                  <span style="font-size:10.5px;color:var(--slate-500);display:block;margin-top:4px;">Menerima status pembayaran &amp; nomor resi otomatis tanpa OTP.</span>
+                  <span style="font-size:10.5px;color:var(--slate-500);display:block;margin-top:4px;">Digunakan sebagai kontak penerima saat pengiriman kargo grosir.</span>
                 </div>
                 <div>
                   <label class="ui-label">Password</label>
@@ -1991,7 +1991,7 @@
             <div class="mobile-home-bar"></div>
           </div>
           <div class="tech-note w-mobile">
-            <strong>Target Notifikasi:</strong> Kolom <code>users.phone</code> digunakan Fonnte Gateway saat status order berubah ke <code>paid</code>, <code>shipped</code>, dan <code>completed</code>.
+            <strong>Identitas Pembeli Login:</strong> Kolom <code>users.phone</code> disimpan saat registrasi tanpa OTP dan otomatis mengisi kontak penerima pada formulir checkout.
           </div>
         </div>
 
@@ -2306,7 +2306,7 @@
             <div class="mobile-home-bar"></div>
           </div>
           <div class="tech-note w-mobile">
-            <strong>Idempotensi Webhook:</strong> Deduplikasi berdasarkan <code>provider_event_id</code> memastikan settlement &amp; jurnal ledger hanya dicatat tepat 1 kali.
+            <strong>Idempotensi Webhook &amp; Lazy Expiry:</strong> Deduplikasi berdasarkan <code>provider_event_id</code> memastikan settlement hanya diproses tepat 1 kali. Order lewat batas waktu dilepas stoknya via <em>lazy expiry</em> atau tombol Batalkan Pesanan.
           </div>
         </div>
 
@@ -2331,10 +2331,9 @@
                   </div>
                   <div style="font-size:11.5px;color:var(--slate-500);margin-top:2px;">14 Okt 2026, 06:15 WIB &middot; Total Rp6.013.000</div>
                 </div>
-                <button type="button" class="ui-btn ui-btn-outline ui-btn-sm" onclick="showToast('Web Push VAPID diaktifkan untuk perangkat ini')">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                  Aktifkan Web Push
-                </button>
+                <span class="ui-badge badge-sky" style="font-size:11px;display:inline-flex;align-items:center;gap:6px;">
+                  <span class="pulse-dot"></span>Live · Reverb WebSocket
+                </span>
               </div>
 
               <!-- Sub-Order 1: Shipped -->
@@ -2356,8 +2355,7 @@
                 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:12px;">
                   <span style="color:var(--slate-600);">Muatan: <strong class="num">370 kg</strong> (10 Kardus Minyak, 5 Karung Gula)</span>
                   <div style="display:flex;gap:8px;">
-                    <button type="button" class="ui-btn ui-btn-primary ui-btn-sm" onclick="showToast('Pesanan dikonfirmasi diterima — dana hold 2100 cair ke toko')">Konfirmasi Diterima</button>
-                    <button type="button" class="ui-btn ui-btn-danger-outline ui-btn-sm" onclick="showToast('Form pengajuan klaim refund dibuka')">Ajukan Refund</button>
+                    <button type="button" class="ui-btn ui-btn-primary ui-btn-sm" onclick="showToast('Sub-order dikonfirmasi diterima — status menjadi COMPLETED')">Konfirmasi Diterima</button>
                   </div>
                 </div>
               </div>
@@ -2379,14 +2377,14 @@
                 </p>
               </div>
 
-              <!-- Hold Info -->
+              <!-- Realtime Info -->
               <div style="margin-top:auto;background:var(--amber-50);border:1px solid var(--amber-200);border-radius:8px;padding:11px 14px;font-size:11.5px;color:var(--amber-700);line-height:1.5;">
-                <strong>Perlindungan Dana Pembeli:</strong> Dana sub-order ditahan di akun <code class="mono">2100 Saldo Hold Refund</code> dan dicairkan ke saldo toko (<code class="mono">2000</code>) setelah Anda konfirmasi terima atau otomatis 4 hari setelah estimasi tiba tanpa klaim refund.
+                <strong>Pembaruan Status Live (Reverb):</strong> Halaman ini tersambung ke private channel <code class="mono">user.{id}</code>. Begitu toko memperbarui pengiriman atau pembayaran terverifikasi, status berubah otomatis tanpa perlu muat ulang halaman. Untuk pesanan <code class="mono">pending_payment</code>, tersedia tombol <strong>Batalkan Pesanan</strong> yang langsung mengembalikan stok.
               </div>
             </div>
           </div>
           <div class="tech-note w-md">
-            <strong>Notifikasi Ganda:</strong> Perubahan status ke <code>shipped</code> atau <code>completed</code> mengirim pesan WhatsApp via Fonnte sekaligus notifikasi browser Web Push VAPID.
+            <strong>Reverb Tipis (1 Event):</strong> Perubahan status sub-order memancarkan <code>OrderStatusUpdated</code> ke private channel <code>user.{id}</code> dan <code>tenant.{storeId}.orders</code> setelah transaksi commit.
           </div>
         </div>
       </div>
@@ -2400,9 +2398,9 @@
     <div class="section-head">
       <div>
         <div class="section-kicker">Portal 3 · PortalRoutes::tenant</div>
-        <h2 class="section-title">Portal Tenant — Katalog Produk &amp; Fulfillment Gudang</h2>
+        <h2 class="section-title">Portal Tenant — Katalog Produk, Pengiriman &amp; Ringkasan Omzet</h2>
         <p class="section-desc">
-          Ruang kerja terisolasi per toko (<code>/toko/{store:slug}</code>) yang dijaga 5 lapisan defense-in-depth: <code>TenantContext</code>, <code>SetTenantContext</code>, <code>BelongsToTenant</code>, <code>scopeBindings()</code>, dan composite FK.
+          Ruang kerja terisolasi per toko (<code>/tenant/{tenant:slug}</code>) yang dijaga 5 lapisan defense-in-depth: <code>TenantContext</code>, <code>SetTenantContext</code>, <code>BelongsToTenant</code>, <code>scopeBindings()</code>, dan composite FK.
         </p>
       </div>
     </div>
@@ -2444,7 +2442,7 @@
                   <span class="ui-badge badge-amber" style="font-size:10px;padding:1px 7px;">3</span>
                 </div>
                 <div class="dash-nav-item">
-                  <span class="dash-nav-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Saldo &amp; Penarikan</span>
+                  <span class="dash-nav-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Omzet &amp; Ekspor CSV</span>
                 </div>
                 <div class="dash-nav-item">
                   <span class="dash-nav-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Tarif Ongkir / kg</span>
@@ -2477,7 +2475,7 @@
                   <div class="num" style="font-size:20px;font-weight:800;color:var(--amber-700);">3 SKU</div>
                 </div>
                 <div class="ui-card" style="padding:13px 16px;">
-                  <div style="font-size:11px;font-weight:600;color:var(--slate-500);">Saldo Siap Tarik (Akun 2000)</div>
+                  <div style="font-size:11px;font-weight:600;color:var(--slate-500);">Omzet Bersih Toko</div>
                   <div class="price" style="font-size:20px;font-weight:800;color:var(--emerald-700);">Rp14.820.000</div>
                 </div>
               </div>
@@ -2634,7 +2632,7 @@
                   Konfirmasi Pengiriman &amp; Kirim Resi
                 </button>
                 <p style="margin:0;font-size:11px;color:var(--slate-500);line-height:1.45;">
-                  Mengubah status menjadi <code class="mono">SHIPPED</code>, mengirim notifikasi WA Fonnte ke pembeli, dan memulai hitungan auto-release saldo hold.
+                  Mengubah status menjadi <code class="mono">SHIPPED</code> dan memancarkan event realtime <code class="mono">OrderStatusUpdated</code> via Laravel Reverb ke halaman pelacakan pembeli.
                 </p>
               </div>
             </div>
@@ -2654,9 +2652,9 @@
     <div class="section-head">
       <div>
         <div class="section-kicker">Portal 4 · PortalRoutes::admin</div>
-        <h2 class="section-title">Portal Admin Hub — Komisi Berversi, Refund &amp; Ledger 5 Akun</h2>
+        <h2 class="section-title">Portal Admin Hub — Komisi Berversi, Pengajuan Mitra &amp; Ringkasan CSV</h2>
         <p class="section-desc">
-          Dasbor pemilik platform (<code>/admin</code>, peran <code>admin_hub</code>) untuk mengelola tarif komisi <em>effective-dated</em> tanpa overlap, menyetujui klaim refund via Midtrans API, dan memantau keseimbangan neraca double-entry.
+          Dasbor pemilik platform (<code>/admin</code>, peran <code>admin</code>) untuk mengelola tarif komisi <em>effective-dated</em> tanpa overlap, meninjau pengajuan kemitraan toko mandiri (<code>/admin/pengajuan-toko</code>), dan mengekspor ringkasan omzet platform ke CSV.
         </p>
       </div>
     </div>
@@ -2751,118 +2749,101 @@
         </div>
       </div>
 
-      <!-- SCREEN-ADM-02: General Ledger 5 Akun & Review Refund (Interactive) -->
+      <!-- SCREEN-ADM-02: Ringkasan Omzet Platform (CSV) & Review Pengajuan Mitra (Interactive) -->
       <div class="screen-card">
         <div class="screen-meta">
           <span class="meta-id">SCREEN-ADM-02</span>
-          <span class="meta-title">Neraca Saldo 5 Akun Ledger &amp; Review Klaim Refund</span>
-          <span class="meta-route">/admin/ledger &amp; /admin/refund</span>
-          <span class="meta-interactive"><span class="pulse-dot"></span>Interaktif: Keputusan Refund Update Ledger</span>
+          <span class="meta-title">Ringkasan Omzet Platform (Ekspor CSV) &amp; Review Pengajuan Mitra</span>
+          <span class="meta-route">/admin/dashboard &amp; /admin/pengajuan-toko</span>
+          <span class="meta-interactive"><span class="pulse-dot"></span>Interaktif: Keputusan Pengajuan Mitra</span>
         </div>
 
         <div class="desktop-frame">
           <div class="browser-chrome">
             <div class="traffic-lights"><span class="tl-dot tl-red"></span><span class="tl-dot tl-yellow"></span><span class="tl-dot tl-green"></span></div>
-            <div class="url-pill"><span class="url-lock">&#128274;</span><span>https://<span class="url-host">hubgrosir.test</span>/admin/ledger</span></div>
+            <div class="url-pill"><span class="url-lock">&#128274;</span><span>https://<span class="url-host">hubgrosir.test</span>/admin/pengajuan-toko</span></div>
           </div>
 
           <div style="background:var(--slate-50);padding:26px 30px;display:grid;grid-template-columns:1.28fr 1fr;gap:26px;">
-            <!-- Left Ledger Table -->
+            <!-- Left Revenue Summary Table -->
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-                <h3 style="margin:0;font-size:17px;font-weight:800;color:var(--ink-950);">Neraca Saldo 5 Akun Ledger</h3>
-                <span class="ui-badge badge-emerald">Seimbang (&Sigma;D = &Sigma;K)</span>
+                <h3 style="margin:0;font-size:17px;font-weight:800;color:var(--ink-950);">Ringkasan Omzet &amp; Komisi per Toko</h3>
+                <span class="ui-badge badge-emerald">Snapshot sub_orders</span>
               </div>
               <div class="ui-card" style="overflow:hidden;margin-bottom:14px;">
                 <table class="ui-table dark-head">
                   <thead>
                     <tr>
-                      <th>Kode</th>
-                      <th>Nama Akun Buku Besar</th>
-                      <th>Tipe</th>
-                      <th style="text-align:right;">Saldo</th>
+                      <th>Toko Grosir</th>
+                      <th style="text-align:right;">Order</th>
+                      <th style="text-align:right;">Komisi Hub</th>
+                      <th style="text-align:right;">Omzet Bersih</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td class="mono" style="font-weight:700;">1000</td>
-                      <td>Kas / Payment Gateway</td>
-                      <td><span class="ui-badge badge-sky">Aset</span></td>
-                      <td class="price" id="ledger1000" style="text-align:right;font-weight:800;">Rp48.250.000</td>
+                      <td><strong>Sembako Berkah Grosir</strong></td>
+                      <td class="num" style="text-align:right;">24</td>
+                      <td class="price" style="text-align:right;color:var(--amber-700);font-weight:700;">Rp1.240.000</td>
+                      <td class="price" style="text-align:right;font-weight:800;">Rp26.420.000</td>
                     </tr>
                     <tr>
-                      <td class="mono" style="font-weight:700;">2000</td>
-                      <td>Saldo Toko (Available Payout)</td>
-                      <td><span class="ui-badge badge-slate">Liabilitas</span></td>
-                      <td class="price" style="text-align:right;font-weight:800;">Rp32.140.000</td>
+                      <td><strong>Sumber Plastik &amp; Packing Hub</strong></td>
+                      <td class="num" style="text-align:right;">18</td>
+                      <td class="price" style="text-align:right;color:var(--amber-700);font-weight:700;">Rp720.000</td>
+                      <td class="price" style="text-align:right;font-weight:800;">Rp14.150.000</td>
                     </tr>
                     <tr class="row-active">
-                      <td class="mono" style="font-weight:700;">2100</td>
-                      <td>Saldo Hold Refund (Pesanan Jalan)</td>
-                      <td><span class="ui-badge badge-amber">Liabilitas</span></td>
-                      <td class="price" id="ledger2100" style="text-align:right;font-weight:800;color:var(--amber-700);">Rp12.650.000</td>
-                    </tr>
-                    <tr>
-                      <td class="mono" style="font-weight:700;">2110</td>
-                      <td>Saldo Hold Withdrawal (Antre Payout)</td>
-                      <td><span class="ui-badge badge-slate">Liabilitas</span></td>
-                      <td class="price" style="text-align:right;font-weight:800;">Rp1.500.000</td>
-                    </tr>
-                    <tr>
-                      <td class="mono" style="font-weight:700;">3000</td>
-                      <td>Pendapatan Komisi Platform</td>
-                      <td><span class="ui-badge badge-emerald">Pendapatan</span></td>
-                      <td class="price" id="ledger3000" style="text-align:right;font-weight:800;color:var(--emerald-700);">Rp1.960.000</td>
+                      <td><strong>Total Platform</strong></td>
+                      <td class="num" style="text-align:right;font-weight:800;">42</td>
+                      <td class="price" style="text-align:right;font-weight:800;color:var(--emerald-700);">Rp1.960.000</td>
+                      <td class="price" style="text-align:right;font-weight:800;">Rp40.570.000</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <button type="button" class="ui-btn ui-btn-slate ui-btn-sm" onclick="showToast('Mengunduh laporan ledger.xlsx (ZipArchive)')">Ekspor XLSX</button>
-                <button type="button" class="ui-btn ui-btn-outline ui-btn-sm" onclick="showToast('Mengunduh laporan ledger.csv')">Ekspor CSV</button>
-                <button type="button" class="ui-btn ui-btn-outline ui-btn-sm" onclick="showToast('Mengunduh laporan ledger.pdf (dompdf)')">Ekspor PDF</button>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <button type="button" class="ui-btn ui-btn-slate ui-btn-sm" onclick="showToast('Mengunduh ringkasan-omzet-platform.csv (Streamed Download)')">Ekspor CSV Langsung</button>
+                <span style="font-size:11.5px;color:var(--slate-500);">Filter tanggal · tanpa queue worker</span>
               </div>
             </div>
 
-            <!-- Right Refund Ticket -->
+            <!-- Right Store Application Ticket -->
             <div class="ui-card-strong" style="padding:20px;">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <span class="mono" style="font-size:12px;font-weight:800;color:var(--ink-950);">KLAIM REFUND #REF-04</span>
-                <span class="ui-badge badge-rose" id="refundBadge">Pending Review</span>
+                <span class="mono" style="font-size:12px;font-weight:800;color:var(--ink-950);">PENGAJUAN MITRA #APP-09</span>
+                <span class="ui-badge badge-amber" id="appReviewBadge">Pending Review</span>
               </div>
               <div style="font-size:12px;color:var(--slate-600);line-height:1.55;margin-bottom:12px;">
-                Sub-Order: <strong class="mono">#SUB-1042</strong> &middot; Toko: <strong>Grosir Makmur Jaya</strong><br>
-                Pembeli: <strong>Budi Santoso</strong> &middot; Nilai Klaim: <strong class="price" style="color:var(--ink-950);">Rp1.200.000</strong>
+                Toko: <strong>Gudang Pangan Sejahtera</strong> (<span class="mono">gudang-pangan</span>)<br>
+                PIC: <strong>Rina Kusuma</strong> &middot; HP: <span class="mono">081299887766</span>
               </div>
               <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--slate-700);margin-bottom:12px;">
-                <strong style="display:block;margin-bottom:2px;color:var(--ink-900);">Alasan Klaim Pembeli</strong>
-                2 Karung gula pasir basah terkena rembesan terpal truk ekspedisi saat hujan deras di perjalanan.
+                <strong style="display:block;margin-bottom:2px;color:var(--ink-900);">Rekening Pencairan (Terenkripsi)</strong>
+                BCA &middot; A/N CV Gudang Pangan &middot; <code class="mono">•••• 4821</code>
               </div>
-
-              <!-- Bespoke Evidence Thumbnail -->
-              <div style="border:1px solid var(--slate-200);border-radius:8px;padding:10px 12px;background:linear-gradient(135deg,#f1f5f9 0%,#e2e8f0 100%);display:flex;align-items:center;gap:12px;margin-bottom:16px;">
-                <svg width="52" height="44" viewBox="0 0 56 48" fill="none" style="flex-shrink:0;">
-                  <rect width="56" height="48" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
-                  <path d="M14 14C14 11 18 9 28 9C38 9 42 11 42 14L44 36C44 39 39 41 28 41C17 41 12 39 12 36L14 14Z" fill="#FEF3C7" stroke="#92400E" stroke-width="1.5"/>
-                  <circle cx="33" cy="27" r="7" fill="#0EA5E9" fill-opacity="0.35"/>
-                  <circle cx="23" cy="31" r="5" fill="#0EA5E9" fill-opacity="0.35"/>
-                </svg>
-                <div style="font-size:11.5px;">
-                  <div style="font-weight:700;color:var(--ink-900);">bukti_karung_basah_01.jpg</div>
-                  <div class="mono" style="font-size:10.5px;color:var(--slate-500);">1.4 MB · Diunggah 14 Okt 14:22 WIB</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+                <div>
+                  <label class="ui-label">Komisi Awal (%)</label>
+                  <input class="ui-input num" type="text" value="5.0 %">
+                </div>
+                <div>
+                  <label class="ui-label">Ongkir / kg (Rp)</label>
+                  <input class="ui-input num" type="text" value="8.000">
                 </div>
               </div>
 
               <div style="display:flex;gap:8px;">
-                <button type="button" class="ui-btn ui-btn-primary ui-btn-sm" style="flex:1;" onclick="decideRefund('approve')">Setujui (Midtrans API)</button>
-                <button type="button" class="ui-btn ui-btn-danger-outline ui-btn-sm" style="flex:1;" onclick="decideRefund('reject')">Tolak (Kembali Shipped)</button>
+                <button type="button" class="ui-btn ui-btn-primary ui-btn-sm" style="flex:1;" onclick="decideApplication('approve')">Setujui &amp; Bentuk Toko</button>
+                <button type="button" class="ui-btn ui-btn-danger-outline ui-btn-sm" style="flex:1;" onclick="decideApplication('reject')">Tolak Pengajuan</button>
               </div>
-              <button type="button" id="refundResetBtn" class="ui-btn ui-btn-outline ui-btn-sm ui-btn-block" style="display:none;margin-top:8px;" onclick="decideRefund('reset')">Reset Simulasi Klaim</button>
+              <button type="button" id="appResetBtn" class="ui-btn ui-btn-outline ui-btn-sm ui-btn-block" style="display:none;margin-top:8px;" onclick="decideApplication('reset')">Reset Simulasi</button>
             </div>
           </div>
         </div>
         <div class="tech-note">
-          <strong>Reversal Double-Entry saat Refund:</strong> Persetujuan refund mengeksekusi jurnal balik pada akun <code>1000</code>, <code>2100</code>, dan <code>3000</code> (komisi dikembalikan penuh) lalu memanggil Midtrans Refund API. Penolakan mengembalikan status sub-order ke <code>SHIPPED</code>.
+          <strong>Ringkasan Omzet &amp; Onboarding Mitra:</strong> Nilai komisi &amp; omzet bersih dihitung langsung dari snapshot <code>sub_orders</code> tanpa tabel ledger terpisah, dengan ekspor CSV langsung (<em>streamed download</em>). Persetujuan pengajuan mitra otomatis membentuk <code>Store</code>, akun owner, <code>StoreAdmin</code>, <code>CommissionRate</code>, <code>StoreShippingRate</code>, <code>StoreBankAccount</code>, dan <code>AuditLog</code>.
         </div>
       </div>
     </div>
@@ -2873,7 +2854,7 @@
 <footer style="background:var(--ink-950);color:var(--slate-400);padding:36px 48px;border-top:2px solid var(--amber-500);text-align:center;">
   <div style="display:inline-flex;align-items:center;gap:10px;margin-bottom:8px;color:#fff;font-weight:800;font-size:14.5px;">
     <svg width="20" height="20" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="#F59E0B"/><path d="M6 10.5L14 6L22 10.5V17.5L14 22L6 17.5V10.5Z" stroke="#0B1120" stroke-width="2"/></svg>
-    <span>Hub Toko Grosir — Mockup UI &amp; Prototipe Interaktif v2.0</span>
+    <span>Hub Toko Grosir — Mockup UI &amp; Prototipe Interaktif v2.1 (Lean Scope)</span>
   </div>
   <p style="margin:0 auto;max-width:680px;font-size:12.5px;line-height:1.6;">
     Mengacu pada <code class="mono" style="color:var(--amber-400);">docs/architecture.md</code>, <code class="mono" style="color:var(--amber-400);">docs/draft_rincian_project_laravel.md</code>, dan <code class="mono" style="color:var(--amber-400);">docs/schema.dbml</code>.
@@ -3047,14 +3028,14 @@
       banner.style.background = 'var(--emerald-50)';
       banner.style.border = '1px solid rgba(16,185,129,0.4)';
       banner.style.color = 'var(--emerald-700)';
-      banner.innerHTML = '<strong style="display:block;font-size:14px;margin-bottom:4px;">&#10003; Lunas — Rp6.013.000</strong><span style="font-size:11.5px;">Saldo ditahan di Akun 2100. Notifikasi WA dikirim ke 081234567890.</span>';
+      banner.innerHTML = '<strong style="display:block;font-size:14px;margin-bottom:4px;">&#10003; Lunas — Rp6.013.000</strong><span style="font-size:11.5px;">Status order &amp; sub-order diperbarui ke PAID. Event Reverb OrderStatusUpdated dipancarkan.</span>';
       resetBtn.style.display = 'block';
-      showToast('Webhook Midtrans: settlement berhasil & ledger tercatat');
+      showToast('Webhook Midtrans: settlement berhasil & status diperbarui');
     } else if (state === 'expired') {
       badge.className = 'ui-badge badge-rose';
       badge.textContent = 'Kedaluwarsa';
       heading.textContent = 'Waktu Pembayaran Habis';
-      sub.textContent = 'Order dibatalkan otomatis oleh scheduler';
+      sub.textContent = 'Terdeteksi lewat batas waktu (lazy expiry)';
       qrBox.style.display = 'none';
       banner.style.display = 'block';
       banner.style.background = 'var(--rose-50)';
@@ -3089,7 +3070,7 @@
     const badge = document.getElementById('fulfillmentBadge');
     badge.className = 'ui-badge badge-sky';
     badge.textContent = 'Shipped · Resi ' + resi;
-    showToast(`Resi ${resi} dikirim — notifikasi WA & Reverb aktif`);
+    showToast(`Resi ${resi} dikirim — event Reverb OrderStatusUpdated dipancarkan`);
   }
 
   // 6. SCREEN-ADM-01: Commission Store Picker
@@ -3102,36 +3083,24 @@
     showToast(`Memilih ${storeName} untuk versi komisi baru`);
   }
 
-  // 7. SCREEN-ADM-02: Interactive Refund Decision + Ledger Reversal
-  function decideRefund(action) {
-    const badge = document.getElementById('refundBadge');
-    const l1000 = document.getElementById('ledger1000');
-    const l2100 = document.getElementById('ledger2100');
-    const l3000 = document.getElementById('ledger3000');
-    const resetBtn = document.getElementById('refundResetBtn');
+  // 7. SCREEN-ADM-02: Interactive Store Application Review
+  function decideApplication(action) {
+    const badge = document.getElementById('appReviewBadge');
+    const resetBtn = document.getElementById('appResetBtn');
 
     if (action === 'approve') {
       badge.className = 'ui-badge badge-emerald';
-      badge.textContent = 'Disetujui · Refunded';
-      l1000.textContent = formatRp(48250000 - 1200000);
-      l2100.textContent = formatRp(12650000 - 1146000);
-      l3000.textContent = formatRp(1960000 - 54000);
+      badge.textContent = 'Disetujui · Toko Aktif';
       resetBtn.style.display = 'block';
-      showToast('Refund Rp1.200.000 disetujui — jurnal balik 1000/2100/3000 tereksekusi');
+      showToast('Pengajuan mitra disetujui — Store, Owner, Komisi, Ongkir & AuditLog terbentuk');
     } else if (action === 'reject') {
-      badge.className = 'ui-badge badge-sky';
-      badge.textContent = 'Ditolak · Kembali Shipped';
-      l1000.textContent = formatRp(48250000);
-      l2100.textContent = formatRp(12650000);
-      l3000.textContent = formatRp(1960000);
-      resetBtn.style.display = 'block';
-      showToast('Klaim ditolak — status sub-order dikembalikan ke SHIPPED');
-    } else {
       badge.className = 'ui-badge badge-rose';
+      badge.textContent = 'Ditolak';
+      resetBtn.style.display = 'block';
+      showToast('Pengajuan mitra ditolak dengan catatan alasan & audit log');
+    } else {
+      badge.className = 'ui-badge badge-amber';
       badge.textContent = 'Pending Review';
-      l1000.textContent = formatRp(48250000);
-      l2100.textContent = formatRp(12650000);
-      l3000.textContent = formatRp(1960000);
       resetBtn.style.display = 'none';
     }
   }

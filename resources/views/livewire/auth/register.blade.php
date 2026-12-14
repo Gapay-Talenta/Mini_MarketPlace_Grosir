@@ -5,7 +5,7 @@
                 Daftar sekali, belanja dari banyak toko grosir.
             </h2>
             <p class="text-xs leading-relaxed text-slate-300">
-                Nomor WhatsApp dipakai untuk notifikasi pembayaran, pengiriman, dan resi kargo. Tanpa OTP pada fase MVP.
+                Nomor HP digunakan sebagai kontak penerima pengiriman kargo grosir. Tanpa OTP pada fase MVP.
             </p>
         </div>
 
@@ -98,10 +98,10 @@
             <div class="flex flex-col gap-1">
                 <div class="flex items-center justify-between gap-2">
                     <label for="phone" class="text-xs font-bold text-slate-700 dark:text-slate-200">
-                        Nomor WhatsApp (Wajib)
+                        Nomor HP / Kontak (Wajib)
                     </label>
                     <span class="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                        Target Notifikasi
+                        Kontak Kirim
                     </span>
                 </div>
                 <input
@@ -116,7 +116,7 @@
                     class="min-h-10.5 w-full rounded-md border-[1.5px] border-slate-800 bg-white px-3.5 font-mono text-sm font-bold text-slate-900 placeholder-slate-400 shadow-2xs transition-colors focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-slate-500 dark:bg-slate-950 dark:text-slate-100 dark:placeholder-slate-500"
                 />
                 <span class="text-[11px] text-slate-500 dark:text-slate-400">
-                    Digunakan Fonnte Gateway untuk notifikasi order &amp; resi kiriman (tanpa OTP).
+                    Digunakan sebagai kontak penerima saat pengiriman pesanan grosir (tanpa OTP).
                 </span>
                 @error('phone')
                     <span class="text-[11px] font-semibold text-rose-600 dark:text-rose-400">{{ $message }}</span>

@@ -12,8 +12,8 @@ test('registration screen can be rendered with whatsapp field', function () {
 
     $response->assertOk()
         ->assertSee('Buat Akun Pembeli')
-        ->assertSee('Nomor WhatsApp (Wajib)')
-        ->assertSee('Target Notifikasi')
+        ->assertSee('Nomor HP / Kontak (Wajib)')
+        ->assertSee('Kontak Kirim')
         ->assertSee('Daftar & Mulai Belanja');
 });
 

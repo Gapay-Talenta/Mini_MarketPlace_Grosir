@@ -47,7 +47,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('order_id')->constrained('orders')->cascadeOnDelete();
             $table->foreignId('store_id')->constrained('stores')->restrictOnDelete();
-            $table->string('status', 20)->default('pending_payment'); // pending_payment|paid|processing|shipped|completed|refund_requested|refunded|expired|cancelled
+            $table->string('status', 20)->default('pending_payment'); // pending_payment|paid|processing|shipped|completed|expired|cancelled
             $table->unsignedBigInteger('subtotal');
             $table->unsignedBigInteger('shipping_fee'); // total_weight_gram (kg) * rate_per_kg
             $table->integer('total_weight_gram'); // snapshot total berat
@@ -60,7 +60,7 @@ return new class extends Migration
             $table->timestampTz('completed_at', 6)->nullable();
             $table->timestamps(6);
 
-            // Target composite FK refund_requests & order_items
+            // Target composite FK order_items
             $table->unique(['store_id', 'id']);
             $table->index('order_id');
             $table->index(['store_id', 'status']);
