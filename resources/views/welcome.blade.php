@@ -108,15 +108,15 @@
                             <div class="flex gap-3">
                                 <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 font-mono text-xs font-bold text-emerald-400">02</span>
                                 <div>
-                                    <dt class="font-bold text-white">Pembukuan Double-Entry 5 Akun</dt>
-                                    <dd class="mt-0.5 leading-relaxed text-slate-400">Dana pembayaran ditahan aman hingga barang diterima dan tercatat seimbang di ledger.</dd>
+                                    <dt class="font-bold text-white">Pembayaran QRIS &amp; Webhook Idempoten</dt>
+                                    <dd class="mt-0.5 leading-relaxed text-slate-400">Satu pembayaran QRIS gabungan untuk lintas toko dengan verifikasi signature &amp; snapshot komisi.</dd>
                                 </div>
                             </div>
                             <div class="flex gap-3">
                                 <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-500/15 font-mono text-xs font-bold text-sky-400">03</span>
                                 <div>
-                                    <dt class="font-bold text-white">Notifikasi Real-Time WhatsApp &amp; Web Push</dt>
-                                    <dd class="mt-0.5 leading-relaxed text-slate-400">Pembaruan status bayar, packing gudang, dan resi kargo langsung ke perangkat pembeli.</dd>
+                                    <dt class="font-bold text-white">Status Pesanan Real-Time (Laravel Reverb)</dt>
+                                    <dd class="mt-0.5 leading-relaxed text-slate-400">Pembaruan status bayar, packing gudang, dan pengiriman langsung tampil di halaman pembeli &amp; toko.</dd>
                                 </div>
                             </div>
                         </dl>
@@ -141,7 +141,7 @@
                         <x-status-badge status="sky">Portal Mitra Toko</x-status-badge>
                         <h2 class="mt-3 text-base font-extrabold text-slate-950 dark:text-slate-100">Operasional Gudang Terisolasi</h2>
                         <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                            Kelola produk grosir, 4 tier harga, packing pesanan, input resi, dan penarikan saldo secara terisolasi.
+                            Kelola produk grosir, 4 tier harga, pemrosesan &amp; pengiriman pesanan, serta ringkasan omzet CSV secara terisolasi.
                         </p>
                     </div>
                     <a href="{{ route('store-applications.create') }}" wire:navigate class="mt-4 inline-flex items-center text-xs font-bold text-amber-600 hover:text-amber-700 hover:underline dark:text-amber-400">
@@ -151,9 +151,9 @@
 
                 <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
                     <x-status-badge status="active">Portal Admin Hub</x-status-badge>
-                    <h2 class="mt-3 text-base font-extrabold text-slate-950 dark:text-slate-100">Tata Kelola Komisi &amp; Ledger</h2>
+                    <h2 class="mt-3 text-base font-extrabold text-slate-950 dark:text-slate-100">Tata Kelola Mitra &amp; Komisi</h2>
                     <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                        Onboarding mitra toko, skema komisi berversi (effective-dated), verifikasi rekening, dan audit log.
+                        Persetujuan pengajuan mitra toko, skema komisi berversi (effective-dated), verifikasi rekening, audit log, dan rekap CSV.
                     </p>
                 </div>
             </div>

@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 /**
  * UC-21 alur 3a: menonaktifkan/mengaktifkan toko grosir.
  * Toko nonaktif otomatis disembunyikan dari katalog publik (PublicCatalogQuery),
- * sementara data historis (produk, sub-order, ledger) tetap utuh tanpa penghapusan.
+ * sementara data historis (produk, sub-order, audit log) tetap utuh tanpa penghapusan.
  */
 final class ChangeStoreStatus
 {
