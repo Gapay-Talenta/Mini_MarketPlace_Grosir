@@ -105,8 +105,8 @@
                             @csrf
                             <div class="text-xs font-extrabold text-emerald-900 dark:text-emerald-300">Setujui &amp; Aktifkan Toko</div>
                             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                                <x-input name="commission_rate" label="Komisi Awal (%)" type="number" step="0.01" min="0" max="100" value="10.00" class="font-mono tabular-nums" required />
-                                <x-input name="rate_per_kg" label="Ongkir / kg (Rp)" type="number" min="0" step="500" value="8000" class="font-mono tabular-nums" required />
+                                <x-input name="commission_rate" label="Komisi Awal (%)" type="number" step="0.01" min="0" max="100" value="2.00" class="font-mono tabular-nums" required />
+                                <x-input name="rate_per_kg" label="Ongkir / kg (Rp)" type="number" min="0" step="500" value="1000" class="font-mono tabular-nums" required />
                             </div>
                             <x-button type="submit" variant="primary" class="w-full" data-test="approve-application-{{ $app->id }}">
                                 Setujui &amp; Kirim Tautan Aktivasi

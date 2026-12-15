@@ -384,13 +384,24 @@ new class extends Component
                     @endif
 
                     <div class="space-y-2 pt-1">
-                        <x-button
-                            variant="primary"
-                            class="w-full"
-                            :disabled="! $cart->isOrderable()"
-                        >
-                            Lanjut ke Checkout (Aktif di Pertemuan 08)
-                        </x-button>
+                        @if ($cart->isOrderable())
+                            <a
+                                href="{{ route('checkout.index') }}"
+                                wire:navigate
+                                data-test="proceed-to-checkout-link"
+                                class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-amber-500 px-4 py-2 text-sm font-bold text-slate-950 shadow-xs transition-all hover:bg-amber-600 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+                            >
+                                Lanjut ke Checkout &rarr;
+                            </a>
+                        @else
+                            <x-button
+                                variant="primary"
+                                class="w-full"
+                                disabled
+                            >
+                                Lanjut ke Checkout
+                            </x-button>
+                        @endif
 
                         <button
                             type="button"

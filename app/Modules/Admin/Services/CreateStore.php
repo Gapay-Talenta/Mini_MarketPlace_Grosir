@@ -41,9 +41,10 @@ final class CreateStore
             $store->save();
 
             // 2. Buat skema komisi aktif awal (valid_to null = aktif)
+            $commissionRate = $data['commission_rate'] ?? '2.00';
             $commission = (new CommissionRate)->forceFill([
                 'store_id' => $store->id,
-                'rate_percent' => $data['commission_rate'],
+                'rate_percent' => $commissionRate,
                 'valid_from' => now(),
                 'valid_to' => null,
             ]);
@@ -52,7 +53,7 @@ final class CreateStore
             // 3. Buat tarif ongkir flat per kg per toko
             (new StoreShippingRate)->forceFill([
                 'store_id' => $store->id,
-                'rate_per_kg' => $data['rate_per_kg'] ?? 8000,
+                'rate_per_kg' => $data['rate_per_kg'] ?? 1000,
             ])->save();
 
             // 4. Catat audit pembuatan toko & komisi awal
@@ -71,7 +72,7 @@ final class CreateStore
                 subjectId: $commission->id,
                 before: null,
                 after: $commission->only(['rate_percent', 'valid_from']),
-                note: "Komisi awal {$data['commission_rate']}% ditetapkan saat onboarding toko.",
+                note: "Komisi awal {$commissionRate}% ditetapkan saat onboarding toko.",
             );
 
             // 5. Buat akun penanggung jawab (owner awal) & kirim tautan atur kata sandi setelah commit

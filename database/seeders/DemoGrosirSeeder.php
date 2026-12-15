@@ -50,8 +50,8 @@ class DemoGrosirSeeder extends Seeder
                 'slug' => 'sembako-berkah',
                 'description' => 'Pusat kulakan sembako beras, minyak, dan gula skala grosir.',
                 'operator_id' => $operator1->id,
-                'rate_per_kg' => 8000,
-                'commission_percent' => '10.00',
+                'rate_per_kg' => 1000,
+                'commission_percent' => '2.00',
                 'bank' => [
                     'bank_name' => 'BCA',
                     'account_number' => '1234567890',
@@ -100,8 +100,8 @@ class DemoGrosirSeeder extends Seeder
                 'slug' => 'sumber-plastik',
                 'description' => 'Grosir aneka kantong plastik, bubble wrap, dan kardus packing.',
                 'operator_id' => $operator2->id,
-                'rate_per_kg' => 10000,
-                'commission_percent' => '12.00',
+                'rate_per_kg' => 1000,
+                'commission_percent' => '2.00',
                 'bank' => [
                     'bank_name' => 'Mandiri',
                     'account_number' => '9876543210123',

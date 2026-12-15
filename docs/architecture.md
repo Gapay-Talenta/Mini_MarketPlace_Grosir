@@ -10,7 +10,7 @@ Satu aplikasi Laravel, satu database MariaDB (18 tabel aktif), satu proses deplo
 |---|---|---|---|
 | `Admin` | `admin` | Tata kelola platform grosir, antrean pengajuan & persetujuan mitra toko mandiri (`store_applications`), onboarding & verifikasi toko/tenant, role `store_admins`, skema tarif komisi bertingkat (*effective-dated interval*), tarif ongkir/kg, rekening bank terenkripsi, audit log, serta ringkasan omzet platform + ekspor CSV langsung. Pemilik route `admin.*`. | ✅ Selesai (KPI & CSV di Tahap 3) |
 | `Catalog` | `catalog` | Manajemen produk grosir (6 kategori, 7 satuan jual, foto WebP, berat), konfigurasi 1 harga normal + maks 4 tier harga grosir (`WholesalePriceResolver`), stok atomik (`ProductStockService`), dan katalog publik lintas toko (`PublicCatalogQuery`). | ✅ Selesai |
-| `Ordering` | `ordering` | Keranjang multi-toko di Redis (`CartService`), checkout atomik (`orders`, `sub_orders`, `order_items`, `shipping_addresses`), snapshot harga/ongkir/komisi, pembatalan & *lazy expiry* (rilis stok), alur pengiriman sub-order (`paid → processing → shipped → completed`), broadcast realtime status pesanan (Reverb, 1 event), serta ringkasan omzet toko + ekspor CSV langsung. | 🟡 Cart selesai; Checkout & Pengiriman berikutnya |
+| `Ordering` | `ordering` | Keranjang multi-toko di Redis (`CartService`), checkout atomik (`CheckoutService`: `orders`, `sub_orders`, `order_items`, `shipping_addresses`), snapshot harga/ongkir/komisi, pembatalan & *lazy expiry* (rilis stok), alur pengiriman sub-order (`paid → processing → shipped → completed`), broadcast realtime status pesanan (Reverb, 1 event), serta ringkasan omzet toko + ekspor CSV langsung. | 🟡 Cart & Checkout atomik selesai; Pengiriman & Reverb di Tahap 3 |
 | `Payments` | `payments` | Kontrak `PaymentGateway` (`MidtransQrisGateway` sandbox + `FakeQrisGateway` lokal), halaman QRIS, endpoint webhook tanpa CSRF dengan verifikasi signature & rate limiter (`qris-webhook`), idempotensi via `payment_events.provider_event_id`, dan settlement status `orders`/`sub_orders`. | ⬜ Rencana (Tahap 2) |
 
 ---
@@ -41,7 +41,7 @@ Keempat provider modul didaftarkan di `bootstrap/providers.php`.
 Bagian yang dipakai bersama lintas modul tetap diletakkan di struktur bawaan:
 - Model Eloquent (`app/Models`) — 18 model sesuai `docs/schema.dbml`
 - Middleware (`app/Http/Middleware`: `EnsureUserHasRole`, `SetTenantContext`, `SecurityHeaders`)
-- Policies (`app/Policies`: `StorePolicy`, `ProductPolicy`, `SubOrderPolicy`)
+- Policies (`app/Policies`: `StorePolicy`, `ProductPolicy`, `SubOrderPolicy`, `OrderPolicy`)
 - Komponen & Layout UI Bersama (`resources/views/components`)
 - Definisi Portal Routes (`app/Support/Routing/PortalRoutes.php`) & `TenantContext` (`app/Support/Tenancy/TenantContext.php`)
 

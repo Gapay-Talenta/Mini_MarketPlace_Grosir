@@ -32,8 +32,8 @@
             <x-input name="slug" label="Slug URL" placeholder="contoh: sembako-berkah" value="{{ old('slug') }}" class="font-mono" required />
 
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <x-input name="commission_rate" label="Komisi Awal (%)" type="number" step="0.01" min="0" max="100" value="{{ old('commission_rate', '10.00') }}" class="font-mono tabular-nums" required />
-                <x-input name="rate_per_kg" label="Ongkir / kg (Rp)" type="number" min="0" step="500" value="{{ old('rate_per_kg', '8000') }}" class="font-mono tabular-nums" required />
+                <x-input name="commission_rate" label="Komisi Awal (%)" type="number" step="0.01" min="0" max="100" value="{{ old('commission_rate', '2.00') }}" class="font-mono tabular-nums" required />
+                <x-input name="rate_per_kg" label="Ongkir / kg (Rp)" type="number" min="0" step="500" value="{{ old('rate_per_kg', '1000') }}" class="font-mono tabular-nums" required />
             </div>
 
             <div class="flex flex-col gap-1.5">

@@ -16,6 +16,9 @@
                 <span class="truncate text-xs font-semibold text-slate-300">{{ $title }}</span>
                 <div class="ms-auto flex items-center gap-3">
                     <a href="{{ route('catalog.index') }}" class="hidden text-xs font-bold text-amber-400 hover:underline sm:inline" wire:navigate>Katalog</a>
+                    @auth
+                        <a href="{{ route('orders.index') }}" class="hidden text-xs font-bold text-slate-200 hover:text-amber-400 hover:underline sm:inline" wire:navigate>Pesanan Saya</a>
+                    @endauth
                     @isset($headerRight)
                         {{ $headerRight }}
                     @endisset
