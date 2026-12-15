@@ -2,6 +2,7 @@
 
 use App\Modules\Admin\Http\Controllers\AdminBankAccountController;
 use App\Modules\Admin\Http\Controllers\AdminCommissionController;
+use App\Modules\Admin\Http\Controllers\AdminSalesReportController;
 use App\Modules\Admin\Http\Controllers\AdminStoreApplicationController;
 use App\Modules\Admin\Http\Controllers\AdminStoreController;
 use App\Modules\Admin\Http\Controllers\AdminStoreRoleController;
@@ -34,4 +35,7 @@ PortalRoutes::admin(function (): void {
     // Penugasan & pencabutan peran toko (Tahap 3)
     Route::post('/stores/{store}/roles', [AdminStoreRoleController::class, 'store'])->name('stores.roles.store');
     Route::delete('/stores/{store}/roles/{user}', [AdminStoreRoleController::class, 'destroy'])->name('stores.roles.destroy');
+
+    // Ekspor CSV langsung ringkasan penjualan platform (Opsi 3B)
+    Route::get('/laporan/csv', [AdminSalesReportController::class, 'exportCsv'])->name('reports.csv');
 });

@@ -35,4 +35,21 @@ return [
         ],
     ],
 
+    'payments' => [
+        'driver' => env('PAYMENT_GATEWAY', 'fake'),
+        'expiry_seconds' => (int) env('QRIS_EXPIRY_SECONDS', 900),
+        'merchant_nmid' => (string) env('QRIS_MERCHANT_NMID', 'ID1020008821'),
+        'fake_unavailable' => (bool) env('QRIS_FAKE_UNAVAILABLE', false),
+        'webhook_secret' => (string) env('QRIS_WEBHOOK_SECRET', ''),
+    ],
+
+    'midtrans' => [
+        'server_key' => (string) env('MIDTRANS_SERVER_KEY', ''),
+        'client_key' => (string) env('MIDTRANS_CLIENT_KEY', ''),
+        'is_production' => (bool) env('MIDTRANS_IS_PRODUCTION', false),
+        'base_url' => (string) env('MIDTRANS_BASE_URL', 'https://api.sandbox.midtrans.com'),
+        'timeout_seconds' => (int) env('MIDTRANS_TIMEOUT_SECONDS', 10),
+        'connect_timeout_seconds' => (int) env('MIDTRANS_CONNECT_TIMEOUT_SECONDS', 3),
+    ],
+
 ];

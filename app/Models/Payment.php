@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 
 /**
@@ -52,10 +53,28 @@ class Payment extends Model
     }
 
     /**
+     * @return HasOne<PaymentAttempt, $this>
+     */
+    public function latestAttempt(): HasOne
+    {
+        return $this->hasOne(PaymentAttempt::class)->latestOfMany('attempt_no');
+    }
+
+    /**
      * @return HasMany<PaymentEvent, $this>
      */
     public function events(): HasMany
     {
         return $this->hasMany(PaymentEvent::class);
+    }
+
+    public function isSettled(): bool
+    {
+        return $this->status === 'settled';
+    }
+
+    public function isPending(): bool
+    {
+        return $this->status === 'pending';
     }
 }

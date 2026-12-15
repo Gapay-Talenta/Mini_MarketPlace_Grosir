@@ -62,6 +62,93 @@
             </div>
         </div>
 
+        <!-- Ringkasan Penjualan Platform & Ekspor CSV -->
+        @php
+            $adminCsvUrl = route('admin.reports.csv', array_filter([
+                'from' => $fromInput !== '' ? $fromInput : null,
+                'to' => $toInput !== '' ? $toInput : null,
+                'store_id' => $selectedStoreId,
+            ]));
+        @endphp
+        <section class="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
+                <div>
+                    <h2 class="text-sm font-extrabold text-slate-950 dark:text-slate-100">Ringkasan Penjualan &amp; Komisi Platform</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Dihitung langsung dari snapshot sub-order berbayar (paid/processing/shipped/completed).</p>
+                </div>
+                <a
+                    href="{{ $adminCsvUrl }}"
+                    data-test="admin-export-csv"
+                    class="inline-flex min-h-9 items-center gap-1.5 rounded-md bg-slate-900 px-3.5 text-xs font-bold text-white transition hover:bg-slate-800 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+                >
+                    <span>&darr; Ekspor CSV Platform</span>
+                </a>
+            </div>
+
+            <form method="GET" action="{{ route('admin.dashboard') }}" class="flex flex-wrap items-end gap-3">
+                <div>
+                    <label for="admin-from" class="mb-1 block text-[11px] font-bold text-slate-600 dark:text-slate-400">Dari Tanggal</label>
+                    <input
+                        id="admin-from"
+                        type="date"
+                        name="from"
+                        value="{{ $fromInput }}"
+                        class="rounded-md border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    />
+                </div>
+                <div>
+                    <label for="admin-to" class="mb-1 block text-[11px] font-bold text-slate-600 dark:text-slate-400">Sampai Tanggal</label>
+                    <input
+                        id="admin-to"
+                        type="date"
+                        name="to"
+                        value="{{ $toInput }}"
+                        class="rounded-md border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    />
+                </div>
+                <div>
+                    <label for="admin-store" class="mb-1 block text-[11px] font-bold text-slate-600 dark:text-slate-400">Filter Toko</label>
+                    <select
+                        id="admin-store"
+                        name="store_id"
+                        class="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    >
+                        <option value="">Semua Mitra Toko</option>
+                        @foreach ($stores as $filterStore)
+                            <option value="{{ $filterStore->id }}" @selected($selectedStoreId === $filterStore->id)>
+                                {{ $filterStore->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                <x-button type="submit" variant="secondary">Terapkan</x-button>
+                @if ($fromInput !== '' || $toInput !== '' || $selectedStoreId !== null)
+                    <a href="{{ route('admin.dashboard') }}" wire:navigate class="py-2 text-xs font-bold text-slate-500 hover:underline">
+                        Reset
+                    </a>
+                @endif
+            </form>
+
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/50">
+                    <p class="text-[11px] font-semibold text-slate-500">Sub-Order Berbayar</p>
+                    <p class="mt-1 font-mono text-xl font-black text-slate-950 dark:text-white">{{ $salesSummary->totalSubOrders }}</p>
+                </div>
+                <div class="rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/50">
+                    <p class="text-[11px] font-semibold text-slate-500">Omzet Kotor (GMV)</p>
+                    <p class="mt-1 font-mono text-xl font-black text-slate-950 dark:text-white">Rp {{ number_format($salesSummary->grossRevenue, 0, ',', '.') }}</p>
+                </div>
+                <div class="rounded-lg border border-amber-200 bg-amber-50/70 p-4 dark:border-amber-900/50 dark:bg-amber-950/30">
+                    <p class="text-[11px] font-semibold text-amber-800 dark:text-amber-300">Komisi Platform</p>
+                    <p class="mt-1 font-mono text-xl font-black text-amber-700 dark:text-amber-400">Rp {{ number_format($salesSummary->commissionTotal, 0, ',', '.') }}</p>
+                </div>
+                <div class="rounded-lg border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-900/50 dark:bg-emerald-950/30">
+                    <p class="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300">Omzet Bersih Mitra</p>
+                    <p class="mt-1 font-mono text-xl font-black text-emerald-700 dark:text-emerald-400">Rp {{ number_format($salesSummary->netRevenue, 0, ',', '.') }}</p>
+                </div>
+            </div>
+        </section>
+
         <!-- Stores Table Card -->
         <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-3">

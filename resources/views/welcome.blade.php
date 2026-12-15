@@ -14,6 +14,13 @@
 
                 @if (Route::has('login'))
                     <nav class="flex items-center gap-2.5">
+                        <a
+                            href="{{ route('catalog.index') }}"
+                            wire:navigate
+                            class="hidden min-h-9 items-center rounded-md px-3 text-xs font-bold text-amber-400 transition-colors hover:text-amber-300 hover:underline sm:inline-flex"
+                        >
+                            Katalog Grosir
+                        </a>
                         @auth
                             <a
                                 href="{{ route('dashboard') }}"
@@ -81,11 +88,11 @@
                             </a>
                         @endauth
                         <a
-                            href="{{ route('customer.home', ['store' => 'sembako-berkah-grosir']) }}"
+                            href="{{ route('catalog.index') }}"
                             wire:navigate
                             class="inline-flex min-h-11 items-center rounded-md px-3 text-xs font-semibold text-amber-400 hover:text-amber-300 hover:underline"
                         >
-                            Lihat Contoh Etalase Toko &rarr;
+                            Jelajahi Katalog Grosir &rarr;
                         </a>
                     </div>
                 </div>
