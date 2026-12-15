@@ -91,11 +91,11 @@
 5. **Keranjang Redis multi-toko:** isolasi per user, revalidasi stok/harga/status/ongkir, login gate. _(✅ Lulus)_
 6. **Idempotency checkout:** retry dengan `checkout_idempotency_key` sama mengembalikan order yang sama, tidak dobel. _(✅ Lulus)_
 7. **Oversell lock:** dua checkout paralel untuk stok terakhir → satu berhasil, satu gagal terkontrol (`lockForUpdate`). _(✅ Lulus)_
-8. **Contract test payment adapter:** `FakeQrisGateway` dan `MidtransQrisGateway` lulus contract test yang sama. _(⬜ Tahap 2)_
-9. **Idempotency & signature webhook:** signature tidak sah ditolak; `provider_event_id` sama diputar ulang hanya settle 1×. _(⬜ Tahap 2)_
-10. **Pembatalan & lazy expiry:** order `pending_payment` yang dibatalkan atau lewat `expires_at` mengembalikan stok via `stock_movements`. _(⬜ Tahap 2/3)_
-11. **Transisi status sub-order & otorisasi channel Reverb:** transisi tidak valid ditolak; user A ditolak subscribe `user.{id}` milik user B; admin toko A ditolak subscribe `tenant.{id}.orders` milik toko B. _(⬜ Tahap 3)_
-12. **Ringkasan penjualan & CSV:** angka omzet/komisi tenant-scoped akurat sesuai snapshot `sub_orders`, ekspor CSV berjalan aman sesuai scope toko/admin. _(⬜ Tahap 3)_
+8. **Contract test payment adapter:** `FakeQrisGateway` dan `MidtransQrisGateway` lulus contract test yang sama. _(✅ Lulus)_
+9. **Idempotency & signature webhook:** signature tidak sah ditolak; `provider_event_id` sama diputar ulang hanya settle 1×. _(✅ Lulus)_
+10. **Pembatalan & lazy expiry:** order `pending_payment` yang dibatalkan atau lewat `expires_at` mengembalikan stok via `stock_movements`. _(✅ Lulus)_
+11. **Transisi status sub-order & otorisasi channel Reverb:** transisi tidak valid ditolak; user A ditolak subscribe `user.{id}` milik user B; admin toko A ditolak subscribe `tenant.{id}.orders` milik toko B. _(✅ Lulus)_
+12. **Ringkasan penjualan & CSV:** angka omzet/komisi tenant-scoped akurat sesuai snapshot `sub_orders`, ekspor CSV berjalan aman sesuai scope toko/admin. _(✅ Lulus)_
 
 ## 9. Scope MVP Final & Fitur yang Dikeluarkan
 
@@ -128,5 +128,5 @@
 | **Mg 1–7**  | Fondasi, 5-lapis isolasi multi-tenant, Admin/Mitra Toko, Katalog & Tier Grosir, Keranjang Redis                                                                 | ✅ Selesai |
 | **Tahap 0** | Pembersihan & sinkronisasi fondasi (4 modul, 18 tabel, hapus dokumen polusi, update SRS & Mockup)                                                               | ✅ Selesai |
 | **Tahap 1** | Checkout atomik multi-toko (`CheckoutService`, alamat kirim, snapshot, idempotency, riwayat & detail pesanan)                                                   | ✅ Selesai |
-| **Tahap 2** | Payment gateway (`PaymentGateway`, Midtrans QRIS sandbox + Fake adapter), halaman QRIS, webhook signature & idempotensi, settlement                             | ⬜ Rencana |
-| **Tahap 3** | Pengiriman sub-order (`processing → shipped → completed`), pembatalan & lazy expiry, Reverb 1 event (`OrderStatusUpdated`), KPI Dashboard & ekspor CSV langsung | ⬜ Rencana |
+| **Tahap 2** | Payment gateway (`PaymentGateway`, Midtrans QRIS sandbox + Fake adapter), halaman QRIS, webhook signature & idempotensi, settlement, pembatalan & lazy expiry | ✅ Selesai |
+| **Tahap 3** | Pengiriman sub-order (`processing → shipped → completed`), Reverb 1 event (`OrderStatusUpdated`), KPI Dashboard & ekspor CSV langsung | ✅ Selesai |

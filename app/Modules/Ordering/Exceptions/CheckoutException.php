@@ -49,4 +49,9 @@ final class CheckoutException extends RuntimeException
     {
         return new self("Tarif komisi aktif untuk toko \"{$storeName}\" belum tersedia.");
     }
+
+    public static function orderNotCancellable(): self
+    {
+        return new self('Pesanan ini tidak dapat dibatalkan karena tidak lagi berada pada status menunggu pembayaran.');
+    }
 }

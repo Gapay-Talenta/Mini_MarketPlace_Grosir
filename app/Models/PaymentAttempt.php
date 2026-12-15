@@ -43,4 +43,14 @@ class PaymentAttempt extends Model
     {
         return $this->belongsTo(Payment::class);
     }
+
+    public function isExpired(): bool
+    {
+        return $this->expires_at->isPast();
+    }
+
+    public function isActive(): bool
+    {
+        return $this->status === 'active' && ! $this->isExpired();
+    }
 }

@@ -47,6 +47,18 @@
         </div>
     @endif
 
+    @if (session('order_cancelled'))
+        <div class="mb-5 rounded-lg border border-slate-200 bg-slate-100 px-4 py-3 text-xs font-semibold text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+            {{ session('order_cancelled') }}
+        </div>
+    @endif
+
+    @if (session('order_error'))
+        <div class="mb-5 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300">
+            {{ session('order_error') }}
+        </div>
+    @endif
+
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <!-- Kolom Kiri: Alamat Snapshot & Rincian Sub-Order -->
         <div class="space-y-5 lg:col-span-8">
@@ -134,6 +146,40 @@
                             Total Sub-Order: <span class="font-mono text-sm font-black">Rp {{ number_format($subOrder->total, 0, ',', '.') }}</span>
                         </div>
                     </div>
+
+                    @if (in_array($subOrder->status, ['processing', 'shipped', 'completed'], true))
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-white px-5 py-3 text-xs dark:border-slate-800 dark:bg-slate-900">
+                            <div class="text-slate-600 dark:text-slate-300">
+                                @if ($subOrder->status === 'processing')
+                                    <span class="font-semibold text-sky-700 dark:text-sky-400">Toko sedang menyiapkan &amp; mengemas barang pesanan Anda.</span>
+                                @elseif ($subOrder->status === 'shipped')
+                                    <span class="font-semibold text-sky-700 dark:text-sky-400">
+                                        Dikirim {{ $subOrder->shipped_at?->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB
+                                        @if ($subOrder->estimate_days)
+                                            &middot; Estimasi tiba {{ $subOrder->estimate_days }} hari
+                                        @endif
+                                    </span>
+                                @elseif ($subOrder->status === 'completed')
+                                    <span class="font-semibold text-emerald-700 dark:text-emerald-400">
+                                        Pesanan diterima pada {{ $subOrder->completed_at?->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB
+                                    </span>
+                                @endif
+                            </div>
+
+                            @if ($subOrder->status === 'shipped')
+                                <form
+                                    method="POST"
+                                    action="{{ route('orders.sub-orders.confirm-receipt', ['order' => $order->id, 'subOrderId' => $subOrder->id]) }}"
+                                    onsubmit="return confirm('Pastikan barang sudah diterima dengan baik. Konfirmasi pesanan diterima sekarang?');"
+                                >
+                                    @csrf
+                                    <x-button type="submit" variant="primary" data-test="confirm-receipt-{{ $subOrder->id }}">
+                                        Konfirmasi Pesanan Diterima
+                                    </x-button>
+                                </form>
+                            @endif
+                        </div>
+                    @endif
                 </section>
             @endforeach
         </div>
@@ -168,14 +214,80 @@
                 </div>
 
                 @if ($order->status === 'pending_payment')
-                    <div class="rounded-lg border border-amber-200 bg-amber-50/80 px-3.5 py-3 text-xs leading-relaxed text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200">
-                        <p class="font-extrabold">Menunggu Pembayaran QRIS</p>
-                        <p class="mt-1">
-                            Halaman pembayaran QRIS dinamis dan settlement otomatis akan diaktifkan pada <strong>Tahap 2 (Payment Gateway)</strong>.
-                        </p>
+                    <div class="space-y-3 rounded-lg border border-amber-200 bg-amber-50/80 p-3.5 text-xs leading-relaxed text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200">
+                        <div>
+                            <p class="font-extrabold">Menunggu Pembayaran QRIS</p>
+                            <p class="mt-1">
+                                Selesaikan satu tagihan QRIS dinamis untuk seluruh sub-order toko pada pesanan ini.
+                            </p>
+                            @if ($order->payment?->latestAttempt?->expires_at)
+                                <p class="mt-1 font-mono text-[11px] font-semibold">
+                                    Batas bayar: {{ $order->payment->latestAttempt->expires_at->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB
+                                </p>
+                            @endif
+                        </div>
+
+                        <div class="space-y-2 pt-1">
+                            <a href="{{ route('orders.pay', ['order' => $order->id]) }}" wire:navigate class="block">
+                                <x-button variant="primary" class="w-full" data-test="pay-now-button">
+                                    Bayar Sekarang via QRIS &rarr;
+                                </x-button>
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="{{ route('orders.cancel', ['order' => $order->id]) }}"
+                                onsubmit="return confirm('Yakin ingin membatalkan pesanan ini? Stok produk akan dikembalikan otomatis.');"
+                            >
+                                @csrf
+                                <button
+                                    type="submit"
+                                    data-test="cancel-order-form-button"
+                                    class="flex min-h-9 w-full items-center justify-center rounded-md border border-rose-200 bg-white px-3 text-xs font-bold text-rose-700 transition hover:bg-rose-50 dark:border-rose-900/60 dark:bg-slate-900 dark:text-rose-300 dark:hover:bg-rose-950/40"
+                                >
+                                    Batalkan Pesanan
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                @elseif (in_array($order->status, ['paid', 'completed'], true))
+                    <div class="rounded-lg border border-emerald-200 bg-emerald-50/80 px-3.5 py-3 text-xs leading-relaxed text-emerald-950 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200">
+                        <p class="font-extrabold">Pembayaran QRIS Terverifikasi</p>
+                        @if ($order->payment?->settled_at)
+                            <p class="mt-1 font-mono text-[11px]">
+                                Lunas {{ $order->payment->settled_at->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB
+                            </p>
+                        @endif
+                    </div>
+                @elseif ($order->status === 'expired')
+                    <div class="rounded-lg border border-rose-200 bg-rose-50/80 px-3.5 py-3 text-xs leading-relaxed text-rose-950 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-200">
+                        <p class="font-extrabold">Pesanan Kedaluwarsa</p>
+                        <p class="mt-1">Tagihan QRIS melewati batas waktu pembayaran dan stok produk telah dikembalikan otomatis.</p>
+                    </div>
+                @elseif ($order->status === 'cancelled')
+                    <div class="rounded-lg border border-slate-200 bg-slate-100 px-3.5 py-3 text-xs leading-relaxed text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                        <p class="font-extrabold">Pesanan Dibatalkan</p>
+                        <p class="mt-1">Pesanan dibatalkan sebelum dibayar dan stok produk telah dikembalikan otomatis.</p>
                     </div>
                 @endif
             </div>
         </aside>
     </div>
+
+    @auth
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                if (typeof window.Echo === 'undefined') {
+                    return;
+                }
+
+                window.Echo.private('user.{{ (int) auth()->id() }}')
+                    .listen('.OrderStatusUpdated', (payload) => {
+                        if (Number(payload?.order_id) === {{ (int) $order->id }}) {
+                            window.location.reload();
+                        }
+                    });
+            });
+        </script>
+    @endauth
 </x-layouts.customer>

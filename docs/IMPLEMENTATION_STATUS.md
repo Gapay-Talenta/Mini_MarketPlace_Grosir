@@ -15,7 +15,7 @@ Dokumen pelacak progres pengembangan aplikasi **Mini MarketPlace Grosir** (_modu
 | Komponen                    | Status Saat Ini                                                                                                                                 |
 | :-------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Konfigurasi Scope Final** | **1A** (Tanpa Ledger, 4 Modul, 18 Tabel) · **2B** (Reverb Tipis 1 Event) · **3B** (KPI Dashboard + CSV Langsung) · **4A** (Batal + Lazy Expiry) |
-| **Tahap Terakhir Selesai**  | **Tahap 1 — Checkout Atomik Multi-Toko (`Ordering`)** (Pertemuan 08)                                                                            |
+| **Tahap Terakhir Selesai**  | **Tahap 3 — Pengiriman Sub-Order, Reverb Tipis & Ringkasan CSV (`Ordering` + Dashboard)** (Pertemuan 10 — MVP Lengkap 12/12 Gate) |
 | **Database Dev / Test**     | `project_sem3` / `project_sem3_test` (MariaDB 11.4+, 18 tabel aktif)                                                                            |
 | **Cache, Session, Cart**    | Redis 7.x (`127.0.0.1:6379`)                                                                                                                    |
 | **Broadcasting / Realtime** | Laravel Reverb (`0.0.0.0:8080`)                                                                                                                 |
@@ -35,8 +35,8 @@ Dokumen pelacak progres pengembangan aplikasi **Mini MarketPlace Grosir** (_modu
 |  **Mg 07**  | Cart multi-toko di Redis (milik user)                                       | `CartService` (`cart:user:{id}`, TTL 24 jam + Redis lock), revalidasi harga grosir/stok/ongkir anti-N+1, UI cart & badge Livewire, server-side login gate                                                            | ✅ **SELESAI** |
 | **Tahap 0** | **Pembersihan & sinkronisasi scope Lean**                                   | Pangkas 6 → 4 modul (`Admin`, `Catalog`, `Ordering`, `Payments`), 27 → 18 tabel aktif (hapus ledger, refund, withdrawal, outbox, push, report_exports), hapus `direksi_pengerjaan.md`, sinkronkan DB/test/SRS/mockup | ✅ **SELESAI** |
 | **Tahap 1** | Checkout atomik multi-toko (`Ordering`)                                     | `CheckoutService` (`DB::transaction`, `lockForUpdate`, snapshot harga/tier/satuan/ongkir/komisi, `checkout_idempotency_key`), `OrderPolicy`, form alamat kirim, riwayat & detail pesanan                             | ✅ **SELESAI** |
-| **Tahap 2** | Payment QRIS & webhook settlement (`Payments`)                              | `PaymentGateway` contract, `MidtransQrisGateway` sandbox + `FakeQrisGateway` lokal, halaman QRIS, endpoint webhook (signature + rate limiter + idempoten `provider_event_id`), settlement status order/sub-order     |   ⬜ Rencana   |
-| **Tahap 3** | Pengiriman sub-order, Reverb tipis & ringkasan CSV (`Ordering` + Dashboard) | Panel pesanan toko (`paid → processing → shipped`), konfirmasi terima pembeli (`completed`), pembatalan & _lazy expiry_ (rilis stok), 1 event Reverb (`OrderStatusUpdated`), KPI Dashboard & ekspor CSV langsung     |   ⬜ Rencana   |
+| **Tahap 2** | Payment QRIS & webhook settlement (`Payments`)                              | `PaymentGateway` contract, `MidtransQrisGateway` sandbox + `FakeQrisGateway` lokal, halaman QRIS (`/pesanan/{order}/bayar`), endpoint webhook (`/webhooks/qris` tanpa CSRF + signature + rate limiter `qris-webhook` + idempoten `provider_event_id`), settlement atomik, pembatalan & _lazy expiry_ (`OrderCancellationService`) | ✅ **SELESAI** |
+| **Tahap 3** | Pengiriman sub-order, Reverb tipis & ringkasan CSV (`Ordering` + Dashboard) | Panel pesanan toko (`paid → processing → shipped → completed`), konfirmasi terima pembeli (auto-complete order induk), 1 event Reverb (`OrderStatusUpdated` + private channels `tenant.{storeId}.orders` & `user.{userId}`), KPI Dashboard & ekspor CSV langsung (`SalesSummaryService`) | ✅ **SELESAI** |
 
 ---
 
@@ -51,11 +51,11 @@ Dokumen pelacak progres pengembangan aplikasi **Mini MarketPlace Grosir** (_modu
 |  5  | Keranjang Redis multi-toko (isolasi per user, revalidasi stok/harga/ongkir, login gate)                   |   Mg 07    |   ✅   |
 |  6  | Idempotency checkout (retry `checkout_idempotency_key` sama tidak mendobelkan order)                      |  Tahap 1   |   ✅   |
 |  7  | Pencegahan oversell (`lockForUpdate`: dua checkout paralel stok terakhir → 1 berhasil, 1 gagal)           |  Tahap 1   |   ✅   |
-|  8  | Contract test payment adapter (`FakeQrisGateway` & `MidtransQrisGateway`)                                 |  Tahap 2   |   ⬜   |
-|  9  | Webhook signature & idempotency (`provider_event_id` replay hanya settle 1×)                              |  Tahap 2   |   ⬜   |
-| 10  | Pembatalan & _lazy expiry_ mengembalikan stok lewat `stock_movements`                                     | Tahap 2/3  |   ⬜   |
-| 11  | State machine pengiriman sub-order & otorisasi private channel Reverb (`tenant.{id}.orders`, `user.{id}`) |  Tahap 3   |   ⬜   |
-| 12  | Akurasi KPI ringkasan penjualan tenant/admin & ekspor CSV langsung                                        |  Tahap 3   |   ⬜   |
+|  8  | Contract test payment adapter (`FakeQrisGateway` & `MidtransQrisGateway`)                                 |  Tahap 2   |   ✅   |
+|  9  | Webhook signature & idempotency (`provider_event_id` replay hanya settle 1×)                              |  Tahap 2   |   ✅   |
+| 10  | Pembatalan & _lazy expiry_ mengembalikan stok lewat `stock_movements`                                     |  Tahap 2   |   ✅   |
+| 11  | State machine pengiriman sub-order & otorisasi private channel Reverb (`tenant.{id}.orders`, `user.{id}`) |  Tahap 3   |   ✅   |
+| 12  | Akurasi KPI ringkasan penjualan tenant/admin & ekspor CSV langsung                                        |  Tahap 3   |   ✅   |
 
 ---
 

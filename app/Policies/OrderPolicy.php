@@ -14,4 +14,14 @@ class OrderPolicy
     {
         return (int) $order->user_id === (int) $user->getKey();
     }
+
+    public function pay(User $user, Order $order): bool
+    {
+        return (int) $order->user_id === (int) $user->getKey();
+    }
+
+    public function cancel(User $user, Order $order): bool
+    {
+        return (int) $order->user_id === (int) $user->getKey();
+    }
 }
