@@ -10,7 +10,7 @@
         <header class="sticky top-0 z-20 flex min-h-14 flex-wrap items-center gap-3 border-b border-amber-500/40 bg-slate-950/95 px-4 py-2 text-white backdrop-blur-md sm:px-6">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5" wire:navigate>
                 <x-brand-mark size="sm" />
-                <span class="text-sm font-extrabold tracking-tight text-white">HUB TOKO GROSIR</span>
+                <span class="text-sm font-extrabold tracking-tight text-white">NIAGROS</span>
             </a>
             <span class="rounded-full border border-amber-400/30 bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-300">
                 Admin Hub

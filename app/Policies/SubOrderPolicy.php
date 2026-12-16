@@ -12,19 +12,25 @@ use App\Support\Tenancy\TenantContext;
  */
 class SubOrderPolicy
 {
-    private function ownedByActiveStore(SubOrder $subOrder): bool
+    private function ownedByActiveStore(User $user, SubOrder $subOrder): bool
     {
-        return $subOrder->store_id === app(TenantContext::class)->idOrNull();
+        if ($user->exists && ! $user->isActive()) {
+            return false;
+        }
+
+        $tenantId = app(TenantContext::class)->idOrNull();
+
+        return $tenantId !== null && (int) $subOrder->store_id === $tenantId;
     }
 
     public function view(User $user, SubOrder $subOrder): bool
     {
-        return $this->ownedByActiveStore($subOrder);
+        return $this->ownedByActiveStore($user, $subOrder);
     }
 
     public function update(User $user, SubOrder $subOrder): bool
     {
-        return $this->ownedByActiveStore($subOrder);
+        return $this->ownedByActiveStore($user, $subOrder);
     }
 
     /**
@@ -32,6 +38,10 @@ class SubOrderPolicy
      */
     public function confirmReceipt(User $user, SubOrder $subOrder): bool
     {
+        if ($user->exists && ! $user->isActive()) {
+            return false;
+        }
+
         $order = $subOrder->relationLoaded('order')
             ? $subOrder->order
             : Order::query()->find($subOrder->order_id);

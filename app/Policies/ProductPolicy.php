@@ -12,23 +12,29 @@ use App\Support\Tenancy\TenantContext;
  */
 class ProductPolicy
 {
-    private function ownedByActiveStore(Product $product): bool
+    private function ownedByActiveStore(User $user, Product $product): bool
     {
-        return $product->store_id === app(TenantContext::class)->idOrNull();
+        if ($user->exists && ! $user->isActive()) {
+            return false;
+        }
+
+        $tenantId = app(TenantContext::class)->idOrNull();
+
+        return $tenantId !== null && (int) $product->store_id === $tenantId;
     }
 
     public function view(User $user, Product $product): bool
     {
-        return $this->ownedByActiveStore($product);
+        return $this->ownedByActiveStore($user, $product);
     }
 
     public function update(User $user, Product $product): bool
     {
-        return $this->ownedByActiveStore($product);
+        return $this->ownedByActiveStore($user, $product);
     }
 
     public function delete(User $user, Product $product): bool
     {
-        return $this->ownedByActiveStore($product);
+        return $this->ownedByActiveStore($user, $product);
     }
 }

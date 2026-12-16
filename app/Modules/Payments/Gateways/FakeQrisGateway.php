@@ -118,7 +118,7 @@ final class FakeQrisGateway implements PaymentGateway
             .$this->tlv('53', '360')
             .$this->tlv('54', (string) $amount)
             .$this->tlv('58', 'ID')
-            .$this->tlv('59', 'HUB TOKO GROSIR')
+            .$this->tlv('59', 'NIAGROS')
             .$this->tlv('60', 'SURABAYA')
             .$this->tlv('62', $this->tlv('05', substr($reference, 0, 25)));
 

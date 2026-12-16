@@ -14,7 +14,7 @@ test('loopback proxy forwarded https header is trusted and adds hsts', function 
     $response = $this->withServerVariables([
         'REMOTE_ADDR' => '127.0.0.1',
         'HTTP_X_FORWARDED_PROTO' => 'https',
-        'HTTP_X_FORWARDED_HOST' => 'gapaytalenta.my.id',
+        'HTTP_X_FORWARDED_HOST' => 'niagros.my.id',
         'HTTP_X_FORWARDED_PORT' => '443',
     ])->get('/');
 

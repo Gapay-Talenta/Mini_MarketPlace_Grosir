@@ -27,7 +27,7 @@
             <div class="mb-5 flex items-center justify-between border-b border-slate-800 pb-4">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5" wire:navigate>
                     <x-brand-mark size="sm" />
-                    <span class="text-sm font-extrabold tracking-tight text-white">HUB GROSIR</span>
+                    <span class="text-sm font-extrabold tracking-tight text-white">NIAGROS</span>
                 </a>
                 <span class="rounded-full border border-amber-400/30 bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-300">
                     Mitra Toko
@@ -81,7 +81,7 @@
 
             <div class="border-t border-slate-800 pt-3.5 text-[11px] text-slate-400">
                 <div class="font-semibold text-slate-300">Portal Tenant Terisolasi</div>
-                <div class="mt-0.5 text-slate-500">Hub Toko Grosir</div>
+                <div class="mt-0.5 text-slate-500">Niagros &middot; niagros.my.id</div>
             </div>
         </aside>
 

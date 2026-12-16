@@ -6,8 +6,10 @@ use App\Modules\Ordering\Data\ShippingAddressData;
 use App\Modules\Ordering\Exceptions\CheckoutException;
 use App\Modules\Ordering\Services\CartService;
 use App\Modules\Ordering\Services\CheckoutService;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 /**
@@ -18,6 +20,7 @@ use Livewire\Component;
  */
 new class extends Component
 {
+    #[Locked]
     public string $idempotencyKey = '';
 
     public string $receiverName = '';
@@ -66,7 +69,20 @@ new class extends Component
             return;
         }
 
+        abort_unless($user->isActive(), 403);
+
         $this->resetErrorBag('checkout');
+
+        $rateLimitKey = 'checkout-submit:'.$user->id;
+
+        if (RateLimiter::tooManyAttempts($rateLimitKey, 10)) {
+            $seconds = RateLimiter::availableIn($rateLimitKey);
+            $this->addError('checkout', "Terlalu banyak percobaan checkout. Coba lagi dalam {$seconds} detik.");
+
+            return;
+        }
+
+        RateLimiter::hit($rateLimitKey, 60);
 
         $validated = $this->validate(
             rules: [

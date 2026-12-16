@@ -51,6 +51,15 @@ class StoreApplication extends Model
         'approved_store_id',
     ];
 
+    /**
+     * Sembunyikan nomor rekening terenkripsi saat serialisasi model ke array/JSON.
+     *
+     * @var list<string>
+     */
+    protected $hidden = [
+        'account_number_encrypted',
+    ];
+
     protected function casts(): array
     {
         return [

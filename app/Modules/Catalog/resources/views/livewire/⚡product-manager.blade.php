@@ -12,9 +12,11 @@ use App\Support\Tenancy\TenantContext;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -27,8 +29,10 @@ new class extends Component
 {
     use WithFileUploads;
 
+    #[Locked]
     public int $storeId = 0;
 
+    #[Locked]
     public ?int $editingId = null;
 
     public string $name = '';
@@ -65,10 +69,13 @@ new class extends Component
     public function booted(): void
     {
         $user = Auth::user();
-        $isMember = $user !== null && StoreAdmin::query()
-            ->where('user_id', $user->id)
-            ->where('store_id', $this->storeId)
-            ->exists();
+        $isMember = $user !== null
+            && $user->isActive()
+            && $user->hasVerifiedEmail()
+            && StoreAdmin::query()
+                ->where('user_id', $user->id)
+                ->where('store_id', $this->storeId)
+                ->exists();
 
         abort_unless($isMember, 403);
 
@@ -78,15 +85,22 @@ new class extends Component
         app(TenantContext::class)->set($store);
     }
 
+    public function dehydrate(): void
+    {
+        app(TenantContext::class)->clear();
+    }
+
     /**
      * @return Collection<int, Product>
      */
     #[Computed]
     public function products(): Collection
     {
+        $sanitizedSearch = addcslashes(Str::limit(trim($this->search), 100, ''), '%_\\');
+
         return Product::query()
             ->with(['prices' => fn ($query) => $query->orderBy('price_type')->orderBy('min_qty')])
-            ->when($this->search !== '', fn ($query) => $query->where('name', 'like', '%'.$this->search.'%'))
+            ->when($sanitizedSearch !== '', fn ($query) => $query->where('name', 'like', '%'.$sanitizedSearch.'%'))
             ->when($this->filterCategory !== '', fn ($query) => $query->where('category', $this->filterCategory))
             ->when($this->filterStatus !== '', fn ($query) => $query->where('status', $this->filterStatus))
             ->orderByDesc('id')
@@ -120,11 +134,11 @@ new class extends Component
             'description' => ['nullable', 'string', 'max:2000'],
             'weightGram' => ['required', 'integer', 'min:1', 'max:5000000'],
             'stock' => ['required', 'integer', 'min:0', 'max:1000000'],
-            'normalPrice' => ['required', 'integer', 'min:1'],
-            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'normalPrice' => ['required', 'integer', 'min:1', 'max:1000000000'],
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048', 'dimensions:max_width=4096,max_height=4096'],
             'tiers' => ['array', 'max:'.Product::MAX_WHOLESALE_TIERS],
-            'tiers.*.min_qty' => ['required', 'integer', 'min:2'],
-            'tiers.*.amount' => ['required', 'integer', 'min:1'],
+            'tiers.*.min_qty' => ['required', 'integer', 'min:2', 'max:1000000'],
+            'tiers.*.amount' => ['required', 'integer', 'min:1', 'max:1000000000'],
         ];
     }
 
@@ -169,63 +183,88 @@ new class extends Component
         }
 
         $photoStore = app(ProductPhotoStore::class);
+        $activeStoreId = app(TenantContext::class)->id();
         $isEditing = $this->editingId !== null;
-        $newPhotoPath = $this->photo ? $photoStore->store($this->photo, $this->storeId) : null;
+        $newPhotoPath = null;
 
-        DB::transaction(function () use ($data, $normalizedTiers, $photoStore, $isEditing, $newPhotoPath): void {
-            if ($isEditing) {
-                /** @var Product $product */
-                $product = Product::query()->findOrFail((int) $this->editingId);
-                $before = $product->only(['name', 'category', 'sales_unit', 'weight_gram', 'stock', 'status']);
+        if ($this->photo !== null) {
+            try {
+                $newPhotoPath = $photoStore->store($this->photo, $activeStoreId);
+            } catch (RuntimeException $exception) {
+                $this->addError('photo', $exception->getMessage());
 
-                if ($newPhotoPath !== null) {
-                    $photoStore->delete($product->photo_path);
-                    $product->photo_path = $newPhotoPath;
+                return;
+            }
+        }
+
+        try {
+            DB::transaction(function () use ($data, $normalizedTiers, $photoStore, $activeStoreId, $isEditing, $newPhotoPath): void {
+                if ($isEditing) {
+                    /** @var Product $product */
+                    $product = Product::query()->findOrFail((int) $this->editingId);
+                    Gate::authorize('update', $product);
+
+                    $before = $product->only(['name', 'category', 'sales_unit', 'weight_gram', 'stock', 'status']);
+                    $oldPhotoPath = $product->photo_path;
+
+                    if ($newPhotoPath !== null) {
+                        $product->photo_path = $newPhotoPath;
+                    }
+
+                    $product->forceFill([
+                        'name' => $data['name'],
+                        'category' => $data['category'],
+                        'sales_unit' => $data['salesUnit'],
+                        'description' => $data['description'] !== '' ? $data['description'] : null,
+                        'weight_gram' => (int) $data['weightGram'],
+                        'stock' => (int) $data['stock'],
+                    ])->save();
+
+                    $this->syncPrices($product, (int) $data['normalPrice'], $normalizedTiers);
+
+                    app(AuditLogger::class)->record(
+                        action: 'product.updated',
+                        subjectType: Product::class,
+                        subjectId: $product->id,
+                        before: $before,
+                        after: $product->only(['name', 'category', 'sales_unit', 'weight_gram', 'stock', 'status']),
+                    );
+
+                    if ($newPhotoPath !== null && $oldPhotoPath !== null) {
+                        DB::afterCommit(static fn () => $photoStore->delete($oldPhotoPath, $activeStoreId));
+                    }
+
+                    return;
                 }
 
+                $product = new Product;
                 $product->forceFill([
                     'name' => $data['name'],
                     'category' => $data['category'],
                     'sales_unit' => $data['salesUnit'],
                     'description' => $data['description'] !== '' ? $data['description'] : null,
+                    'photo_path' => $newPhotoPath,
                     'weight_gram' => (int) $data['weightGram'],
                     'stock' => (int) $data['stock'],
+                    'status' => 'aktif',
                 ])->save();
 
                 $this->syncPrices($product, (int) $data['normalPrice'], $normalizedTiers);
 
                 app(AuditLogger::class)->record(
-                    action: 'product.updated',
+                    action: 'product.created',
                     subjectType: Product::class,
                     subjectId: $product->id,
-                    before: $before,
                     after: $product->only(['name', 'category', 'sales_unit', 'weight_gram', 'stock', 'status']),
                 );
-
-                return;
+            });
+        } catch (Throwable $exception) {
+            if ($newPhotoPath !== null) {
+                $photoStore->delete($newPhotoPath, $activeStoreId);
             }
 
-            $product = new Product;
-            $product->forceFill([
-                'name' => $data['name'],
-                'category' => $data['category'],
-                'sales_unit' => $data['salesUnit'],
-                'description' => $data['description'] !== '' ? $data['description'] : null,
-                'photo_path' => $newPhotoPath,
-                'weight_gram' => (int) $data['weightGram'],
-                'stock' => (int) $data['stock'],
-                'status' => 'aktif',
-            ])->save();
-
-            $this->syncPrices($product, (int) $data['normalPrice'], $normalizedTiers);
-
-            app(AuditLogger::class)->record(
-                action: 'product.created',
-                subjectType: Product::class,
-                subjectId: $product->id,
-                after: $product->only(['name', 'category', 'sales_unit', 'weight_gram', 'stock', 'status']),
-            );
-        });
+            throw $exception;
+        }
 
         $this->resetForm();
         session()->flash('status', $isEditing ? 'Produk berhasil diperbarui.' : 'Produk baru berhasil ditambahkan.');
@@ -236,9 +275,11 @@ new class extends Component
      */
     private function syncPrices(Product $product, int $normalPrice, array $normalizedTiers): void
     {
+        $activeStoreId = app(TenantContext::class)->id();
+
         ProductPrice::query()->updateOrCreate(
             [
-                'store_id' => $this->storeId,
+                'store_id' => $activeStoreId,
                 'product_id' => $product->id,
                 'price_type' => 'normal',
                 'min_qty' => null,
@@ -253,7 +294,7 @@ new class extends Component
 
         foreach ($normalizedTiers as $tier) {
             ProductPrice::query()->create([
-                'store_id' => $this->storeId,
+                'store_id' => $activeStoreId,
                 'product_id' => $product->id,
                 'price_type' => 'grosir',
                 'min_qty' => $tier['min_qty'],
@@ -266,6 +307,7 @@ new class extends Component
     {
         /** @var Product $product */
         $product = Product::query()->with('prices')->findOrFail($productId);
+        Gate::authorize('view', $product);
 
         $this->editingId = $product->id;
         $this->name = $product->name;
@@ -296,14 +338,30 @@ new class extends Component
     public function toggleStatus(int $productId): void
     {
         $product = Product::query()->findOrFail($productId);
+        Gate::authorize('update', $product);
         app(ProductStockService::class)->toggleAvailability($product);
         unset($this->products);
     }
 
     public function restock(int $productId, int $delta): void
     {
+        if ($delta === 0 || $delta < -100000 || $delta > 100000) {
+            $this->addError('stock', 'Nilai penyesuaian stok tidak valid.');
+
+            return;
+        }
+
         $product = Product::query()->findOrFail($productId);
-        app(ProductStockService::class)->adjust($product, $delta, 'Penyesuaian stok cepat');
+        Gate::authorize('update', $product);
+
+        try {
+            app(ProductStockService::class)->adjust($product, $delta, 'Penyesuaian stok cepat');
+        } catch (InvalidArgumentException $exception) {
+            $this->addError('stock', $exception->getMessage());
+
+            return;
+        }
+
         unset($this->products);
         session()->flash('status', "Stok {$product->name} berhasil disesuaikan (+{$delta}).");
     }
@@ -311,6 +369,7 @@ new class extends Component
     public function archive(int $productId): void
     {
         $product = Product::query()->findOrFail($productId);
+        Gate::authorize('update', $product);
         app(ProductStockService::class)->archive($product);
         unset($this->products);
         session()->flash('status', "Produk {$product->name} diarsipkan.");

@@ -81,7 +81,8 @@ final class SalesSummaryService
         $scopedStoreId = $store instanceof Store ? (int) $store->id : $filterStoreId;
         $includeStoreColumn = ! $store instanceof Store;
 
-        $slugPart = $store instanceof Store ? $store->slug : 'platform';
+        $rawSlug = $store instanceof Store ? $store->slug : 'platform';
+        $slugPart = preg_replace('/[^a-z0-9\-]/i', '', $rawSlug) ?: 'platform';
         $filename = sprintf('laporan-penjualan-%s-%s.csv', $slugPart, now('Asia/Jakarta')->format('Ymd-His'));
 
         $baseQuery = $this->paidSubOrdersQuery($scopedStoreId, $from, $to)
@@ -159,11 +160,23 @@ final class SalesSummaryService
     }
 
     /**
-     * Melindungi sel teks CSV dari CSV Formula Injection (`=`, `+`, `-`, `@`, tab, CR).
+     * Melindungi sel teks CSV dari CSV Formula Injection (`=`, `+`, `-`, `@`, `|`, tab, CR, LF),
+     * termasuk nilai dengan spasi/whitespace pembuka sebelum karakter formula.
      */
     public function sanitizeCsvCell(string $value): string
     {
-        if ($value !== '' && in_array($value[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+        if ($value === '') {
+            return $value;
+        }
+
+        $firstChar = $value[0];
+        $trimmed = ltrim($value, " \t\r\n");
+        $leadingChar = $trimmed !== '' ? $trimmed[0] : '';
+
+        if (
+            in_array($firstChar, ['=', '+', '-', '@', '|', "\t", "\r", "\n"], true)
+            || in_array($leadingChar, ['=', '+', '-', '@', '|'], true)
+        ) {
             return "'".$value;
         }
 

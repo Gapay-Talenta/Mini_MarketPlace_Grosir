@@ -15,7 +15,16 @@ final class ProductPhotoStore
 {
     public const MAX_SIDE = 800;
 
+    public const MAX_INPUT_DIMENSION = 4096;
+
     public const WEBP_QUALITY = 80;
+
+    /** @var list<int> */
+    private const ALLOWED_IMAGE_TYPES = [
+        IMAGETYPE_JPEG,
+        IMAGETYPE_PNG,
+        IMAGETYPE_WEBP,
+    ];
 
     public function store(UploadedFile $file, int $storeId): string
     {
@@ -29,6 +38,29 @@ final class ProductPhotoStore
 
         if ($raw === false) {
             throw new RuntimeException('Gagal membaca isi berkas gambar.');
+        }
+
+        $imageInfo = @getimagesizefromstring($raw);
+
+        if ($imageInfo === false) {
+            throw new RuntimeException('Berkas bukan gambar yang valid.');
+        }
+
+        $inputWidth = (int) $imageInfo[0];
+        $inputHeight = (int) $imageInfo[1];
+        $inputType = (int) $imageInfo[2];
+
+        if (! in_array($inputType, self::ALLOWED_IMAGE_TYPES, true)) {
+            throw new RuntimeException('Format gambar harus JPG, PNG, atau WebP.');
+        }
+
+        if (
+            $inputWidth <= 0
+            || $inputHeight <= 0
+            || $inputWidth > self::MAX_INPUT_DIMENSION
+            || $inputHeight > self::MAX_INPUT_DIMENSION
+        ) {
+            throw new RuntimeException('Dimensi gambar terlalu besar (maksimal 4096×4096 piksel).');
         }
 
         $source = @imagecreatefromstring($raw);
@@ -65,10 +97,20 @@ final class ProductPhotoStore
         return $path;
     }
 
-    public function delete(?string $path): void
+    public function delete(?string $path, ?int $expectedStoreId = null): void
     {
-        if ($path !== null && $path !== '') {
-            Storage::disk('public')->delete($path);
+        if ($path === null || $path === '') {
+            return;
         }
+
+        if (preg_match('/^products\/(\d+)\/[0-9a-f-]{36}\.webp$/i', $path, $matches) !== 1) {
+            return;
+        }
+
+        if ($expectedStoreId !== null && (int) $matches[1] !== $expectedStoreId) {
+            return;
+        }
+
+        Storage::disk('public')->delete($path);
     }
 }

@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\AddSecurityHeaders;
 use App\Http\Middleware\EnsureUserHasRole;
+use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\SetTenantContext;
 use App\Support\Routing\PortalRoutes;
 use Illuminate\Foundation\Application;
@@ -31,11 +32,34 @@ return Application::configure(basePath: dirname(__DIR__))
                 | Request::HEADER_X_FORWARDED_PROTO,
         );
 
+        $middleware->trustHosts(
+            at: static function (): array {
+                $hosts = [];
+                $appHost = parse_url((string) config('app.url', ''), PHP_URL_HOST);
+
+                if (is_string($appHost) && $appHost !== '') {
+                    $hosts[] = '^'.preg_quote($appHost, '/').'$';
+                }
+
+                $extra = trim((string) config('app.trusted_hosts', ''));
+
+                if ($extra !== '') {
+                    foreach (array_filter(array_map('trim', explode(',', $extra))) as $host) {
+                        $hosts[] = '^'.preg_quote($host, '/').'$';
+                    }
+                }
+
+                return $hosts;
+            },
+            subdomains: false,
+        );
+
         $middleware->web(append: [
             AddSecurityHeaders::class,
         ]);
 
         $middleware->alias([
+            'active' => EnsureUserIsActive::class,
             'role' => EnsureUserHasRole::class,
             'tenant' => SetTenantContext::class,
         ]);

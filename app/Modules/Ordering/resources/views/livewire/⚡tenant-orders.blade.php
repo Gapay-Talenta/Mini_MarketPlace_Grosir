@@ -42,10 +42,13 @@ new class extends Component
     public function booted(): void
     {
         $user = Auth::user();
-        $isMember = $user !== null && StoreAdmin::query()
-            ->where('user_id', $user->id)
-            ->where('store_id', $this->storeId)
-            ->exists();
+        $isMember = $user !== null
+            && $user->isActive()
+            && $user->hasVerifiedEmail()
+            && StoreAdmin::query()
+                ->where('user_id', $user->id)
+                ->where('store_id', $this->storeId)
+                ->exists();
 
         abort_unless($isMember, 403);
 
@@ -53,6 +56,11 @@ new class extends Component
         abort_unless($store->isActive(), 403);
 
         app(TenantContext::class)->set($store);
+    }
+
+    public function dehydrate(): void
+    {
+        app(TenantContext::class)->clear();
     }
 
     #[On('echo-private:tenant.{storeId}.orders,.OrderStatusUpdated')]

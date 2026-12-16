@@ -37,5 +37,7 @@ PortalRoutes::admin(function (): void {
     Route::delete('/stores/{store}/roles/{user}', [AdminStoreRoleController::class, 'destroy'])->name('stores.roles.destroy');
 
     // Ekspor CSV langsung ringkasan penjualan platform (Opsi 3B)
-    Route::get('/laporan/csv', [AdminSalesReportController::class, 'exportCsv'])->name('reports.csv');
+    Route::get('/laporan/csv', [AdminSalesReportController::class, 'exportCsv'])
+        ->middleware('throttle:10,1')
+        ->name('reports.csv');
 });

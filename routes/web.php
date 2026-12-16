@@ -11,7 +11,7 @@ Route::post('/daftar-mitra', [StoreApplicationController::class, 'store'])
     ->middleware('throttle:5,10')
     ->name('store-applications.store');
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth', 'active', 'verified'])->group(function () {
     Route::get('dashboard', DashboardRedirectController::class)->name('dashboard');
 });
 

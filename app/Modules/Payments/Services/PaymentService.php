@@ -161,13 +161,32 @@ final class PaymentService
     }
 
     /**
+     * Tentukan apakah tombol & aksi simulator sandbox diizinkan aktif.
+     *
+     * Pada environment production, simulator dinonaktifkan secara fail-closed kecuali
+     * `PAYMENT_ALLOW_SIMULATOR=true` disetel eksplisit (mis. untuk sesi demo penilaian).
+     */
+    public function canSimulateSandbox(): bool
+    {
+        if (! $this->gateway->isSandbox()) {
+            return false;
+        }
+
+        if (app()->isProduction()) {
+            return (bool) config('services.payments.allow_simulator', false);
+        }
+
+        return true;
+    }
+
+    /**
      * Simulasi pembayaran sukses pada mode sandbox melalui jalur settlement idempoten yang sama.
      *
      * @throws PaymentException
      */
     public function simulateSandboxSettlement(Payment $payment): Payment
     {
-        if (! $this->gateway->isSandbox()) {
+        if (! $this->canSimulateSandbox()) {
             throw PaymentException::sandboxOnly();
         }
 
@@ -214,7 +233,7 @@ final class PaymentService
      */
     public function simulateSandboxExpiry(Payment $payment): Payment
     {
-        if (! $this->gateway->isSandbox()) {
+        if (! $this->canSimulateSandbox()) {
             throw PaymentException::sandboxOnly();
         }
 

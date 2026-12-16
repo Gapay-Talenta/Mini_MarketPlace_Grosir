@@ -40,7 +40,7 @@ test('login screen renders mockup layout and branding', function () {
     $response = $this->get(route('login'));
 
     $response->assertOk()
-        ->assertSee('HUB TOKO GROSIR')
+        ->assertSee('NIAGROS')
         ->assertSee('Masuk ke Akun')
         ->assertSee('Daftar sebagai pembeli')
         ->assertSee('Lupa kata sandi?');

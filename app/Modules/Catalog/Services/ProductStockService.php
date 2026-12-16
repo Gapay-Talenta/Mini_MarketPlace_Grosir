@@ -21,6 +21,8 @@ use RuntimeException;
  */
 final class ProductStockService
 {
+    public const MAX_STOCK = 1_000_000;
+
     public function __construct(
         private AuditLogger $audit,
     ) {}
@@ -58,6 +60,10 @@ final class ProductStockService
 
             if ($newStock < 0) {
                 throw new InvalidArgumentException("Stok akhir tidak boleh negatif (stok saat ini: {$beforeStock}).");
+            }
+
+            if ($newStock > self::MAX_STOCK) {
+                throw new InvalidArgumentException('Stok akhir melebihi batas maksimal ('.self::MAX_STOCK.').');
             }
 
             StockMovement::query()->withoutGlobalScope('tenant')->create([

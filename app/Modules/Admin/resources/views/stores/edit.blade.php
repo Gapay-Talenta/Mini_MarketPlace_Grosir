@@ -173,7 +173,8 @@
                                 <form
                                     method="POST"
                                     action="{{ route('admin.stores.roles.destroy', [$store, $member->user_id]) }}"
-                                    onsubmit="return confirm('Cabut peran {{ $member->role }} dari {{ $member->user?->name }}?')"
+                                    data-confirm="Cabut peran {{ $member->role }} dari {{ $member->user?->name ?? 'pengguna ini' }}?"
+                                    onsubmit="return confirm(this.dataset.confirm)"
                                 >
                                     @csrf
                                     @method('DELETE')

@@ -123,7 +123,9 @@ final class OrderCancellationService
     }
 
     /**
-     * Lazy expiry tanpa cron scheduler: memeriksa apakah attempt aktif order sudah melewati `expires_at`.
+     * Lazy expiry: memeriksa apakah attempt aktif order sudah melewati `expires_at`,
+     * atau (bila pembeli belum pernah membuka halaman bayar) apakah `orders.created_at`
+     * sudah melewati jendela kedaluwarsa tagihan QRIS.
      */
     public function expireIfPastDue(Order $order): Order
     {
@@ -142,7 +144,39 @@ final class OrderCancellationService
             return $this->expireOrder($order, 'expired');
         }
 
+        if (! $attempt instanceof PaymentAttempt && $order->created_at !== null) {
+            $expirySeconds = max(60, (int) config('services.payments.expiry_seconds', 900));
+
+            if ($order->created_at->copy()->addSeconds($expirySeconds)->isPast()) {
+                return $this->expireOrder($order, 'expired');
+            }
+        }
+
         return $order;
+    }
+
+    /**
+     * Sweep berkala seluruh order `pending_payment` yang sudah lewat masa berlaku
+     * (untuk mencegah stock hoarding bila pembeli tidak pernah membuka halaman bayar).
+     */
+    public function expireAllPastDue(): int
+    {
+        $expiredCount = 0;
+
+        Order::query()
+            ->where('status', 'pending_payment')
+            ->orderBy('id')
+            ->chunkById(100, function ($orders) use (&$expiredCount): void {
+                foreach ($orders as $order) {
+                    $updated = $this->expireIfPastDue($order);
+
+                    if ($updated->status === 'expired') {
+                        $expiredCount++;
+                    }
+                }
+            });
+
+        return $expiredCount;
     }
 
     /**

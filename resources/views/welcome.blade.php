@@ -9,7 +9,7 @@
             <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5" wire:navigate>
                     <x-brand-mark size="md" />
-                    <span class="text-sm font-extrabold tracking-tight text-white">HUB TOKO GROSIR</span>
+                    <span class="text-sm font-extrabold tracking-tight text-white">NIAGROS</span>
                 </a>
 
                 @if (Route::has('login'))
@@ -63,7 +63,7 @@
             <div class="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:py-20">
                 <div class="lg:col-span-7">
                     <span class="inline-flex items-center rounded-full border border-amber-400/30 bg-amber-500/15 px-3 py-1 font-mono text-[11px] font-semibold text-amber-300">
-                        B2B Wholesale Multi-Tenant Platform
+                        Niagros &middot; Platform Niaga Grosir Multi-Tenant
                     </span>
                     <h1 class="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
                         Belanja grosir lintas toko dalam satu keranjang terpadu.
@@ -167,7 +167,7 @@
         </main>
 
         <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-            {{ config('app.name', 'Hub Toko Grosir') }} &middot; Platform Mini Marketplace Grosir Multi-Tenant
+            {{ config('app.name', 'Niagros') }} &middot; Platform Niaga Grosir Multi-Tenant Indonesia
         </footer>
 
         @fluxScripts

@@ -18,8 +18,10 @@ use App\Modules\Ordering\Data\CheckoutResult;
 use App\Modules\Ordering\Data\ShippingAddressData;
 use App\Modules\Ordering\Exceptions\CheckoutException;
 use DomainException;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -40,6 +42,8 @@ final class CheckoutService
     private const MAX_IDEMPOTENCY_KEY_LENGTH = 80;
 
     private const TRANSACTION_ATTEMPTS = 5;
+
+    public const MAX_PENDING_ORDERS_PER_USER = 5;
 
     public function __construct(
         private readonly CartService $cart,
@@ -62,59 +66,79 @@ final class CheckoutService
             throw CheckoutException::invalidIdempotencyKey();
         }
 
-        $existing = $this->findExistingOrder($key);
-
-        if ($existing instanceof Order) {
-            return $this->resolveExistingOrderResult($existing, $user);
-        }
-
-        $cartView = $this->cart->view($user);
-
-        if ($cartView->isEmpty()) {
-            throw CheckoutException::emptyCart();
-        }
-
-        if ($cartView->hasBlockingIssues) {
-            throw CheckoutException::cartNotOrderable();
-        }
-
-        /** @var array<int, int> $requestedQuantities */
-        $requestedQuantities = [];
-        /** @var array<int, string> $fallbackNames */
-        $fallbackNames = [];
-
-        foreach ($cartView->lines as $line) {
-            $requestedQuantities[$line->productId] = $line->quantity;
-            $fallbackNames[$line->productId] = $line->productName;
-        }
+        $lock = Cache::lock('checkout:user:'.$user->id, 10);
 
         try {
-            $result = DB::transaction(
-                fn (): CheckoutResult => $this->executeAtomicCheckout(
-                    user: $user,
-                    address: $address,
-                    idempotencyKey: $key,
-                    requestedQuantities: $requestedQuantities,
-                    fallbackNames: $fallbackNames,
-                ),
-                attempts: self::TRANSACTION_ATTEMPTS,
-            );
-        } catch (UniqueConstraintViolationException $e) {
-            // Read-after-conflict bila dua request paralel mengirim idempotency key yang sama.
-            $existingAfterConflict = $this->findExistingOrder($key);
+            /** @var CheckoutResult $result */
+            $result = $lock->block(5, function () use ($user, $address, $key): CheckoutResult {
+                $existing = $this->findExistingOrder($key);
 
-            if ($existingAfterConflict instanceof Order) {
-                return $this->resolveExistingOrderResult($existingAfterConflict, $user);
-            }
+                if ($existing instanceof Order) {
+                    return $this->resolveExistingOrderResult($existing, $user);
+                }
 
-            throw $e;
+                $pendingCount = Order::query()
+                    ->where('user_id', $user->id)
+                    ->where('status', 'pending_payment')
+                    ->count();
+
+                if ($pendingCount >= self::MAX_PENDING_ORDERS_PER_USER) {
+                    throw CheckoutException::tooManyPendingOrders(self::MAX_PENDING_ORDERS_PER_USER);
+                }
+
+                $cartView = $this->cart->view($user);
+
+                if ($cartView->isEmpty()) {
+                    throw CheckoutException::emptyCart();
+                }
+
+                if ($cartView->hasBlockingIssues) {
+                    throw CheckoutException::cartNotOrderable();
+                }
+
+                /** @var array<int, int> $requestedQuantities */
+                $requestedQuantities = [];
+                /** @var array<int, string> $fallbackNames */
+                $fallbackNames = [];
+
+                foreach ($cartView->lines as $line) {
+                    $requestedQuantities[$line->productId] = $line->quantity;
+                    $fallbackNames[$line->productId] = $line->productName;
+                }
+
+                try {
+                    $txResult = DB::transaction(
+                        fn (): CheckoutResult => $this->executeAtomicCheckout(
+                            user: $user,
+                            address: $address,
+                            idempotencyKey: $key,
+                            requestedQuantities: $requestedQuantities,
+                            fallbackNames: $fallbackNames,
+                        ),
+                        attempts: self::TRANSACTION_ATTEMPTS,
+                    );
+                } catch (UniqueConstraintViolationException $e) {
+                    // Read-after-conflict bila dua request paralel mengirim idempotency key yang sama.
+                    $existingAfterConflict = $this->findExistingOrder($key);
+
+                    if ($existingAfterConflict instanceof Order) {
+                        return $this->resolveExistingOrderResult($existingAfterConflict, $user);
+                    }
+
+                    throw $e;
+                }
+
+                if (! $txResult->isReplay) {
+                    $this->cart->clear($user);
+                }
+
+                return $txResult;
+            });
+
+            return $result;
+        } catch (LockTimeoutException) {
+            throw CheckoutException::checkoutInProgress();
         }
-
-        if (! $result->isReplay) {
-            $this->cart->clear($user);
-        }
-
-        return $result;
     }
 
     /**

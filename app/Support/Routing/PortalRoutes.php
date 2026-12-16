@@ -36,17 +36,17 @@ final class PortalRoutes
      */
     public static function customerAuth(Closure|string $routes): void
     {
-        Route::middleware(['web', 'auth'])->group($routes);
+        Route::middleware(['web', 'auth', 'active'])->group($routes);
     }
 
     /**
      * Portal operator toko grosir / tenant (internal).
-     * Dilindungi auth + verified + resolver SetTenantContext (alias 'tenant').
+     * Dilindungi auth + active + verified + resolver SetTenantContext (alias 'tenant').
      * Mengikat parameter {tenant:slug} langsung ke model Store.
      */
     public static function tenant(Closure|string $routes): void
     {
-        Route::middleware(['web', 'auth', 'verified', 'tenant'])
+        Route::middleware(['web', 'auth', 'active', 'verified', 'tenant'])
             ->prefix('tenant/{tenant:slug}')
             ->name('tenant.')
             ->scopeBindings() // Mengunci model anak di bawah toko induk pada URL
@@ -58,7 +58,7 @@ final class PortalRoutes
      */
     public static function admin(Closure|string $routes): void
     {
-        Route::middleware(['web', 'auth', 'verified', 'role:admin'])
+        Route::middleware(['web', 'auth', 'active', 'verified', 'role:admin'])
             ->prefix('admin')
             ->name('admin.')
             ->group($routes);

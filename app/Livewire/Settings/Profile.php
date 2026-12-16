@@ -6,6 +6,7 @@ use App\Concerns\ProfileValidationRules;
 use Flux\Flux;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -60,6 +61,17 @@ class Profile extends Component
 
             return;
         }
+
+        $rateLimitKey = 'verification-resend:'.$user->id;
+
+        if (RateLimiter::tooManyAttempts($rateLimitKey, 3)) {
+            $seconds = RateLimiter::availableIn($rateLimitKey);
+            Flux::toast(variant: 'danger', text: "Terlalu banyak permintaan. Coba lagi dalam {$seconds} detik.");
+
+            return;
+        }
+
+        RateLimiter::hit($rateLimitKey, 600);
 
         $user->sendEmailVerificationNotification();
 

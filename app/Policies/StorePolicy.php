@@ -17,6 +17,10 @@ class StorePolicy
      */
     private function managesStore(User $user, Store $store): bool
     {
+        if (! $user->isActive()) {
+            return false;
+        }
+
         if ($user->isAdmin()) {
             return true;
         }
@@ -97,6 +101,10 @@ class StorePolicy
      */
     public function assignRole(User $user, Store $store): bool
     {
+        if (! $user->isActive()) {
+            return false;
+        }
+
         if ($user->isAdmin()) {
             return true;
         }

@@ -1,15 +1,14 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="antialiased">
 <head>
-    @include('partials.head')
-    <title>Katalog Grosir — {{ config('app.name', 'Hub Toko Grosir') }}</title>
+    @include('partials.head', ['title' => 'Katalog Grosir'])
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
     <header class="sticky top-0 z-20 border-b border-amber-500/40 bg-slate-950/95 text-white backdrop-blur-md">
         <div class="mx-auto flex min-h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5" wire:navigate>
                 <x-brand-mark size="sm" />
-                <span class="text-sm font-extrabold tracking-tight text-white">HUB GROSIR</span>
+                <span class="text-sm font-extrabold tracking-tight text-white">NIAGROS</span>
             </a>
             <div class="flex items-center gap-3">
                 <a href="{{ route('catalog.index') }}" class="text-xs font-bold text-amber-400" wire:navigate>Katalog</a>

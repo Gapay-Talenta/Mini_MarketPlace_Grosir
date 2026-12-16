@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Support\Tenancy\TenantContext;
 use Carbon\CarbonImmutable;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
@@ -37,6 +38,13 @@ class AppServiceProvider extends ServiceProvider
     protected function configureDefaults(): void
     {
         Date::use(CarbonImmutable::class);
+
+        $rawTrustedProxies = trim((string) config('app.trusted_proxies', '127.0.0.1,::1'));
+        $trustedProxies = $rawTrustedProxies === '*'
+            ? '*'
+            : array_values(array_filter(array_map('trim', explode(',', $rawTrustedProxies))));
+
+        TrustProxies::at($trustedProxies === [] ? ['127.0.0.1', '::1'] : $trustedProxies);
 
         DB::prohibitDestructiveCommands(
             app()->isProduction(),
