@@ -72,9 +72,4 @@ class Payment extends Model
     {
         return $this->status === 'settled';
     }
-
-    public function isPending(): bool
-    {
-        return $this->status === 'pending';
-    }
 }

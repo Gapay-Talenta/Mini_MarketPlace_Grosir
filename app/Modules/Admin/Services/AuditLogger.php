@@ -23,8 +23,6 @@ final class AuditLogger
         'account_number_encrypted',
         'password',
         'password_hash',
-        'two_factor_secret',
-        'two_factor_recovery_codes',
         'remember_token',
     ];
 

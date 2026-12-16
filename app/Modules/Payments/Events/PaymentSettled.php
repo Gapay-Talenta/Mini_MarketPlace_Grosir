@@ -7,7 +7,7 @@ use Illuminate\Foundation\Events\Dispatchable;
 
 /**
  * Event domain yang dipancarkan SETELAH transaksi settlement pembayaran berhasil commit.
- * Digunakan sebagai hook lintas modul (mis. broadcast Reverb pada Tahap 3) tanpa
+ * Digunakan sebagai hook lintas modul (seperti broadcast Reverb di Ordering) tanpa
  * mengotori batas transaksi database settlement.
  */
 final class PaymentSettled implements ShouldDispatchAfterCommit

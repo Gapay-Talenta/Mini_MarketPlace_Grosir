@@ -22,7 +22,7 @@ Stack: **Laravel 13** · **Livewire 4** (starter kit) · **Reverb** · **MariaDB
 
 ```bash
 git clone git@github.com:Gapay-Talenta/Mini_MarketPlace_Grosir.git
-cd mini_MarketPlace_Grosir
+cd Mini_MarketPlace_Grosir
 
 cp .env.example .env
 # Edit .env: isi DB_DATABASE/DB_USERNAME/DB_PASSWORD (MariaDB) dan REVERB_APP_* (nilai lokal).
@@ -43,7 +43,7 @@ Test berjalan di MariaDB pada database **`project_sem3_test`** (lihat `phpunit.x
 Buat sekali (butuh admin DB) lalu beri akses ke user aplikasi:
 
 ```bash
-mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS project_sem3_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; GRANT ALL PRIVILEGES ON project_sem3_test.* TO 'kantin'@'localhost'; FLUSH PRIVILEGES;"
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS project_sem3_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; GRANT ALL PRIVILEGES ON project_sem3_test.* TO 'project'@'localhost'; FLUSH PRIVILEGES;"
 ```
 
 `.env.testing` (tidak di-commit) menunjuk `DB_DATABASE=project_sem3_test` untuk perintah `--env=testing`.
@@ -56,19 +56,19 @@ composer run dev     # HTTP server + queue worker + Vite (satu proses)
 php artisan reverb:start
 ```
 
-Buka http://localhost:8000 — halaman login/registrasi (starter kit Livewire) siap dipakai.
+Buka http://localhost:8000 — halaman beranda **Hub Toko Grosir** dengan katalog publik, pendaftaran mitra toko, dan autentikasi siap dipakai.
 
 ## Test & quality gate
 
 ```bash
-php artisan test                                   # 33 test (feature+unit) → project_sem3_test
+php artisan test                                   # seluruh test (feature+unit) → project_sem3_test
 composer test                                      # config:clear + pint + phpstan + test (perintah CI)
 vendor\bin\pint --test                           # format check
 npm run build                                      # asset build
 composer validate --strict && composer audit       # dependency
 ```
 
-CI (`.github/workflows/tests.yml`) menjalankan gate yang sama pada PHP 8.3 + Node 22 dengan service
+CI (`.github/workflows/tests.yml`) menjalankan gate yang sama pada PHP 8.4 + Node 22 dengan service
 MariaDB 11.4 + Redis 7 terisolasi. Merge ke `main` melalui pull request; required check: **`ci`**.
 
 ## Troubleshooting cepat
@@ -76,7 +76,7 @@ MariaDB 11.4 + Redis 7 terisolasi. Merge ke `main` melalui pull request; require
 | Gejala                                      | Penyebab                           | Perbaikan                                             |
 | ------------------------------------------- | ---------------------------------- | ----------------------------------------------------- |
 | `could not find driver`                     | ext `pdo_mysql` nonaktif           | aktifkan lalu restart PHP; `php -m \| grep pdo_mysql` |
-| `Access denied ... kantin_test`             | user app belum punya akses DB test | jalankan GRANT di atas (perlu admin DB)               |
+| `Access denied ... project_sem3_test`       | user app belum punya akses DB test | jalankan GRANT di atas (perlu admin DB)               |
 | `Failed to create broadcaster "reverb"`     | `REVERB_APP_*` kosong              | isi `REVERB_APP_ID/KEY/SECRET` di `.env`              |
 | Vite manifest not found                     | asset belum dibangun               | `npm install && npm run build`                        |
 | `Rolldown failed to resolve "laravel-echo"` | dep echo belum terpasang           | `npm install laravel-echo pusher-js`                  |
@@ -85,7 +85,7 @@ MariaDB 11.4 + Redis 7 terisolasi. Merge ke `main` melalui pull request; require
 
 ```
 app/ bootstrap/ config/ database/ public/ resources/ routes/ tests/   # aplikasi Laravel
-references/   # artefak sumber (SRS, ERD, mockup, modul) — jangan diedit
-docs/         # matrix, status, RTM, revision log, ADR
+references/   # artefak sumber (SRS, mockup, buku ajar, modul)
+docs/         # arsitektur, skema DBML & ERD SVG, data dictionary, status implementasi
 evidence/     # bukti per pertemuan (evidence/pertemuan-NN/)
 ```

@@ -2,7 +2,6 @@
 
 namespace App\Modules\Ordering\Events;
 
-use App\Models\SubOrder;
 use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Contracts\Events\ShouldDispatchAfterCommit;
@@ -29,18 +28,6 @@ final class OrderStatusUpdated implements ShouldBroadcast, ShouldDispatchAfterCo
         public readonly string $status,
         public readonly string $updatedAt,
     ) {}
-
-    public static function fromSubOrder(SubOrder $subOrder, int $userId): self
-    {
-        return new self(
-            orderId: (int) $subOrder->order_id,
-            subOrderId: (int) $subOrder->id,
-            storeId: (int) $subOrder->store_id,
-            userId: $userId,
-            status: (string) $subOrder->status,
-            updatedAt: ($subOrder->updated_at ?? now())->toIso8601String(),
-        );
-    }
 
     /**
      * @return list<PrivateChannel>

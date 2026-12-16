@@ -25,14 +25,14 @@ PortalRoutes::admin(function (): void {
     Route::get('/stores/{store}', [AdminStoreController::class, 'edit'])->name('stores.edit');
     Route::post('/stores/{store}/status', AdminStoreStatusController::class)->name('stores.status');
 
-    // Penjadwalan komisi (Tahap 4)
+    // Penjadwalan komisi effective-dated
     Route::post('/stores/{store}/commission', [AdminCommissionController::class, 'store'])->name('stores.commission.store');
 
-    // Rekening bank toko & verifikasi (Tahap 5)
+    // Rekening bank toko & verifikasi
     Route::post('/stores/{store}/bank', [AdminBankAccountController::class, 'store'])->name('stores.bank.store');
     Route::post('/stores/{store}/bank/{account}/verify', [AdminBankAccountController::class, 'verify'])->name('stores.bank.verify');
 
-    // Penugasan & pencabutan peran toko (Tahap 3)
+    // Penugasan & pencabutan peran toko
     Route::post('/stores/{store}/roles', [AdminStoreRoleController::class, 'store'])->name('stores.roles.store');
     Route::delete('/stores/{store}/roles/{user}', [AdminStoreRoleController::class, 'destroy'])->name('stores.roles.destroy');
 

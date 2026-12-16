@@ -139,7 +139,7 @@
                     <x-status-badge status="pending">Portal Pembeli</x-status-badge>
                     <h2 class="mt-3 text-base font-extrabold text-slate-950 dark:text-slate-100">Belanja &amp; Lacak Kargo</h2>
                     <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                        Keranjang multi-toko tersimpan di Redis per akun, checkout atomik, dan pelacakan resi per sub-order.
+                        Keranjang multi-toko tersimpan di Redis per akun, checkout atomik, dan pemantauan status pengiriman per sub-order secara real-time.
                     </p>
                 </div>
 

@@ -23,7 +23,7 @@ Setiap modul **memiliki semua file fiturnya** di dalam satu folder modul sehingg
 app/Modules/{Modul}/
 ├── {Modul}ServiceProvider.php   ← extends App\Modules\ModuleServiceProvider (alias: huruf kecil)
 ├── Http/Controllers/            ← controller milik fitur modul
-├── Actions/  Data/  Services/   ← use case & logika aplikasi/domain
+├── Data/  Services/             ← DTO, use case & logika aplikasi/domain
 ├── Contracts/  Events/          ← interface/kontrak & event domain (mis. PaymentGateway, OrderStatusUpdated)
 ├── routes/                      ← file route fitur per portal: {web,customer,tenant,admin}.php
 └── resources/views/             ← view('{alias}::...')
@@ -40,7 +40,7 @@ Keempat provider modul didaftarkan di `bootstrap/providers.php`.
 ### Shared Kernel (Tetap di Lokasi Standar Laravel)
 Bagian yang dipakai bersama lintas modul tetap diletakkan di struktur bawaan:
 - Model Eloquent (`app/Models`) — 18 model sesuai `docs/schema.dbml`
-- Middleware (`app/Http/Middleware`: `EnsureUserHasRole`, `SetTenantContext`, `SecurityHeaders`)
+- Middleware (`app/Http/Middleware`: `EnsureUserHasRole`, `SetTenantContext`, `AddSecurityHeaders`)
 - Policies (`app/Policies`: `StorePolicy`, `ProductPolicy`, `SubOrderPolicy`, `OrderPolicy`)
 - Komponen & Layout UI Bersama (`resources/views/components`)
 - Definisi Portal Routes (`app/Support/Routing/PortalRoutes.php`) & `TenantContext` (`app/Support/Tenancy/TenantContext.php`)
@@ -50,7 +50,7 @@ Bagian yang dipakai bersama lintas modul tetap diletakkan di struktur bawaan:
 ## 3. Aturan Dependensi & Komunikasi Lintas Modul
 
 ```text
-UI (routes, Livewire, Blade)  ──>  Application (Actions / Services)  ──>  Domain & Contracts
+UI (routes, Livewire, Blade)  ──>  Application (Services)  ──>  Domain & Contracts
                                                                                ^
 Infrastructure (Eloquent, Gateway, Redis, Reverb)  ────────────────────────────│
 ```

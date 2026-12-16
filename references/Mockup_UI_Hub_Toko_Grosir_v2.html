@@ -1249,7 +1249,7 @@
         <g transform="translate(620, 368)" filter="url(#uc-shadow)">
           <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
           <text x="0" y="-4" font-size="10.5" font-weight="800" text-anchor="middle" fill="#b45309">UC-07</text>
-          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Lacak Resi &amp; Pengiriman</text>
+          <text x="0" y="12" font-size="11.5" font-weight="600" text-anchor="middle" fill="#0f172a">Lacak Status &amp; Pengiriman</text>
         </g>
         <g transform="translate(860, 368)" filter="url(#uc-shadow)">
           <rect x="-100" y="-26" width="200" height="52" rx="26" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
@@ -1329,12 +1329,12 @@
               </div>
               <div>
                 <h3 style="margin:0 0 10px;font-size:23px;font-weight:800;line-height:1.22;letter-spacing:-0.025em;">Belanja grosir lintas toko dalam satu keranjang.</h3>
-                <p style="margin:0;font-size:12.5px;color:var(--slate-300);line-height:1.6;">Harga tier otomatis, ongkir dihitung per berat sub-order, dan pemantauan resi kargo dari satu akun.</p>
+                <p style="margin:0;font-size:12.5px;color:var(--slate-300);line-height:1.6;">Harga tier otomatis, ongkir dihitung per berat sub-order, dan pemantauan status pengiriman dari satu akun.</p>
               </div>
               <div class="auth-feature-list">
                 <div class="auth-feature-item"><span style="color:var(--amber-400);">&#10003;</span><span>Potongan hingga 4 tier grosir otomatis</span></div>
                 <div class="auth-feature-item"><span style="color:var(--amber-400);">&#10003;</span><span>Pembayaran QRIS Dinamis satu tagihan</span></div>
-                <div class="auth-feature-item"><span style="color:var(--amber-400);">&#10003;</span><span>Notifikasi status real-time ke WhatsApp</span></div>
+                <div class="auth-feature-item"><span style="color:var(--amber-400);">&#10003;</span><span>Pembaruan status real-time via Reverb WebSocket</span></div>
               </div>
             </div>
             <div class="auth-main">
@@ -1436,7 +1436,7 @@
               </div>
               <div>
                 <h3 style="margin:0 0 10px;font-size:22px;font-weight:800;line-height:1.24;">Daftar sekali, belanja dari banyak toko grosir.</h3>
-                <p style="margin:0;font-size:12.5px;color:var(--slate-300);line-height:1.6;">Nomor WhatsApp dipakai untuk notifikasi pembayaran, pengiriman, dan resi kargo. Tanpa verifikasi OTP pada fase MVP.</p>
+                <p style="margin:0;font-size:12.5px;color:var(--slate-300);line-height:1.6;">Nomor HP/WhatsApp dipakai sebagai kontak penerima pengiriman pesanan. Tanpa verifikasi OTP pada fase MVP.</p>
               </div>
               <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:12px 14px;font-size:11.5px;color:var(--slate-300);">
                 <strong style="color:var(--amber-400);display:block;margin-bottom:3px;">Akun Otomatis Terlindungi</strong>
@@ -2314,7 +2314,7 @@
         <div class="screen-card">
           <div class="screen-meta">
             <span class="meta-id">SCREEN-CUS-05</span>
-            <span class="meta-title">Pelacakan Pesanan &amp; Resi Pengiriman Kargo</span>
+            <span class="meta-title">Pelacakan Status Pesanan &amp; Pengiriman</span>
             <span class="meta-route">/order/ORD-8891</span>
           </div>
           <div class="desktop-frame w-md">
@@ -2349,8 +2349,8 @@
                   <div class="step-node">Selesai</div>
                 </div>
                 <div style="background:var(--sky-50);border:1px solid #bae6fd;border-radius:8px;padding:10px 13px;font-size:12px;color:var(--sky-700);margin-bottom:12px;">
-                  <strong>Baraka Sarana Kargo</strong> &middot; Resi: <code class="mono" style="background:#fff;padding:1px 6px;border-radius:4px;font-weight:700;">BSK-SBY-992140</code><br>
-                  Armada truk engkel menuju Rungkut, Surabaya (Estimasi tiba: 14 Okt, 14:00 WIB).
+                  <strong>Dikirim oleh Toko</strong> &middot; Estimasi tiba: <code class="mono" style="background:#fff;padding:1px 6px;border-radius:4px;font-weight:700;">2 hari</code><br>
+                  Dikirim pada 14 Okt 2026, 08:30 WIB menuju Rungkut, Surabaya.
                 </div>
                 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:12px;">
                   <span style="color:var(--slate-600);">Muatan: <strong class="num">370 kg</strong> (10 Kardus Minyak, 5 Karung Gula)</span>
@@ -2438,7 +2438,7 @@
                   <span class="dash-nav-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Produk &amp; Tier Grosir</span>
                 </div>
                 <div class="dash-nav-item">
-                  <span class="dash-nav-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Pesanan &amp; Resi</span>
+                  <span class="dash-nav-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Pesanan &amp; Kirim</span>
                   <span class="ui-badge badge-amber" style="font-size:10px;padding:1px 7px;">3</span>
                 </div>
                 <div class="dash-nav-item">
@@ -2553,13 +2553,13 @@
         </div>
       </div>
 
-      <!-- SCREEN-TNT-02: Fulfillment & Input Resi (Interactive) -->
+      <!-- SCREEN-TNT-02: Fulfillment & Pengiriman Sub-Order (Interactive) -->
       <div class="screen-card">
         <div class="screen-meta">
           <span class="meta-id">SCREEN-TNT-02</span>
-          <span class="meta-title">Fulfillment Gudang &amp; Input Resi Kargo</span>
-          <span class="meta-route">/toko/grosir-makmur-jaya/pesanan/SUB-1042</span>
-          <span class="meta-interactive"><span class="pulse-dot"></span>Interaktif: Checklist &amp; Kirim Resi</span>
+          <span class="meta-title">Fulfillment Gudang &amp; Pengiriman Sub-Order</span>
+          <span class="meta-route">/tenant/grosir-makmur-jaya/pesanan</span>
+          <span class="meta-interactive"><span class="pulse-dot"></span>Interaktif: Checklist &amp; Kirim Pesanan</span>
         </div>
 
         <div class="desktop-frame">
@@ -2608,31 +2608,19 @@
               </div>
             </div>
 
-            <!-- Right Input Resi -->
+            <!-- Right Input Estimasi Pengiriman -->
             <div class="ui-card-strong" style="padding:20px;">
-              <div style="font-size:13px;font-weight:800;color:var(--ink-950);margin-bottom:14px;">Input Ekspedisi &amp; Nomor Resi</div>
+              <div style="font-size:13px;font-weight:800;color:var(--ink-950);margin-bottom:14px;">Konfirmasi Pengiriman Sub-Order</div>
               <div style="display:flex;flex-direction:column;gap:12px;">
                 <div>
-                  <label class="ui-label">Ekspedisi / Armada Pengirim</label>
-                  <select class="ui-select" id="carrierSelect">
-                    <option>Baraka Sarana Kargo (Truk Engkel)</option>
-                    <option>Dakota Cargo</option>
-                    <option>Armada Truk Pribadi Toko</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="ui-label">Nomor Resi / Surat Jalan</label>
-                  <input class="ui-input emphasis" id="resiInput" type="text" value="BSK-SBY-992140">
-                </div>
-                <div>
-                  <label class="ui-label">Estimasi Tiba di Gudang Pembeli</label>
-                  <input class="ui-input" type="date" value="2026-10-14">
+                  <label class="ui-label">Estimasi Pengiriman (Hari)</label>
+                  <input class="ui-input emphasis" id="estimateDaysInput" type="number" min="1" max="30" value="2">
                 </div>
                 <button type="button" class="ui-btn ui-btn-primary ui-btn-lg ui-btn-block" id="shipSubmitBtn" style="margin-top:4px;" onclick="submitShipment()">
-                  Konfirmasi Pengiriman &amp; Kirim Resi
+                  Tandai Dikirim (Shipped)
                 </button>
                 <p style="margin:0;font-size:11px;color:var(--slate-500);line-height:1.45;">
-                  Mengubah status menjadi <code class="mono">SHIPPED</code> dan memancarkan event realtime <code class="mono">OrderStatusUpdated</code> via Laravel Reverb ke halaman pelacakan pembeli.
+                  Mencatat <code class="mono">shipped_at</code> &amp; <code class="mono">estimate_days</code>, mengubah status menjadi <code class="mono">SHIPPED</code>, dan memancarkan event realtime <code class="mono">OrderStatusUpdated</code> via Laravel Reverb ke halaman pesanan pembeli.
                 </p>
               </div>
             </div>
@@ -3066,11 +3054,11 @@
   packChecks.forEach(c => c.addEventListener('change', updatePackProgress));
 
   function submitShipment() {
-    const resi = document.getElementById('resiInput').value.trim() || 'BSK-SBY-992140';
+    const days = document.getElementById('estimateDaysInput').value.trim() || '2';
     const badge = document.getElementById('fulfillmentBadge');
     badge.className = 'ui-badge badge-sky';
-    badge.textContent = 'Shipped · Resi ' + resi;
-    showToast(`Resi ${resi} dikirim — event Reverb OrderStatusUpdated dipancarkan`);
+    badge.textContent = 'Shipped · Estimasi ' + days + ' hari';
+    showToast(`Sub-order ditandai dikirim (estimasi ${days} hari) — event Reverb OrderStatusUpdated dipancarkan`);
   }
 
   // 6. SCREEN-ADM-01: Commission Store Picker

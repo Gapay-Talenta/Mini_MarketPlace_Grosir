@@ -45,7 +45,6 @@ return [
 
     'midtrans' => [
         'server_key' => (string) env('MIDTRANS_SERVER_KEY', ''),
-        'client_key' => (string) env('MIDTRANS_CLIENT_KEY', ''),
         'is_production' => (bool) env('MIDTRANS_IS_PRODUCTION', false),
         'base_url' => (string) env('MIDTRANS_BASE_URL', 'https://api.sandbox.midtrans.com'),
         'timeout_seconds' => (int) env('MIDTRANS_TIMEOUT_SECONDS', 10),
