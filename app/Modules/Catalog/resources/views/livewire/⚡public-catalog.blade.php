@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Locked;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -23,6 +24,7 @@ new class extends Component
 {
     use WithPagination;
 
+    #[Locked]
     public ?string $lockedStoreSlug = null;
 
     #[Url(except: '')]

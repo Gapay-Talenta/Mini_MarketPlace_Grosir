@@ -22,7 +22,7 @@
                     <a href="{{ route('home') }}" class="group relative z-10 inline-flex items-center gap-2.5" wire:navigate>
                         <x-brand-mark size="md" />
                         <span class="text-sm font-extrabold tracking-tight text-white transition-colors group-hover:text-amber-400">
-                            HUB TOKO GROSIR
+                            NIAGROS
                         </span>
                     </a>
 
@@ -47,7 +47,7 @@
                                     Multi-Toko
                                 </span>
                                 <span class="inline-flex items-center rounded-full border border-amber-400/30 bg-amber-500/15 px-2.5 py-1 text-[11px] font-semibold text-amber-300">
-                                    Notifikasi WhatsApp
+                                    QRIS Dinamis
                                 </span>
                             </div>
                         @endisset
@@ -60,7 +60,7 @@
                         <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5" wire:navigate>
                             <x-brand-mark size="sm" />
                             <span class="text-sm font-extrabold tracking-tight text-slate-950 dark:text-white">
-                                HUB TOKO GROSIR
+                                NIAGROS
                             </span>
                         </a>
                     </div>

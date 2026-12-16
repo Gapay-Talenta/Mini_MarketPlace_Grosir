@@ -76,7 +76,8 @@
                                     <form
                                         method="POST"
                                         action="{{ route('admin.stores.status', $store) }}"
-                                        onsubmit="return confirm('{{ $store->status === 'aktif' ? 'Nonaktifkan' : 'Aktifkan' }} {{ $store->name }}?')"
+                                        data-confirm="{{ $store->status === 'aktif' ? 'Nonaktifkan' : 'Aktifkan' }} {{ $store->name }}?"
+                                        onsubmit="return confirm(this.dataset.confirm)"
                                     >
                                         @csrf
                                         <input type="hidden" name="status" value="{{ $store->status === 'aktif' ? 'nonaktif' : 'aktif' }}">

@@ -40,8 +40,8 @@ final class SetTenantContext
         }
 
         $user = $request->user();
-        if ($user === null) {
-            abort(403);
+        if ($user === null || ! $user->isActive()) {
+            abort(403, 'Akun Anda sedang tidak aktif.');
         }
 
         // Verifikasi relasional: Pengguna wajib terdaftar di tabel store_admins toko ini

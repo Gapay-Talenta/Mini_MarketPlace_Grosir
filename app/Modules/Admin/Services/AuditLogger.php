@@ -61,15 +61,21 @@ final class AuditLogger
     }
 
     /**
-     * Hapus kunci data sensitif dari payload data.
+     * Hapus kunci data sensitif dari payload data secara rekursif.
      *
-     * @param  array<string, mixed>  $data
-     * @return array<string, mixed>
+     * @param  array<array-key, mixed>  $data
+     * @return array<array-key, mixed>
      */
     private function sanitize(array $data): array
     {
         foreach (self::SENSITIVE_KEYS as $key) {
             unset($data[$key]);
+        }
+
+        foreach ($data as $key => $value) {
+            if (is_array($value)) {
+                $data[$key] = $this->sanitize($value);
+            }
         }
 
         return $data;

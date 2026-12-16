@@ -10,7 +10,7 @@
             <div class="mx-auto flex min-h-14 w-full max-w-7xl items-center gap-2.5 px-4 sm:px-6">
                 <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2" wire:navigate>
                     <x-brand-mark size="sm" />
-                    <span class="text-xs font-extrabold tracking-tight text-white">HUB GROSIR</span>
+                    <span class="text-xs font-extrabold tracking-tight text-white">NIAGROS</span>
                 </a>
                 <span class="text-xs text-slate-600" aria-hidden="true">/</span>
                 <span class="truncate text-xs font-semibold text-slate-300">{{ $title }}</span>
@@ -35,8 +35,8 @@
         </main>
 
         <footer class="border-t border-slate-200/80 bg-white px-4 py-4 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-            <div class="font-bold text-slate-800 dark:text-slate-200">{{ config('app.name', 'Hub Toko Grosir') }}</div>
-            <div class="mt-0.5 text-[11px] text-slate-400">Platform Grosir Multi-Tenant Terpadu</div>
+            <div class="font-bold text-slate-800 dark:text-slate-200">{{ config('app.name', 'Niagros') }}</div>
+            <div class="mt-0.5 text-[11px] text-slate-400">Platform Niaga Grosir Multi-Tenant Indonesia</div>
         </footer>
     </div>
     @fluxScripts

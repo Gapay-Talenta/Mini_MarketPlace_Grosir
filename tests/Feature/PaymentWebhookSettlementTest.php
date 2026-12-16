@@ -108,7 +108,7 @@ test('endpoint webhook QRIS dikecualikan dari CSRF dan dilindungi throttle qris-
     $excludedPaths = app(PreventRequestForgery::class)->getExcludedPaths();
     $route = app('router')->getRoutes()->getByName('webhooks.qris');
 
-    expect($excludedPaths)->toContain('webhooks/*')
+    expect($excludedPaths)->toContain('webhooks/qris')
         ->and($route)->not->toBeNull()
         ->and($route->gatherMiddleware())->toContain('throttle:qris-webhook');
 });

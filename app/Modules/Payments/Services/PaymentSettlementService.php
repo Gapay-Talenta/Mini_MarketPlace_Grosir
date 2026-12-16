@@ -11,6 +11,7 @@ use App\Modules\Ordering\Services\OrderCancellationService;
 use App\Modules\Payments\Events\PaymentSettled;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Menangani perubahan status pembayaran secara ATOMIK, MONOTONIK, dan IDEMPOTEN.
@@ -58,17 +59,30 @@ final class PaymentSettlementService
                 }
 
                 $now = now();
+                $isLateSettlement = $lockedPayment->status !== 'settled' && $lockedOrder->status !== 'pending_payment';
 
                 PaymentEvent::query()->create([
                     'payment_id' => $lockedPayment->id,
                     'provider_event_id' => $providerEventId,
-                    'event_type' => $eventType,
+                    'event_type' => $isLateSettlement ? 'payment.late_settlement' : $eventType,
                     'payload' => $payload,
                     'status' => 'processed',
                     'created_at' => $now,
                 ]);
 
-                if ($lockedPayment->status === 'settled' || $lockedOrder->status !== 'pending_payment') {
+                if ($isLateSettlement) {
+                    Log::critical('Late settlement diterima untuk order non-pending; memerlukan rekonsiliasi/refund manual.', [
+                        'payment_id' => $lockedPayment->id,
+                        'order_id' => $lockedOrder->id,
+                        'order_status' => $lockedOrder->status,
+                        'provider_event_id' => $providerEventId,
+                        'amount' => (int) $lockedPayment->amount,
+                    ]);
+
+                    return true;
+                }
+
+                if ($lockedPayment->status === 'settled') {
                     return true;
                 }
 

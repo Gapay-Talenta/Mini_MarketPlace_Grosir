@@ -9,6 +9,7 @@ use App\Modules\Ordering\Exceptions\CartException;
 use App\Modules\Ordering\Services\CartService;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 /**
@@ -16,6 +17,7 @@ use Livewire\Component;
  */
 new class extends Component
 {
+    #[Locked]
     public int $productId = 0;
 
     public int $qty = 1;
@@ -75,9 +77,8 @@ new class extends Component
 
     public function updatedQty(): void
     {
-        if ($this->qty < 1) {
-            $this->qty = 1;
-        }
+        $max = max(1, min($this->product->stock, 1_000_000));
+        $this->qty = min(max(1, $this->qty), $max);
     }
 
     #[Computed]
@@ -92,7 +93,9 @@ new class extends Component
     #[Computed]
     public function resolvedPrice(): ResolvedWholesalePrice
     {
-        return app(WholesalePriceResolver::class)->resolve($this->product, max(1, $this->qty));
+        $safeQty = min(max(1, $this->qty), max(1, min($this->product->stock, 1_000_000)));
+
+        return app(WholesalePriceResolver::class)->resolve($this->product, $safeQty);
     }
 };
 ?>
@@ -103,7 +106,8 @@ new class extends Component
     $normal = $product->prices->firstWhere('price_type', 'normal');
     $tiers = $product->prices->where('price_type', 'grosir')->sortBy('min_qty');
     $sellable = $product->isSellable();
-    $totalWeightGram = $product->weight_gram * max(1, $qty);
+    $safeQty = min(max(1, $qty), max(1, min($product->stock, 1_000_000)));
+    $totalWeightGram = $product->weight_gram * $safeQty;
     $billableKg = max(1, (int) ceil($totalWeightGram / 1000));
     $ratePerKg = $product->store->shippingRate?->rate_per_kg;
 @endphp

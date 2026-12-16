@@ -71,11 +71,18 @@ class FortifyServiceProvider extends ServiceProvider
             }
 
             $user = User::query()->where('email', $email)->first();
+            $plainPassword = (string) $request->input('password');
+            $dummyHash = '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi';
 
-            if ($user !== null && $user->isActive() && Hash::check((string) $request->input('password'), $user->password)) {
+            if ($user !== null && $user->isActive() && Hash::check($plainPassword, $user->password)) {
                 $lockout->clear($email);
 
                 return $user;
+            }
+
+            if ($user === null || ! $user->isActive()) {
+                // Jalankan verifikasi dummy untuk meredam timing side-channel account enumeration.
+                Hash::check($plainPassword, $dummyHash);
             }
 
             $lockout->recordFailure($email);

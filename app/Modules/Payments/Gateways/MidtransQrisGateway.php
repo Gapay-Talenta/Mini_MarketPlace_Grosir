@@ -33,6 +33,7 @@ final class MidtransQrisGateway implements PaymentGateway
         private readonly int $timeoutSeconds = 10,
         private readonly int $connectTimeoutSeconds = 3,
         private readonly WebhookSignatureVerifier $verifier = new WebhookSignatureVerifier,
+        private readonly string $signatureSecretKey = '',
     ) {}
 
     public function createQrisCharge(PaymentChargeRequest $request): QrisCharge
@@ -141,21 +142,32 @@ final class MidtransQrisGateway implements PaymentGateway
         $signatureKey = $data['signature_key'] ?? null;
         $transactionStatus = $data['transaction_status'] ?? null;
         $transactionId = $data['transaction_id'] ?? null;
+        $fraudStatus = is_string($data['fraud_status'] ?? null)
+            ? strtolower(trim($data['fraud_status']))
+            : '';
 
         if (
             ! is_string($orderId) || trim($orderId) === ''
             || ! is_string($statusCode) || trim($statusCode) === ''
             || ! is_string($grossAmount) || trim($grossAmount) === ''
-            || ! is_string($transactionStatus) || trim($transactionStatus) === ''
-            || ! is_string($transactionId) || trim($transactionId) === ''
         ) {
             throw WebhookVerificationException::malformedPayload('Payload webhook Midtrans tidak lengkap.');
         }
 
         $signature = is_string($signatureKey) ? $signatureKey : null;
+        $signingSecret = trim($this->signatureSecretKey) !== ''
+            ? $this->signatureSecretKey
+            : $this->serverKey;
 
-        if (! $this->verifier->verifyMidtransSha512($orderId, $statusCode, $grossAmount, $signature, $this->serverKey)) {
+        if (! $this->verifier->verifyMidtransSha512($orderId, $statusCode, $grossAmount, $signature, $signingSecret)) {
             throw WebhookVerificationException::invalidSignature();
+        }
+
+        if (
+            ! is_string($transactionStatus) || trim($transactionStatus) === ''
+            || ! is_string($transactionId) || trim($transactionId) === ''
+        ) {
+            throw WebhookVerificationException::malformedPayload('Payload webhook Midtrans tidak lengkap.');
         }
 
         $amount = $this->parsePositiveIntegerAmount($grossAmount);
@@ -164,8 +176,15 @@ final class MidtransQrisGateway implements PaymentGateway
             throw WebhookVerificationException::malformedPayload('Nilai gross_amount webhook Midtrans tidak valid.');
         }
 
-        $normalizedStatus = match (strtolower(trim($transactionStatus))) {
-            'settlement', 'capture' => 'settled',
+        $rawStatus = strtolower(trim($transactionStatus));
+
+        $normalizedStatus = match ($rawStatus) {
+            'settlement' => 'settled',
+            'capture' => match ($fraudStatus) {
+                'deny' => 'failed',
+                'challenge' => 'pending',
+                default => 'settled',
+            },
             'expire' => 'expired',
             'deny', 'cancel', 'failure' => 'failed',
             'pending' => 'pending',
@@ -197,14 +216,14 @@ final class MidtransQrisGateway implements PaymentGateway
     }
 
     /**
+     * Prioritaskan URL gambar QRIS resmi Midtrans (`actions[name=generate-qr-code].url`)
+     * yang terverifikasi host HTTPS-nya agar dapat langsung dipindai / dibayar via simulator
+     * Midtrans Sandbox; fallback ke `qr_string` bila actions tidak tersedia.
+     *
      * @param  array<mixed, mixed>  $data
      */
     private function extractQrPayload(array $data): ?string
     {
-        if (is_string($data['qr_string'] ?? null) && trim($data['qr_string']) !== '') {
-            return trim($data['qr_string']);
-        }
-
         $actions = $data['actions'] ?? null;
 
         if (is_array($actions)) {
@@ -213,14 +232,38 @@ final class MidtransQrisGateway implements PaymentGateway
                     is_array($action)
                     && ($action['name'] ?? null) === 'generate-qr-code'
                     && is_string($action['url'] ?? null)
-                    && trim($action['url']) !== ''
+                    && $this->isAllowedMidtransQrUrl(trim($action['url']))
                 ) {
                     return trim($action['url']);
                 }
             }
         }
 
+        if (is_string($data['qr_string'] ?? null) && trim($data['qr_string']) !== '') {
+            return trim($data['qr_string']);
+        }
+
         return null;
+    }
+
+    private function isAllowedMidtransQrUrl(string $url): bool
+    {
+        if ($url === '') {
+            return false;
+        }
+
+        $scheme = parse_url($url, PHP_URL_SCHEME);
+        $host = parse_url($url, PHP_URL_HOST);
+
+        if (! is_string($scheme) || strtolower($scheme) !== 'https' || ! is_string($host)) {
+            return false;
+        }
+
+        $allowedHosts = $this->isProduction
+            ? ['api.midtrans.com']
+            : ['api.sandbox.midtrans.com', 'api.midtrans.com'];
+
+        return in_array(strtolower($host), $allowedHosts, true);
     }
 
     private function parseExpiryTime(mixed $rawExpiryTime, int $fallbackSeconds): CarbonImmutable

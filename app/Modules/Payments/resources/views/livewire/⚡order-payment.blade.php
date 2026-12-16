@@ -11,6 +11,7 @@ use App\Modules\Payments\Services\PaymentService;
 use App\Modules\Payments\Support\QrisSvgBuilder;
 use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 /**
@@ -22,6 +23,7 @@ use Livewire\Component;
  */
 new class extends Component
 {
+    #[Locked]
     public int $orderId;
 
     public string $gatewayError = '';
@@ -51,7 +53,7 @@ new class extends Component
     #[Computed]
     public function isSandbox(): bool
     {
-        return app(PaymentGateway::class)->isSandbox();
+        return app(PaymentService::class)->canSimulateSandbox();
     }
 
     #[Computed]
@@ -163,7 +165,7 @@ new class extends Component
     $isCancelled = $order->status === 'cancelled';
 
     $qrPayload = $attempt instanceof PaymentAttempt ? $attempt->qr_payload : '';
-    $isQrImageUrl = str_starts_with($qrPayload, 'https://') || str_starts_with($qrPayload, 'http://');
+    $isQrImageUrl = str_starts_with($qrPayload, 'https://');
     $qrMatrix = (! $isQrImageUrl && $qrPayload !== '') ? QrisSvgBuilder::matrixFor($qrPayload) : [];
     $providerLabel = $payment?->provider === 'midtrans' ? 'MIDTRANS QRIS' : 'FAKE QRIS SANDBOX';
     $expiresAtEpoch = $attempt?->expires_at?->timestamp;
@@ -349,7 +351,7 @@ new class extends Component
                                     @endforeach
                                 </g>
 
-                                <!-- Center Hub Toko Grosir Amber Badge -->
+                                <!-- Center Niagros Amber Badge -->
                                 <rect x="82" y="82" width="46" height="46" rx="10" fill="#F59E0B" stroke="#FFFFFF" stroke-width="4" />
                                 <path d="M95 100L105 94L115 100V111L105 117L95 111V100Z" fill="none" stroke="#0F172A" stroke-width="2.5" />
                             </svg>

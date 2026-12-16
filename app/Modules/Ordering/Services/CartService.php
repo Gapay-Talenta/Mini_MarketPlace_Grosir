@@ -367,7 +367,7 @@ final class CartService
             }
         }
 
-        if ($available && $product instanceof Product && $product->stock < $quantity) {
+        if ($available && $product->stock < $quantity) {
             $issues[] = 'insufficient_stock';
             $available = false;
         }

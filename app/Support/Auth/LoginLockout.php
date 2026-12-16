@@ -32,30 +32,34 @@ final class LoginLockout
     }
 
     /**
-     * Catat satu kegagalan; kembalikan true bila kegagalan ini memicu penguncian.
+     * Catat satu kegagalan secara atomik; kembalikan true bila kegagalan ini memicu penguncian.
      */
     public function recordFailure(string $email): bool
     {
-        $now = now()->getTimestamp();
-        /** @var array{count: int, started_at: int}|null $window */
-        $window = Cache::get($this->counterKey($email));
+        $lock = Cache::lock('login-lockout-mutex:'.$this->fingerprint($email), 5);
 
-        if ($window === null || $now - $window['started_at'] >= self::FAILURE_WINDOW_SECONDS) {
-            $window = ['count' => 0, 'started_at' => $now];
-        }
+        return (bool) $lock->block(3, function () use ($email): bool {
+            $now = now()->getTimestamp();
+            /** @var array{count: int, started_at: int}|null $window */
+            $window = Cache::get($this->counterKey($email));
 
-        $window['count']++;
+            if ($window === null || $now - $window['started_at'] >= self::FAILURE_WINDOW_SECONDS) {
+                $window = ['count' => 0, 'started_at' => $now];
+            }
 
-        if ($window['count'] < self::MAX_FAILURES) {
-            Cache::put($this->counterKey($email), $window, self::FAILURE_WINDOW_SECONDS);
+            $window['count']++;
 
-            return false;
-        }
+            if ($window['count'] < self::MAX_FAILURES) {
+                Cache::put($this->counterKey($email), $window, self::FAILURE_WINDOW_SECONDS);
 
-        Cache::put($this->lockKey($email), $now + self::LOCK_SECONDS, self::LOCK_SECONDS);
-        Cache::forget($this->counterKey($email));
+                return false;
+            }
 
-        return true;
+            Cache::put($this->lockKey($email), $now + self::LOCK_SECONDS, self::LOCK_SECONDS);
+            Cache::forget($this->counterKey($email));
+
+            return true;
+        });
     }
 
     public function clear(string $email): void

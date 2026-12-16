@@ -7,6 +7,7 @@ use App\Models\Store;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Str;
 
 /**
  * Service query lintas-toko yang SAH untuk katalog publik pembeli.
@@ -64,8 +65,9 @@ final class PublicCatalogQuery
             })
             ->when($storeId !== null, fn (Builder $query) => $query->where('store_id', $storeId))
             ->when($category !== null && $category !== '', fn (Builder $query) => $query->where('category', $category))
-            ->when($search !== '', function (Builder $query) use ($search): void {
-                $like = '%'.$search.'%';
+            ->when(trim($search) !== '', function (Builder $query) use ($search): void {
+                $sanitized = addcslashes(Str::limit(trim($search), 100, ''), '%_\\');
+                $like = '%'.$sanitized.'%';
                 $query->where(function (Builder $sub) use ($like): void {
                     $sub->where('name', 'like', $like)
                         ->orWhere('description', 'like', $like)

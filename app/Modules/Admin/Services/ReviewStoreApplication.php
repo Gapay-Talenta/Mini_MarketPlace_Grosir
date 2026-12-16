@@ -26,40 +26,45 @@ final class ReviewStoreApplication
      */
     public function approve(StoreApplication $application, array $terms, User $reviewer): Store
     {
-        if (! $application->isPending()) {
-            throw ValidationException::withMessages([
-                'application' => 'Pengajuan toko ini sudah diproses sebelumnya.',
-            ]);
-        }
-
-        if (Store::query()->where('slug', $application->store_slug)->exists()) {
-            throw ValidationException::withMessages([
-                'store_slug' => "Slug toko '{$application->store_slug}' sudah digunakan oleh toko lain.",
-            ]);
-        }
-
-        if (User::query()->where('email', $application->pic_email)->exists()) {
-            throw ValidationException::withMessages([
-                'pic_email' => "Surel '{$application->pic_email}' sudah terdaftar sebagai pengguna.",
-            ]);
-        }
-
         return DB::transaction(function () use ($application, $terms, $reviewer): Store {
+            $locked = StoreApplication::query()
+                ->whereKey($application->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if (! $locked->isPending()) {
+                throw ValidationException::withMessages([
+                    'application' => 'Pengajuan toko ini sudah diproses sebelumnya.',
+                ]);
+            }
+
+            if (Store::query()->where('slug', $locked->store_slug)->exists()) {
+                throw ValidationException::withMessages([
+                    'store_slug' => "Slug toko '{$locked->store_slug}' sudah digunakan oleh toko lain.",
+                ]);
+            }
+
+            if (User::query()->where('email', $locked->pic_email)->exists()) {
+                throw ValidationException::withMessages([
+                    'pic_email' => "Surel '{$locked->pic_email}' sudah terdaftar sebagai pengguna.",
+                ]);
+            }
+
             $store = $this->createStore->handle([
-                'name' => $application->store_name,
-                'slug' => $application->store_slug,
-                'description' => $application->description,
+                'name' => $locked->store_name,
+                'slug' => $locked->store_slug,
+                'description' => $locked->description,
                 'commission_rate' => $terms['commission_rate'],
                 'rate_per_kg' => $terms['rate_per_kg'],
-                'pic_name' => $application->pic_name,
-                'pic_email' => $application->pic_email,
-                'pic_phone' => $application->pic_phone,
-                'bank_name' => $application->bank_name,
-                'account_holder_name' => $application->account_holder_name,
-                'account_number' => $application->account_number_encrypted,
+                'pic_name' => $locked->pic_name,
+                'pic_email' => $locked->pic_email,
+                'pic_phone' => $locked->pic_phone,
+                'bank_name' => $locked->bank_name,
+                'account_holder_name' => $locked->account_holder_name,
+                'account_number' => $locked->account_number_encrypted,
             ]);
 
-            $application->forceFill([
+            $locked->forceFill([
                 'status' => 'approved',
                 'reviewed_by' => $reviewer->id,
                 'reviewed_at' => now(),
@@ -69,7 +74,7 @@ final class ReviewStoreApplication
             $this->audit->record(
                 action: 'store_application_approved',
                 subjectType: StoreApplication::class,
-                subjectId: $application->id,
+                subjectId: $locked->id,
                 before: ['status' => 'pending'],
                 after: [
                     'status' => 'approved',
@@ -77,7 +82,7 @@ final class ReviewStoreApplication
                     'commission_rate' => $terms['commission_rate'],
                     'rate_per_kg' => $terms['rate_per_kg'],
                 ],
-                note: "Pengajuan mitra '{$application->store_name}' disetujui dan diaktifkan.",
+                note: "Pengajuan mitra '{$locked->store_name}' disetujui dan diaktifkan.",
                 userId: $reviewer->id,
             );
 
@@ -90,14 +95,19 @@ final class ReviewStoreApplication
      */
     public function reject(StoreApplication $application, string $reason, User $reviewer): StoreApplication
     {
-        if (! $application->isPending()) {
-            throw ValidationException::withMessages([
-                'application' => 'Pengajuan toko ini sudah diproses sebelumnya.',
-            ]);
-        }
-
         return DB::transaction(function () use ($application, $reason, $reviewer): StoreApplication {
-            $application->forceFill([
+            $locked = StoreApplication::query()
+                ->whereKey($application->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if (! $locked->isPending()) {
+                throw ValidationException::withMessages([
+                    'application' => 'Pengajuan toko ini sudah diproses sebelumnya.',
+                ]);
+            }
+
+            $locked->forceFill([
                 'status' => 'rejected',
                 'rejection_reason' => $reason,
                 'reviewed_by' => $reviewer->id,
@@ -107,17 +117,17 @@ final class ReviewStoreApplication
             $this->audit->record(
                 action: 'store_application_rejected',
                 subjectType: StoreApplication::class,
-                subjectId: $application->id,
+                subjectId: $locked->id,
                 before: ['status' => 'pending'],
                 after: [
                     'status' => 'rejected',
                     'rejection_reason' => $reason,
                 ],
-                note: "Pengajuan mitra '{$application->store_name}' ditolak oleh admin hub.",
+                note: "Pengajuan mitra '{$locked->store_name}' ditolak oleh admin hub.",
                 userId: $reviewer->id,
             );
 
-            return $application;
+            return $locked;
         });
     }
 }

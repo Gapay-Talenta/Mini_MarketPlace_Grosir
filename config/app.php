@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'Niagros'),
 
     /*
     |--------------------------------------------------------------------------
@@ -53,6 +53,10 @@ return [
     */
 
     'url' => env('APP_URL', 'http://localhost'),
+
+    'trusted_proxies' => env('TRUSTED_PROXIES', '127.0.0.1,::1'),
+
+    'trusted_hosts' => env('TRUSTED_HOSTS', ''),
 
     /*
     |--------------------------------------------------------------------------

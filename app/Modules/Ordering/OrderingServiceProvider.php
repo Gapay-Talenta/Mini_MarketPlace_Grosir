@@ -43,6 +43,10 @@ final class OrderingServiceProvider extends ModuleServiceProvider
     public static function registerBroadcastChannels(): void
     {
         Broadcast::channel('tenant.{storeId}.orders', function (User $user, int $storeId): bool {
+            if (! $user->isActive()) {
+                return false;
+            }
+
             return StoreAdmin::query()
                 ->where('store_id', $storeId)
                 ->where('user_id', $user->id)
@@ -51,7 +55,7 @@ final class OrderingServiceProvider extends ModuleServiceProvider
         });
 
         Broadcast::channel('user.{userId}', function (User $user, int $userId): bool {
-            return (int) $user->id === $userId;
+            return $user->isActive() && (int) $user->id === $userId;
         });
     }
 

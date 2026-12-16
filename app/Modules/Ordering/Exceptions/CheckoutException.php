@@ -54,4 +54,14 @@ final class CheckoutException extends RuntimeException
     {
         return new self('Pesanan ini tidak dapat dibatalkan karena tidak lagi berada pada status menunggu pembayaran.');
     }
+
+    public static function tooManyPendingOrders(int $limit): self
+    {
+        return new self("Anda masih memiliki {$limit} pesanan yang belum dibayar. Selesaikan atau batalkan pesanan sebelumnya terlebih dahulu.");
+    }
+
+    public static function checkoutInProgress(): self
+    {
+        return new self('Transaksi checkout Anda sedang diproses. Tunggu beberapa detik lalu coba lagi.');
+    }
 }
