@@ -62,6 +62,6 @@ Dokumen pelacak progres pengembangan aplikasi **Mini MarketPlace Grosir** (_modu
 ## 4. Ringkasan Pembersihan Tahap 0
 
 - **Modul dihapus:** `app/Modules/Fulfillment/`, `app/Modules/Reporting/` (unregistered di `bootstrap/providers.php`).
-- **Migrasi dihapus/dipangkas:** menghapus `2026_10_21_000105_create_ledger_tables.php` dan `2026_10_21_000106_create_refund_and_withdrawal_tables.php`; memangkas `2026_10_21_000107_create_audit_outbox_and_reporting_tables.php` menjadi hanya `audit_logs`.
+- **Migrasi dihapus/dipangkas:** menghapus `2026_10_21_000105_create_ledger_tables.php`, `2026_10_21_000106_create_refund_and_withdrawal_tables.php`, serta migrasi 2FA & passkeys starter kit; memangkas & mengganti nama migrasi audit menjadi `2026_10_21_000107_create_audit_logs_table.php`.
 - **Model, Policy & Seeder dihapus:** `Account`, `LedgerEntry`, `BalanceProjection`, `RefundRequest`, `RefundProof`, `Withdrawal`, `OutboxEvent`, `PushSubscription`, `ReportExport`, `WithdrawalPolicy`, `AccountSeeder`.
 - **Dokumen dibersihkan & disinkronkan:** menghapus `docs/direksi_pengerjaan.md`; memperbarui `docs/draft_rincian_project_laravel.md`, `docs/architecture.md`, `docs/schema.dbml`, `docs/data-dictionary.md`, `GEMINI.md`, SRS (`references/SRS_Mini_Marketplace_Toko_Grosir_ISO29148.docx`), dan Mockup UI (`references/Mockup_UI_Hub_Toko_Grosir_v2.html`).

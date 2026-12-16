@@ -104,10 +104,6 @@ class FortifyServiceProvider extends ServiceProvider
      */
     private function configureRateLimiting(): void
     {
-        RateLimiter::for('two-factor', function (Request $request) {
-            return Limit::perMinute(5)->by($request->session()->get('login.id'));
-        });
-
         RateLimiter::for('login', function (Request $request) {
             // Lapis per-IP terhadap brute force massal; penguncian per akun ditangani LoginLockout.
             return Limit::perMinute(20)->by($request->ip() ?? 'unknown');

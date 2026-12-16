@@ -74,16 +74,6 @@ class Order extends Model
         return $this->hasOne(Payment::class);
     }
 
-    public function isPendingPayment(): bool
-    {
-        return $this->status === 'pending_payment';
-    }
-
-    public function isPaid(): bool
-    {
-        return $this->status === 'paid';
-    }
-
     public function orderCode(): string
     {
         return 'ORD-'.str_pad((string) $this->id, 6, '0', STR_PAD_LEFT);

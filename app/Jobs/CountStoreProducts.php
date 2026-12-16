@@ -27,7 +27,7 @@ class CountStoreProducts implements ShouldQueue
         $context->set($store);
 
         try {
-            // Query akan mematuhi global scope toko aktif (setelah trait dipasang di Tahap 4).
+            // Query otomatis mematuhi global scope BelongsToTenant untuk toko aktif.
             $this->result = Product::query()->count();
         } finally {
             $context->clear();

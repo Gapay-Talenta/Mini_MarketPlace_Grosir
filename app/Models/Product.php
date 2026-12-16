@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Models\Concerns\BelongsToTenant;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -154,17 +153,6 @@ class Product extends Model
     public function isSellable(): bool
     {
         return $this->status === 'aktif' && $this->stock > 0;
-    }
-
-    /**
-     * Scope produk yang layak jual (status aktif dan stok > 0).
-     *
-     * @param  Builder<Product>  $query
-     */
-    public function scopeSellable(Builder $query): void
-    {
-        $query->where($this->qualifyColumn('status'), 'aktif')
-            ->where($this->qualifyColumn('stock'), '>', 0);
     }
 
     public function categoryLabel(): string

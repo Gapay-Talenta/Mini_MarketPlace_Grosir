@@ -6,7 +6,7 @@ use App\Modules\ModuleServiceProvider;
 
 /**
  * Modul: Catalog (alias `catalog`).
- * Tanggung jawab: Kategori, menu, modifier, stok tenant, dan public catalog (Modul 7).
+ * Tanggung jawab: Katalog produk grosir, 4 tier harga grosir, stok atomik tenant, dan katalog publik lintas toko.
  *
  * Titik perakitan modul: binding container di register(); route (routes/*.php), view
  * (`catalog::`) dan komponen Livewire (`<livewire:catalog::...>`) dimuat oleh

@@ -6,7 +6,9 @@ use App\Modules\ModuleServiceProvider;
 
 /**
  * Modul: Admin (alias `admin`).
- * Tanggung jawab: Administrasi kantin, tenant, role, komisi, rekening (Modul 5). Pemilik route admin.
+ * Tanggung jawab: Administrasi Hub Toko Grosir, pengajuan & onboarding mitra toko,
+ * role toko, skema komisi effective-dated, rekening bank terenkripsi, audit log, dan ekspor CSV platform.
+ * Pemilik route admin.
  *
  * Titik perakitan modul: binding container di register(); route (routes/*.php), view
  * (`admin::`) dan komponen Livewire (`<livewire:admin::...>`) dimuat oleh

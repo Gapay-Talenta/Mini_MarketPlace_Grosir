@@ -61,28 +61,6 @@ final class PublicCatalogQuery
     }
 
     /**
-     * Mengambil katalog produk publik milik satu toko tertentu (halaman etalase toko).
-     *
-     * @return Collection<int, Product>
-     */
-    public function forStore(Store $store): Collection
-    {
-        if (! $store->isActive()) {
-            return new Collection;
-        }
-
-        return Product::query()
-            ->withoutGlobalScope('tenant')
-            ->where('store_id', $store->id)
-            ->where('status', 'aktif')
-            ->with([
-                'prices' => fn ($query) => $query->withoutGlobalScope('tenant')->orderBy('price_type')->orderBy('min_qty'),
-            ])
-            ->orderBy('name')
-            ->get();
-    }
-
-    /**
      * Katalog publik paginated + pencarian + filter kategori & toko (anti N+1).
      * Produk berstatus 'habis' tetap ditampilkan dengan badge HABIS; 'arsip' disembunyikan.
      *
