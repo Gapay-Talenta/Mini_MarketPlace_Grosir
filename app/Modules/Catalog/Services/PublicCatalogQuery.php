@@ -46,22 +46,6 @@ final class PublicCatalogQuery
     }
 
     /**
-     * Mengambil satu produk aktif milik toko aktif untuk detail katalog publik.
-     */
-    public function findActiveProduct(int $productId): ?Product
-    {
-        return Product::query()
-            ->withoutGlobalScope('tenant')
-            ->where('id', $productId)
-            ->where('status', 'aktif')
-            ->whereHas('store', function (Builder $query): void {
-                $query->where('status', 'aktif');
-            })
-            ->with(['store:id,name,slug', 'prices'])
-            ->first();
-    }
-
-    /**
      * Katalog publik paginated + pencarian + filter kategori & toko (anti N+1).
      * Produk berstatus 'habis' tetap ditampilkan dengan badge HABIS; 'arsip' disembunyikan.
      *
