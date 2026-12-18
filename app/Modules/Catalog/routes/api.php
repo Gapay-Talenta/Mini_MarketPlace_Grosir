@@ -2,6 +2,7 @@
 
 use App\Modules\Catalog\Http\Controllers\Api\V1\PublicProductApiController;
 use App\Modules\Catalog\Http\Controllers\Api\V1\TenantProductApiController;
+use App\Modules\Catalog\Http\Controllers\Api\V1\TenantProductPriceApiController;
 use App\Support\Routing\PortalRoutes;
 use Illuminate\Support\Facades\Route;
 
@@ -21,4 +22,5 @@ PortalRoutes::apiV1Public(function (): void {
  */
 PortalRoutes::apiV1Tenant(function (): void {
     Route::apiResource('products', TenantProductApiController::class);
+    Route::apiResource('products.prices', TenantProductPriceApiController::class);
 });
